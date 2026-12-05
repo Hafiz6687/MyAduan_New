@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side Bar Menu - Aduan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f6f9;
+      color: #1f2937;
+    }
+
+    /* Side Bar */
+    .sidebar {
+      width: 300px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      padding: 0 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .menu-btn {
+      width: 100%;
+      background-color: transparent;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      background-color: #334155;
+    }
+
+    .menu-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    .menu-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .menu-remark {
+      font-size: 11px;
+      font-weight: 500;
+      color: #93c5fd;
+      background-color: rgba(37, 99, 235, 0.2);
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .menu-btn.active .menu-remark {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Kawasan kandungan utama (contoh/uji cuba) */
+    .main-content {
+      flex: 1;
+      padding: 28px;
+    }
+
+    .status-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 640px;
+    }
+
+    .status-card h1 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .status-card p {
+      font-size: 14px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Menu Sisi">
+    <div class="sidebar-title">Menu Utama</div>
+
+    <button
+      type="button"
+      class="menu-btn active"
+      data-action="pendaftaran-aduan-lansung"
+      data-remark="ADUAN LANSUNG"
+    >
+      <span class="menu-label">PENDAFTARAN ADUAN</span>
+      <span class="menu-remark">ADUAN LANSUNG</span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-btn"
+      data-action="pendaftaran-aduan-telekerja"
+      data-remark="TELEKERJA"
+    >
+      <span class="menu-label">PENDAFTARAN ADUAN</span>
+      <span class="menu-remark">TELEKERJA</span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-btn"
+      data-action="pengurusan-aduan"
+      data-remark=""
+    >
+      <span class="menu-label">PENGURUSAN ADUAN</span>
+    </button>
+  </aside>
+
+  <main class="main-content">
+    <div class="status-card" id="preview-box">
+      <h1 id="preview-title">PENDAFTARAN ADUAN</h1>
+      <p id="preview-detail">Remark: ADUAN LANSUNG</p>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll(".menu-btn");
+    const previewTitle = document.getElementById("preview-title");
+    const previewDetail = document.getElementById("preview-detail");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const label = btn.querySelector(".menu-label").textContent.trim();
+        const remark = btn.dataset.remark;
+        const action = btn.dataset.action;
+
+        previewTitle.textContent = label;
+        previewDetail.textContent = remark
+          ? `Remark: ${remark} | Action: ${action}`
+          : `Action: ${action}`;
+      });
+    });
+  </script>
+</body>
+</html>
