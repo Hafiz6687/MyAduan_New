@@ -293,7 +293,9 @@
     }
 
     .ssm-link-wrap {
-      text-align: right;
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
       margin-bottom: 16px;
     }
 
@@ -609,7 +611,7 @@
                   style="max-width: 220px;"
                   placeholder="Contoh: 50000"
                   maxlength="5"
-                  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'negeriPengadu', 'bandarPengadu');"
                 />
               </div>
             </div>
@@ -649,6 +651,8 @@
                   <option value="Batu Pahat">Batu Pahat</option>
                   <option value="Muar">Muar</option>
                   <option value="Segamat">Segamat</option>
+                  <option value="Kuala Lumpur">Kuala Lumpur</option>
+                  <option value="Shah Alam">Shah Alam</option>
                 </select>
               </div>
             </div>
@@ -723,11 +727,12 @@
           </div>
         </div>
 
-        <!-- KAD KANAN: MAKLUMAT MAJIKAN -->
+        <!-- KAD KANAN: MAKLUMAT MAJIKAN (DILENGKAPKAN SEPENUHNYA) -->
         <div class="form-card">
           <div class="form-card-header">Maklumat Majikan</div>
           <div class="form-card-body">
             <div class="ssm-link-wrap">
+              <a href="https://github.com/Hafiz6687/eLC/actions#start-of-content" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian Majikan LMD</a>
               <a href="https://www.mydata-ssm.com.my/" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian MyData SSM</a>
             </div>
 
@@ -745,25 +750,602 @@
             </div>
 
             <div class="form-row">
-              <label>Nombor Pendaftaran <span class="req">*</span></label>
+              <label id="lblNoPendMajikan">Nombor Pendaftaran <span class="req">*</span></label>
               <div>
                 <input
                   type="text"
                   id="noPendMajikan"
                   class="form-control"
-                  placeholder="Sila pilih jenis pendaftaran"
+                  placeholder="Sila pilih jenis pendaftaran dahulu"
+                  oninput="formatNoPendMajikan(this)"
                   disabled
                 />
+                <div class="helper-text" id="hintNoPendMajikan"></div>
               </div>
             </div>
 
             <div class="form-row">
-              <label>Nama Syarikat/ Nama Organisasi <span class="req">*</span></label>
+              <label id="lblNamaMajikan">Nama Syarikat/ Nama Organisasi <span class="req">*</span></label>
               <div>
                 <input type="text" id="namaMajikan" class="form-control" placeholder="Nama penuh" />
               </div>
             </div>
 
+            <!-- RUANGAN TAMBAHAN: MUNCUL JIKA SSM (ENTERPRISE) DIPILIH -->
+            <div id="ruanganPemilikEnterprise" style="display: none;">
+              <div class="form-row">
+                <label>Nama Pemilik <span class="req">*</span></label>
+                <div>
+                  <input type="text" id="namaPemilikMajikan" class="form-control" placeholder="Nama penuh pemilik perniagaan" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>No. MyKad Pemilik <span class="req">*</span></label>
+                <div>
+                  <input
+                    type="text"
+                    id="kpPemilikMajikan"
+                    class="form-control"
+                    placeholder="Contoh: 800101-01-1234"
+                    maxlength="14"
+                    oninput="formatMyKadSahaja(this)"
+                  />
+                </div>
+              </div>
+            </div>
+
             <div class="form-row">
               <label>Alamat Majikan <span class="req">*</span></label>
-              <div style="display: flex; flex-direction: column; gap: 8px
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <input type="text" id="alamatMajikan1" class="form-control" placeholder="Baris 1" />
+                <input type="text" id="alamatMajikan2" class="form-control" placeholder="Baris 2" />
+                <input type="text" id="alamatMajikan3" class="form-control" placeholder="Baris 3" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Poskod <span class="req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  id="poskodMajikan"
+                  class="form-control"
+                  style="max-width: 220px;"
+                  placeholder="Contoh: 50000"
+                  maxlength="5"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'negeriMajikan', 'bandarMajikan');"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Negeri <span class="req">*</span></label>
+              <div>
+                <select id="negeriMajikan" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Johor">Johor</option>
+                  <option value="Kedah">Kedah</option>
+                  <option value="Kelantan">Kelantan</option>
+                  <option value="Melaka">Melaka</option>
+                  <option value="Negeri Sembilan">Negeri Sembilan</option>
+                  <option value="Pahang">Pahang</option>
+                  <option value="Perak">Perak</option>
+                  <option value="Perlis">Perlis</option>
+                  <option value="Pulau Pinang">Pulau Pinang</option>
+                  <option value="Sabah">Sabah</option>
+                  <option value="Sarawak">Sarawak</option>
+                  <option value="Selangor">Selangor</option>
+                  <option value="Terengganu">Terengganu</option>
+                  <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                  <option value="W.P. Labuan">W.P. Labuan</option>
+                  <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Bandar <span class="req">*</span></label>
+              <div>
+                <select id="bandarMajikan" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Kluang">Kluang</option>
+                  <option value="Johor Bahru">Johor Bahru</option>
+                  <option value="Batu Pahat">Batu Pahat</option>
+                  <option value="Muar">Muar</option>
+                  <option value="Segamat">Segamat</option>
+                  <option value="Kuala Lumpur">Kuala Lumpur</option>
+                  <option value="Shah Alam">Shah Alam</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Tel:</label>
+              <div>
+                <input type="text" id="telMajikan" class="form-control" style="max-width: 260px;" placeholder="Contoh: 07-1234567" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Tel (H/p):</label>
+              <div>
+                <input type="text" id="hpMajikan" class="form-control" style="max-width: 260px;" placeholder="Contoh: 012-3456789" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>E-mel</label>
+              <div>
+                <input type="email" id="emelMajikan" class="form-control" style="max-width: 260px;" placeholder="Contoh: syarikat@email.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Nama Pengurus</label>
+              <div>
+                <input type="text" id="namaPengurus" class="form-control" placeholder="Nama pengurus atau individu untuk dihubungi" />
+              </div>
+            </div>
+
+            <hr class="dashed-divider" />
+
+            <div class="form-row">
+              <label></label>
+              <div>
+                <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 500; cursor: pointer;">
+                  <input type="checkbox" id="cbAlamatKerjaBerbeza" onchange="toggleAlamatTempatKerja()" style="margin-top: 3px;" />
+                  <span>Alamat tempat pekerjaan tidak sama dengan alamat defendan</span>
+                </label>
+                <div class="helper-text" style="margin-left: 22px;">*(tanda kotak di atas jika tempat pekerjaan berbeza)</div>
+              </div>
+            </div>
+
+            <!-- RUANGAN ALAMAT TEMPAT PEKERJAAN (DILENGKAPKAN DENGAN NAMA TEMPAT, POSKOD, NEGERI & BANDAR) -->
+            <div id="ruanganAlamatKerja" style="display: none; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 16px;">
+              <div class="form-row">
+                <label>Alamat Tempat Pekerjaan <span class="req">*</span></label>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <input type="text" id="namaTempatKerja" class="form-control" placeholder="Nama tempat pekerjaan" />
+                  <input type="text" id="alamatKerja1" class="form-control" placeholder="Baris 1" />
+                  <input type="text" id="alamatKerja2" class="form-control" placeholder="Baris 2" />
+                  <input type="text" id="alamatKerja3" class="form-control" placeholder="Baris 3" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Poskod Tempat Pekerjaan <span class="req">*</span></label>
+                <div>
+                  <input
+                    type="text"
+                    id="poskodKerja"
+                    class="form-control"
+                    style="max-width: 220px;"
+                    placeholder="Contoh: 50000"
+                    maxlength="5"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'negeriKerja', 'bandarKerja');"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Negeri Tempat Pekerjaan <span class="req">*</span></label>
+                <div>
+                  <select id="negeriKerja" class="form-control">
+                    <option value="">-Sila Pilih-</option>
+                    <option value="Johor">Johor</option>
+                    <option value="Kedah">Kedah</option>
+                    <option value="Kelantan">Kelantan</option>
+                    <option value="Melaka">Melaka</option>
+                    <option value="Negeri Sembilan">Negeri Sembilan</option>
+                    <option value="Pahang">Pahang</option>
+                    <option value="Perak">Perak</option>
+                    <option value="Perlis">Perlis</option>
+                    <option value="Pulau Pinang">Pulau Pinang</option>
+                    <option value="Sabah">Sabah</option>
+                    <option value="Sarawak">Sarawak</option>
+                    <option value="Selangor">Selangor</option>
+                    <option value="Terengganu">Terengganu</option>
+                    <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                    <option value="W.P. Labuan">W.P. Labuan</option>
+                    <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-bottom: 0;">
+                <label>Bandar Tempat Pekerjaan <span class="req">*</span></label>
+                <div>
+                  <select id="bandarKerja" class="form-control">
+                    <option value="">-Sila Pilih-</option>
+                    <option value="Kluang">Kluang</option>
+                    <option value="Johor Bahru">Johor Bahru</option>
+                    <option value="Batu Pahat">Batu Pahat</option>
+                    <option value="Muar">Muar</option>
+                    <option value="Segamat">Segamat</option>
+                    <option value="Kuala Lumpur">Kuala Lumpur</option>
+                    <option value="Shah Alam">Shah Alam</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <hr class="dashed-divider" />
+
+            <div class="form-row">
+              <label>Sektor <span class="req">*</span></label>
+              <div>
+                <select id="sektorMajikan" class="form-control" onchange="kawalSektorMajikan()">
+                  <option value="" selected>-Sila Pilih-</option>
+                  <option value="Perkhidmatan">Perkhidmatan</option>
+                  <option value="Pembuatan">Pembuatan</option>
+                  <option value="Pembinaan">Pembinaan</option>
+                  <option value="Perladangan">Perladangan</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+                <div id="ruanganSektorLain" style="display: none; margin-top: 10px;">
+                  <input type="text" id="sektorLainMajikan" class="form-control" placeholder="Masukkan nama sektor" />
+                  <div class="helper-text">*Sila nyatakan sektor lain</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>Jenis Perniagaan <span class="req">*</span></label>
+              <div>
+                <input type="text" id="jenisPerniagaan" class="form-control" placeholder="Masukkan jenis perniagaan" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD BAWAH: MAKLUMAT TUNTUTAN -->
+      <div class="form-card">
+        <div class="form-card-header">Maklumat Tuntutan</div>
+        <div class="form-card-body">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <span style="color: #ef4444; font-size: 13px; font-weight: 500;">* Sila isi sekurang-kurangnya SATU tuntutan</span>
+            <button type="button" class="btn-primary" onclick="bukaModalAduan()">+ Jenis Aduan</button>
+          </div>
+
+          <table class="aduan-table">
+            <thead>
+              <tr>
+                <th style="width: 60px; text-align: center;">Bil.</th>
+                <th style="width: 30%;">Jenis Aduan</th>
+                <th>Keterangan Aduan</th>
+                <th style="width: 100px; text-align: center;">Kemaskini</th>
+                <th style="width: 100px; text-align: center;">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyJenisAduan">
+              <tr>
+                <td colspan="5" class="empty-row">Tiada maklumat aduan direkodkan.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+            <button type="button" class="btn-success" onclick="hantarBorangAduan()">Seterusnya →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL TAMBAH / KEMASKINI JENIS ADUAN -->
+  <div class="modal-backdrop" id="modalJenisAduan">
+    <div class="modal-dialog">
+      <div class="modal-header" id="tajukModalAduan">Tambah Jenis Aduan</div>
+      <input type="hidden" id="editIndexAduan" value="-1" />
+
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Jenis Aduan <span class="req">*</span></label>
+        <select id="inputJenisAduan" class="form-control">
+          <option value="">-Sila Pilih-</option>
+          <option value="Gaji Tertunggak / Tidak Dibayar">Gaji Tertunggak / Tidak Dibayar</option>
+          <option value="Potongan Gaji Tidak Sah">Potongan Gaji Tidak Sah</option>
+          <option value="Kerja Lebih Masa (OT)">Kerja Lebih Masa (OT)</option>
+          <option value="Cuti Tahunan / Cuti Sakit">Cuti Tahunan / Cuti Sakit</option>
+          <option value="Penamatan Kerja Tanpa Notis">Penamatan Kerja Tanpa Notis</option>
+          <option value="Lain-lain">Lain-lain</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Keterangan Aduan <span class="req">*</span></label>
+        <textarea id="inputKeteranganAduan" rows="3" class="form-control" placeholder="Nyatakan keterangan aduan..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="tutupModalAduan()">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanJenisAduan()">✔ Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".menu-btn");
+    const previewTitle = document.getElementById("preview-title");
+    const previewDetail = document.getElementById("preview-detail");
+    const formAduanLangsung = document.getElementById("form-aduan-langsung");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const label = btn.querySelector(".menu-label").textContent.trim();
+        const remark = btn.dataset.remark;
+        const action = btn.dataset.action;
+
+        previewTitle.textContent = label;
+        previewDetail.textContent = remark
+          ? `Remark: ${remark} | Action: ${action}`
+          : `Action: ${action}`;
+
+        if (action === "pendaftaran-aduan-lansung") {
+          formAduanLangsung.style.display = "block";
+        } else {
+          formAduanLangsung.style.display = "none";
+        }
+      });
+    });
+
+    // Kawalan Jenis Pendaftaran Pengadu & Auto-Kira Umur dari MyKad
+    function kawalJenisDaftarPengadu() {
+      const jenis = document.getElementById("jenisDaftarPengadu").value;
+      const lbl = document.getElementById("lblNoPendPengadu");
+      const inp = document.getElementById("noPendPengadu");
+      const hint = document.getElementById("hintNoPendPengadu");
+      const umur = document.getElementById("umurPengadu");
+
+      inp.value = "";
+      if (jenis === "MyKad") {
+        lbl.innerHTML = 'No. MyKad <span class="req">*</span>';
+        inp.placeholder = "Contoh: 880101-01-1234";
+        inp.maxLength = 14;
+        hint.textContent = "Masukkan No. Kad Pengenalan";
+        umur.readOnly = true;
+        umur.value = "";
+        umur.placeholder = "Automatik dikira dari No. MyKad";
+      } else {
+        lbl.innerHTML = 'No. Pasport <span class="req">*</span>';
+        inp.placeholder = "Contoh: A12345678";
+        inp.maxLength = 20;
+        hint.textContent = "Masukkan No. Pasport";
+        umur.readOnly = false;
+        umur.value = "";
+        umur.placeholder = "Masukkan umur";
+      }
+    }
+
+    function formatDanKiraUmur(el) {
+      const jenis = document.getElementById("jenisDaftarPengadu").value;
+      if (jenis !== "MyKad") return;
+
+      let digits = el.value.replace(/\D/g, "").slice(0, 12);
+      if (digits.length > 8) {
+        el.value = `${digits.slice(0, 6)}-${digits.slice(6, 8)}-${digits.slice(8)}`;
+      } else if (digits.length > 6) {
+        el.value = `${digits.slice(0, 6)}-${digits.slice(6)}`;
+      } else {
+        el.value = digits;
+      }
+
+      if (digits.length >= 6) {
+        const yy = parseInt(digits.slice(0, 2), 10);
+        const currentYear = new Date().getFullYear();
+        const currentYY = currentYear % 100;
+        const birthYear = yy <= currentYY ? 2000 + yy : 1900 + yy;
+        document.getElementById("umurPengadu").value = `${currentYear - birthYear} Tahun`;
+      } else {
+        document.getElementById("umurPengadu").value = "";
+      }
+    }
+
+    // Format MyKad umum (untuk Pemilik Enterprise / Majikan Individu)
+    function formatMyKadSahaja(el) {
+      let digits = el.value.replace(/\D/g, "").slice(0, 12);
+      if (digits.length > 8) {
+        el.value = `${digits.slice(0, 6)}-${digits.slice(6, 8)}-${digits.slice(8)}`;
+      } else if (digits.length > 6) {
+        el.value = `${digits.slice(0, 6)}-${digits.slice(6)}`;
+      } else {
+        el.value = digits;
+      }
+    }
+
+    // Kawalan Jenis Pendaftaran Majikan (Lengkap: SSM Enterprise, MyKad, Lain-lain)
+    function kawalJenisDaftarMajikan() {
+      const jenis = document.getElementById("jenisDaftarMajikan").value;
+      const inp = document.getElementById("noPendMajikan");
+      const lblNo = document.getElementById("lblNoPendMajikan");
+      const lblNama = document.getElementById("lblNamaMajikan");
+      const hint = document.getElementById("hintNoPendMajikan");
+      const boxEnterprise = document.getElementById("ruanganPemilikEnterprise");
+
+      inp.value = "";
+      boxEnterprise.style.display = "none";
+
+      if (!jenis) {
+        inp.disabled = true;
+        inp.placeholder = "Sila pilih jenis pendaftaran dahulu";
+        lblNo.innerHTML = 'Nombor Pendaftaran <span class="req">*</span>';
+        lblNama.innerHTML = 'Nama Syarikat/ Nama Organisasi <span class="req">*</span>';
+        hint.textContent = "";
+      } else if (jenis === "MyKad") {
+        inp.disabled = false;
+        inp.maxLength = 14;
+        inp.placeholder = "Contoh: 800101-01-1234";
+        lblNo.innerHTML = 'No. MyKad <span class="req">*</span>';
+        lblNama.innerHTML = 'Nama Majikan <span class="req">*</span>';
+        hint.textContent = "Masukkan No. Kad Pengenalan Majikan Individu";
+      } else if (jenis === "SSM (Enterprise)") {
+        inp.disabled = false;
+        inp.maxLength = 30;
+        inp.placeholder = "Contoh: JM0123456-K / 202303012345";
+        lblNo.innerHTML = 'Nombor Pendaftaran <span class="req">*</span>';
+        lblNama.innerHTML = 'Nama Syarikat/ Nama Organisasi <span class="req">*</span>';
+        hint.textContent = "Sila lengkapkan maklumat pemilik perniagaan di bawah";
+        boxEnterprise.style.display = "block";
+      } else {
+        inp.disabled = false;
+        inp.maxLength = 30;
+        inp.placeholder = "Masukkan nombor pendaftaran";
+        lblNo.innerHTML = 'Nombor Pendaftaran <span class="req">*</span>';
+        lblNama.innerHTML = 'Nama Syarikat/ Nama Organisasi <span class="req">*</span>';
+        hint.textContent = "";
+      }
+    }
+
+    function formatNoPendMajikan(el) {
+      const jenis = document.getElementById("jenisDaftarMajikan").value;
+      if (jenis === "MyKad") {
+        formatMyKadSahaja(el);
+      } else {
+        el.value = el.value.toUpperCase();
+      }
+    }
+
+    // Kawalan Sektor Majikan (Munculkan kotak jika Lain-lain dipilih)
+    function kawalSektorMajikan() {
+      const sektor = document.getElementById("sektorMajikan").value;
+      const boxLain = document.getElementById("ruanganSektorLain");
+      if (sektor === "Lain-lain") {
+        boxLain.style.display = "block";
+      } else {
+        boxLain.style.display = "none";
+        document.getElementById("sektorLainMajikan").value = "";
+      }
+    }
+
+    // Auto-isi Negeri & Bandar apabila 5 digit poskod ditaip
+    function autoPoskod(poskod, idNegeri, idBandar) {
+      if (poskod.length !== 5) return;
+      const elNegeri = document.getElementById(idNegeri);
+      const elBandar = document.getElementById(idBandar);
+
+      if (poskod.startsWith("86")) {
+        elNegeri.value = "Johor";
+        elBandar.value = "Kluang";
+      } else if (poskod.startsWith("80") || poskod.startsWith("81") || poskod.startsWith("82")) {
+        elNegeri.value = "Johor";
+        elBandar.value = "Johor Bahru";
+      } else if (poskod.startsWith("83")) {
+        elNegeri.value = "Johor";
+        elBandar.value = "Batu Pahat";
+      } else if (poskod.startsWith("84")) {
+        elNegeri.value = "Johor";
+        elBandar.value = "Muar";
+      } else if (poskod.startsWith("85")) {
+        elNegeri.value = "Johor";
+        elBandar.value = "Segamat";
+      } else if (poskod.startsWith("50") || poskod.startsWith("51") || poskod.startsWith("52")) {
+        elNegeri.value = "W.P. Kuala Lumpur";
+        elBandar.value = "Kuala Lumpur";
+      } else if (poskod.startsWith("40")) {
+        elNegeri.value = "Selangor";
+        elBandar.value = "Shah Alam";
+      }
+    }
+
+    // Togol Maklumat Perkhidmatan
+    function togglePerkhidmatan() {
+      const box = document.getElementById("ruanganPerkhidmatan");
+      const badge = document.getElementById("badgePerkhidmatan");
+      if (box.style.display === "none") {
+        box.style.display = "block";
+        badge.textContent = "▲ Sembunyi";
+      } else {
+        box.style.display = "none";
+        badge.textContent = "▼ Buka";
+      }
+    }
+
+    // Togol Alamat Tempat Pekerjaan
+    function toggleAlamatTempatKerja() {
+      const checked = document.getElementById("cbAlamatKerjaBerbeza").checked;
+      document.getElementById("ruanganAlamatKerja").style.display = checked ? "block" : "none";
+    }
+
+    // Pengurusan Jadual & Modal Jenis Aduan
+    let senaraiAduan = [];
+
+    function bukaModalAduan(index = -1) {
+      document.getElementById("editIndexAduan").value = index;
+      if (index >= 0) {
+        document.getElementById("tajukModalAduan").textContent = "Kemaskini Jenis Aduan";
+        document.getElementById("inputJenisAduan").value = senaraiAduan[index].jenis;
+        document.getElementById("inputKeteranganAduan").value = senaraiAduan[index].keterangan;
+      } else {
+        document.getElementById("tajukModalAduan").textContent = "Tambah Jenis Aduan";
+        document.getElementById("inputJenisAduan").value = "";
+        document.getElementById("inputKeteranganAduan").value = "";
+      }
+      document.getElementById("modalJenisAduan").style.display = "flex";
+    }
+
+    function tutupModalAduan() {
+      document.getElementById("modalJenisAduan").style.display = "none";
+    }
+
+    function simpanJenisAduan() {
+      const jenis = document.getElementById("inputJenisAduan").value.trim();
+      const keterangan = document.getElementById("inputKeteranganAduan").value.trim();
+      const idx = parseInt(document.getElementById("editIndexAduan").value, 10);
+
+      if (!jenis || !keterangan) {
+        alert("Sila lengkapkan Jenis Aduan dan Keterangan Aduan.");
+        return;
+      }
+
+      if (idx >= 0) {
+        senaraiAduan[idx] = { jenis, keterangan };
+      } else {
+        senaraiAduan.push({ jenis, keterangan });
+      }
+
+      renderJadualAduan();
+      tutupModalAduan();
+    }
+
+    function hapusJenisAduan(index) {
+      if (confirm("Adakah anda pasti ingin memadam rekod aduan ini?")) {
+        senaraiAduan.splice(index, 1);
+        renderJadualAduan();
+      }
+    }
+
+    function renderJadualAduan() {
+      const tbody = document.getElementById("tbodyJenisAduan");
+      if (senaraiAduan.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Tiada maklumat aduan direkodkan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = senaraiAduan
+        .map(
+          (item, i) => `
+          <tr>
+            <td style="text-align: center;">${i + 1}</td>
+            <td style="font-weight: 600;">${item.jenis}</td>
+            <td>${item.keterangan}</td>
+            <td style="text-align: center;"><button type="button" class="btn-sm-edit" onclick="bukaModalAduan(${i})">✏️ Edit</button></td>
+            <td style="text-align: center;"><button type="button" class="btn-sm-del" onclick="hapusJenisAduan(${i})">🗑️ Padam</button></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function hantarBorangAduan() {
+      if (senaraiAduan.length === 0) {
+        alert("Sila isi sekurang-kurangnya SATU tuntutan / jenis aduan sebelum meneruskan.");
+        return;
+      }
+      alert("Maklumat Pengadu, Majikan & Tuntutan berjaya disahkan untuk langkah seterusnya.");
+    }
+  </script>
+</body>
+</html>
