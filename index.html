@@ -22,6 +22,7 @@
     /* Side Bar */
     .sidebar {
       width: 300px;
+      min-width: 300px;
       background-color: #1e293b;
       color: #f8fafc;
       padding: 20px 14px;
@@ -87,10 +88,11 @@
       color: #ffffff;
     }
 
-    /* Kawasan kandungan utama (contoh/uji cuba) */
+    /* Kawasan kandungan utama */
     .main-content {
       flex: 1;
       padding: 28px;
+      overflow-y: auto;
     }
 
     .status-card {
@@ -100,6 +102,7 @@
       padding: 20px;
       width: 100%;
       max-width: 100%;
+      margin-bottom: 24px;
     }
 
     .status-card h1 {
@@ -110,6 +113,325 @@
     .status-card p {
       font-size: 14px;
       color: #475569;
+    }
+
+    /* Gaya Borang Pendaftaran Aduan Langsung */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      background-color: #f8fafc;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #1e293b;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-card-header::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 18px;
+      background-color: #2563eb;
+      border-radius: 4px;
+    }
+
+    .form-card-body {
+      padding: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .form-row > label {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      padding-top: 9px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row > label {
+        text-align: left;
+        padding-top: 0;
+      }
+    }
+
+    .req {
+      color: #ef4444;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #1e293b;
+      background-color: #f8fafc;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .form-control:disabled,
+    .form-control[readonly] {
+      background-color: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      color: #64748b;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .radio-inline {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      min-height: 38px;
+      font-size: 13.5px;
+    }
+
+    .radio-inline label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .input-rm-wrap {
+      position: relative;
+      max-width: 240px;
+    }
+
+    .input-rm-wrap span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .input-rm-wrap input {
+      padding-left: 42px;
+    }
+
+    .dashed-divider {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 22px 0;
+    }
+
+    .toggle-section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      padding: 4px 0;
+      user-select: none;
+    }
+
+    .toggle-section-bar h4 {
+      color: #2563eb;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .toggle-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .ssm-link-wrap {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .ssm-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .ssm-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-success {
+      background-color: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-success:hover {
+      background-color: #059669;
+    }
+
+    .btn-sm-edit {
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-sm-del {
+      background-color: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .aduan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+
+    .aduan-table th,
+    .aduan-table td {
+      border: 1px solid #e2e8f0;
+      padding: 11px 14px;
+      text-align: left;
+    }
+
+    .aduan-table th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .empty-row {
+      text-align: center !important;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    /* Modal Tambah Jenis Aduan */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-header {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2563eb;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-cancel {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -161,28 +483,287 @@
       <h1 id="preview-title">PENDAFTARAN ADUAN</h1>
       <p id="preview-detail">Remark: ADUAN LANSUNG</p>
     </div>
-  </main>
 
-  <script>
-    const buttons = document.querySelectorAll(".menu-btn");
-    const previewTitle = document.getElementById("preview-title");
-    const previewDetail = document.getElementById("preview-detail");
+    <!-- BORANG PENDAFTARAN ADUAN (ADUAN LANSUNG) -->
+    <div id="form-aduan-langsung">
+      <div class="form-grid-2">
+        <!-- KAD KIRI: MAKLUMAT PENGADU -->
+        <div class="form-card">
+          <div class="form-card-header">Maklumat Pengadu</div>
+          <div class="form-card-body">
+            <div class="form-row">
+              <label>Jenis Pengadu <span class="req">*</span></label>
+              <div>
+                <select id="jenisPengadu" class="form-control">
+                  <option value="Pekerja Individu" selected>Pekerja Individu</option>
+                  <option value="Pekerja Berkumpulan">Pekerja Berkumpulan</option>
+                  <option value="Bukan Pekerja (Individu)">Bukan Pekerja (Individu)</option>
+                  <option value="Bukan Pekerja (Berkumpulan)">Bukan Pekerja (Berkumpulan)</option>
+                </select>
+              </div>
+            </div>
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+            <div class="form-row">
+              <label>Jenis Pendaftaran <span class="req">*</span></label>
+              <div>
+                <select id="jenisDaftarPengadu" class="form-control" onchange="kawalJenisDaftarPengadu()">
+                  <option value="MyKad" selected>MyKad</option>
+                  <option value="Pasport">Pasport</option>
+                </select>
+              </div>
+            </div>
 
-        const label = btn.querySelector(".menu-label").textContent.trim();
-        const remark = btn.dataset.remark;
-        const action = btn.dataset.action;
+            <div class="form-row">
+              <label id="lblNoPendPengadu">No. MyKad <span class="req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  id="noPendPengadu"
+                  class="form-control"
+                  placeholder="Contoh: 880101-01-1234"
+                  maxlength="14"
+                  oninput="formatDanKiraUmur(this)"
+                />
+                <div class="helper-text" id="hintNoPendPengadu">Masukkan No. Kad Pengenalan</div>
+              </div>
+            </div>
 
-        previewTitle.textContent = label;
-        previewDetail.textContent = remark
-          ? `Remark: ${remark} | Action: ${action}`
-          : `Action: ${action}`;
-      });
-    });
-  </script>
-</body>
-</html>
+            <div class="form-row">
+              <label>Umur <span class="req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  id="umurPengadu"
+                  class="form-control"
+                  placeholder="Automatik dikira dari No. MyKad"
+                  readonly
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Nama <span class="req">*</span></label>
+              <div>
+                <input type="text" id="namaPengadu" class="form-control" placeholder="Nama penuh" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Jantina <span class="req">*</span></label>
+              <div class="radio-inline">
+                <label><input type="radio" name="jantinaPengadu" value="Lelaki" /> Lelaki</label>
+                <label><input type="radio" name="jantinaPengadu" value="Perempuan" /> Perempuan</label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Bangsa <span class="req">*</span></label>
+              <div>
+                <select id="bangsaPengadu" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Melayu">Melayu</option>
+                  <option value="Cina">Cina</option>
+                  <option value="India">India</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Jawatan <span class="req">*</span></label>
+              <div>
+                <input type="text" id="jawatanPengadu" class="form-control" placeholder="Jawatan" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Gaji Pokok <span class="req">*</span></label>
+              <div class="input-rm-wrap">
+                <span>RM</span>
+                <input
+                  type="text"
+                  id="gajiPokokPengadu"
+                  class="form-control"
+                  placeholder="Contoh: 1500.00"
+                  oninput="this.value = this.value.replace(/[^0-9.]/g, '')"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Alamat <span class="req">*</span></label>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <input type="text" id="alamatPengadu1" class="form-control" placeholder="Baris 1" />
+                <input type="text" id="alamatPengadu2" class="form-control" placeholder="Baris 2" />
+                <input type="text" id="alamatPengadu3" class="form-control" placeholder="Baris 3" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Poskod <span class="req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  id="poskodPengadu"
+                  class="form-control"
+                  style="max-width: 220px;"
+                  placeholder="Contoh: 50000"
+                  maxlength="5"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Negeri <span class="req">*</span></label>
+              <div>
+                <select id="negeriPengadu" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Johor">Johor</option>
+                  <option value="Kedah">Kedah</option>
+                  <option value="Kelantan">Kelantan</option>
+                  <option value="Melaka">Melaka</option>
+                  <option value="Negeri Sembilan">Negeri Sembilan</option>
+                  <option value="Pahang">Pahang</option>
+                  <option value="Perak">Perak</option>
+                  <option value="Perlis">Perlis</option>
+                  <option value="Pulau Pinang">Pulau Pinang</option>
+                  <option value="Sabah">Sabah</option>
+                  <option value="Sarawak">Sarawak</option>
+                  <option value="Selangor">Selangor</option>
+                  <option value="Terengganu">Terengganu</option>
+                  <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                  <option value="W.P. Labuan">W.P. Labuan</option>
+                  <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Bandar <span class="req">*</span></label>
+              <div>
+                <select id="bandarPengadu" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Kluang">Kluang</option>
+                  <option value="Johor Bahru">Johor Bahru</option>
+                  <option value="Batu Pahat">Batu Pahat</option>
+                  <option value="Muar">Muar</option>
+                  <option value="Segamat">Segamat</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Tel:</label>
+              <div>
+                <input type="text" id="telPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: 07-1234567" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Tel (H/p):</label>
+              <div>
+                <input type="text" id="hpPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: 012-3456789" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>E-mel</label>
+              <div>
+                <input type="email" id="emelPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: nama@email.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Warganegara <span class="req">*</span></label>
+              <div>
+                <select id="warganegaraPengadu" class="form-control">
+                  <option value="Malaysia" selected>Malaysia</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="dashed-divider" />
+
+            <!-- Bahagian Boleh Buka/Tutup: Maklumat Perkhidmatan -->
+            <div class="toggle-section-bar" onclick="togglePerkhidmatan()">
+              <h4>Maklumat Perkhidmatan</h4>
+              <span class="toggle-badge" id="badgePerkhidmatan">▼ Buka</span>
+            </div>
+
+            <div id="ruanganPerkhidmatan" style="display: none; margin-top: 16px;">
+              <div class="form-row">
+                <label>Tarikh Mula Kerja</label>
+                <div>
+                  <input type="date" id="tarikhMulaKerja" class="form-control" style="max-width: 240px;" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Tarikh Akhir Kerja</label>
+                <div>
+                  <input type="date" id="tarikhAkhirKerja" class="form-control" style="max-width: 240px;" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Diberi Kontrak?</label>
+                <div class="radio-inline">
+                  <label><input type="radio" name="adaKontrak" value="Ya" /> Ya</label>
+                  <label><input type="radio" name="adaKontrak" value="Tidak" checked /> Tidak</label>
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Penyata Gaji?</label>
+                <div class="radio-inline">
+                  <label><input type="radio" name="adaPenyata" value="Ya" /> Ya</label>
+                  <label><input type="radio" name="adaPenyata" value="Tidak" checked /> Tidak</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KAD KANAN: MAKLUMAT MAJIKAN -->
+        <div class="form-card">
+          <div class="form-card-header">Maklumat Majikan</div>
+          <div class="form-card-body">
+            <div class="ssm-link-wrap">
+              <a href="https://www.mydata-ssm.com.my/" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian MyData SSM</a>
+            </div>
+
+            <div class="form-row">
+              <label>Jenis Pendaftaran <span class="req">*</span></label>
+              <div>
+                <select id="jenisDaftarMajikan" class="form-control" onchange="kawalJenisDaftarMajikan()">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="SSM (Sdn. Bhd./Bhd.)">SSM (Sdn. Bhd./Bhd.)</option>
+                  <option value="SSM (Enterprise)">SSM (Enterprise)</option>
+                  <option value="MyKad">MyKad</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Nombor Pendaftaran <span class="req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  id="noPendMajikan"
+                  class="form-control"
+                  placeholder="Sila pilih jenis pendaftaran"
+                  disabled
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Nama Syarikat/ Nama Organisasi <span class="req">*</span></label>
+              <div>
+                <input type="text" id="namaMajikan" class="form-control" placeholder="Nama penuh" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Alamat Majikan <span class="req">*</span></label>
+              <div style="display: flex; flex-direction: column; gap: 8px
