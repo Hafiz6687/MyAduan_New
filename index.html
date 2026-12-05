@@ -585,6 +585,23 @@
             </div>
 
             <div class="form-row">
+              <label>Jenis Gaji <span class="req">*</span></label>
+              <div>
+                <select id="jenisGajiPengadu" class="form-control" onchange="kawalJenisGajiPengadu()">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Sebulan">Sebulan</option>
+                  <option value="Sehari">Sehari</option>
+                  <option value="Sejam">Sejam</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
+                <div id="ruanganJenisGajiLain" style="display: none; margin-top: 10px;">
+                  <input type="text" id="jenisGajiLainPengadu" class="form-control" placeholder="Nyatakan jenis gaji (Contoh: Komisen / Ikut Trip / Borong)" />
+                  <div class="helper-text">*Sila nyatakan jenis gaji lain</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
               <label>Alamat <span class="req">*</span></label>
               <div style="display: flex; flex-direction: column; gap: 8px;">
                 <input type="text" id="alamatPengadu1" class="form-control" placeholder="Baris 1" />
@@ -1132,6 +1149,18 @@
       } else {
         boxLain.style.display = "none";
         document.getElementById("bangsaLainPengadu").value = "";
+      }
+    }
+
+    // Kawalan Jenis Gaji Pengadu (Munculkan kotak free text jika Lain-lain dipilih)
+    function kawalJenisGajiPengadu() {
+      const jenisGaji = document.getElementById("jenisGajiPengadu").value;
+      const boxLain = document.getElementById("ruanganJenisGajiLain");
+      if (jenisGaji === "Lain-lain") {
+        boxLain.style.display = "block";
+      } else {
+        boxLain.style.display = "none";
+        document.getElementById("jenisGajiLainPengadu").value = "";
       }
     }
     
