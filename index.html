@@ -508,10 +508,13 @@
             <div class="form-row">
               <label>Warganegara <span class="req">*</span></label>
               <div>
-                <select id="warganegaraPengadu" class="form-control">
-                  <option value="Malaysia" selected>Malaysia</option>
-                  <option value="Lain-lain">Lain-lain</option>
-                </select>
+                <input
+                  type="text"
+                  id="warganegaraPengadu"
+                  class="form-control"
+                  value="Malaysia"
+                  readonly
+                />
               </div>
             </div>
 
@@ -1030,13 +1033,14 @@
       });
     });
 
-    // Kawalan Jenis Pendaftaran Pengadu & Auto-Kira Umur dari MyKad
+    // Kawalan Jenis Pendaftaran Pengadu, Warganegara & Auto-Kira Umur dari MyKad
     function kawalJenisDaftarPengadu() {
       const jenis = document.getElementById("jenisDaftarPengadu").value;
       const lbl = document.getElementById("lblNoPendPengadu");
       const inp = document.getElementById("noPendPengadu");
       const hint = document.getElementById("hintNoPendPengadu");
       const umur = document.getElementById("umurPengadu");
+      const warganegara = document.getElementById("warganegaraPengadu");
 
       inp.value = "";
       if (jenis === "MyKad") {
@@ -1044,6 +1048,11 @@
         inp.placeholder = "Contoh: 880101-01-1234";
         inp.maxLength = 14;
         hint.textContent = "Masukkan No. Kad Pengenalan";
+        
+        warganegara.value = "Malaysia";
+        warganegara.readOnly = true;
+        warganegara.placeholder = "";
+
         umur.readOnly = true;
         umur.value = "";
         umur.placeholder = "Automatik dikira dari No. MyKad";
@@ -1052,6 +1061,11 @@
         inp.placeholder = "Contoh: A12345678";
         inp.maxLength = 20;
         hint.textContent = "Masukkan No. Pasport";
+
+        warganegara.value = "";
+        warganegara.readOnly = false;
+        warganegara.placeholder = "Masukkan warganegara (Contoh: Indonesia)";
+
         umur.readOnly = false;
         umur.value = "";
         umur.placeholder = "Masukkan umur";
