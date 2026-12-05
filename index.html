@@ -549,13 +549,17 @@
             <div class="form-row">
               <label>Bangsa <span class="req">*</span></label>
               <div>
-                <select id="bangsaPengadu" class="form-control">
+                <select id="bangsaPengadu" class="form-control" onchange="kawalBangsaPengadu()">
                   <option value="">-Sila Pilih-</option>
                   <option value="Melayu">Melayu</option>
                   <option value="Cina">Cina</option>
                   <option value="India">India</option>
                   <option value="Lain-lain">Lain-lain</option>
                 </select>
+                <div id="ruanganBangsaLain" style="display: none; margin-top: 10px;">
+                  <input type="text" id="bangsaLainPengadu" class="form-control" placeholder="Nyatakan bangsa (Contoh: Iban / Kadazan / Sikh)" />
+                  <div class="helper-text">*Sila nyatakan bangsa lain</div>
+                </div>
               </div>
             </div>
 
@@ -1119,6 +1123,18 @@
       }
     }
 
+    // Kawalan Bangsa Pengadu (Munculkan kotak jika Lain-lain dipilih)
+    function kawalBangsaPengadu() {
+      const bangsa = document.getElementById("bangsaPengadu").value;
+      const boxLain = document.getElementById("ruanganBangsaLain");
+      if (bangsa === "Lain-lain") {
+        boxLain.style.display = "block";
+      } else {
+        boxLain.style.display = "none";
+        document.getElementById("bangsaLainPengadu").value = "";
+      }
+    }
+    
     // Kawalan Jenis Pendaftaran Majikan
     function kawalJenisDaftarMajikan() {
       const jenis = document.getElementById("jenisDaftarMajikan").value;
