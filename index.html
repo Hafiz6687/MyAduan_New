@@ -1071,6 +1071,7 @@
         el.value = digits;
       }
 
+      // Auto-kira Umur (apabila 6 digit pertama lengkap)
       if (digits.length >= 6) {
         const yy = parseInt(digits.slice(0, 2), 10);
         const currentYear = new Date().getFullYear();
@@ -1079,6 +1080,16 @@
         document.getElementById("umurPengadu").value = `${currentYear - birthYear} Tahun`;
       } else {
         document.getElementById("umurPengadu").value = "";
+      }
+
+      // Auto-detect Jantina (apabila kesemua 12 digit MyKad lengkap, tetapi masih boleh diubah manual)
+      if (digits.length === 12) {
+        const lastDigit = parseInt(digits.charAt(11), 10);
+        const jantinaAuto = lastDigit % 2 !== 0 ? "Lelaki" : "Perempuan";
+        const radioJantina = document.querySelector(`input[name="jantinaPengadu"][value="${jantinaAuto}"]`);
+        if (radioJantina) {
+          radioJantina.checked = true;
+        }
       }
     }
 
