@@ -506,15 +506,12 @@
             </div>
 
             <div class="form-row">
-              <label>Umur <span class="req">*</span></label>
+              <label>Warganegara <span class="req">*</span></label>
               <div>
-                <input
-                  type="text"
-                  id="umurPengadu"
-                  class="form-control"
-                  placeholder="Automatik dikira dari No. MyKad"
-                  readonly
-                />
+                <select id="warganegaraPengadu" class="form-control">
+                  <option value="Malaysia" selected>Malaysia</option>
+                  <option value="Lain-lain">Lain-lain</option>
+                </select>
               </div>
             </div>
 
@@ -530,6 +527,19 @@
               <div class="radio-inline">
                 <label><input type="radio" name="jantinaPengadu" value="Lelaki" /> Lelaki</label>
                 <label><input type="radio" name="jantinaPengadu" value="Perempuan" /> Perempuan</label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Umur <span class="req">*</span></label>
+              <div>
+                <input
+                  type="text"
+                  id="umurPengadu"
+                  class="form-control"
+                  placeholder="Automatik dikira dari No. MyKad"
+                  readonly
+                />
               </div>
             </div>
 
@@ -646,20 +656,10 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="form-row" style="margin-bottom: 0;">
               <label>E-mel</label>
               <div>
                 <input type="email" id="emelPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: nama@email.com" />
-              </div>
-            </div>
-
-            <div class="form-row" style="margin-bottom: 0;">
-              <label>Warganegara <span class="req">*</span></label>
-              <div>
-                <select id="warganegaraPengadu" class="form-control">
-                  <option value="Malaysia" selected>Malaysia</option>
-                  <option value="Lain-lain">Lain-lain</option>
-                </select>
               </div>
             </div>
           </div>
@@ -1082,7 +1082,7 @@
         document.getElementById("umurPengadu").value = "";
       }
 
-      // Auto-detect Jantina (apabila kesemua 12 digit MyKad lengkap, tetapi masih boleh diubah manual)
+      // Auto-detect Jantina (apabila 12 digit lengkap, masih boleh diubah secara manual)
       if (digits.length === 12) {
         const lastDigit = parseInt(digits.charAt(11), 10);
         const jantinaAuto = lastDigit % 2 !== 0 ? "Lelaki" : "Perempuan";
