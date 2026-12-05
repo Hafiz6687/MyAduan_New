@@ -267,31 +267,6 @@
       margin: 22px 0;
     }
 
-    .toggle-section-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      padding: 4px 0;
-      user-select: none;
-    }
-
-    .toggle-section-bar h4 {
-      color: #2563eb;
-      font-size: 14.5px;
-      font-weight: 700;
-    }
-
-    .toggle-badge {
-      font-size: 12px;
-      font-weight: 600;
-      color: #475569;
-      background-color: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
     .ssm-link-wrap {
       display: flex;
       justify-content: flex-end;
@@ -678,7 +653,7 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="form-row" style="margin-bottom: 0;">
               <label>Warganegara <span class="req">*</span></label>
               <div>
                 <select id="warganegaraPengadu" class="form-control">
@@ -687,53 +662,16 @@
                 </select>
               </div>
             </div>
-
-            <hr class="dashed-divider" />
-
-            <!-- Bahagian Boleh Buka/Tutup: Maklumat Perkhidmatan -->
-            <div class="toggle-section-bar" onclick="togglePerkhidmatan()">
-              <h4>Maklumat Perkhidmatan</h4>
-              <span class="toggle-badge" id="badgePerkhidmatan">▼ Buka</span>
-            </div>
-
-            <div id="ruanganPerkhidmatan" style="display: none; margin-top: 16px;">
-              <div class="form-row">
-                <label>Tarikh Mula Kerja</label>
-                <div>
-                  <input type="date" id="tarikhMulaKerja" class="form-control" style="max-width: 240px;" />
-                </div>
-              </div>
-              <div class="form-row">
-                <label>Tarikh Akhir Kerja</label>
-                <div>
-                  <input type="date" id="tarikhAkhirKerja" class="form-control" style="max-width: 240px;" />
-                </div>
-              </div>
-              <div class="form-row">
-                <label>Diberi Kontrak?</label>
-                <div class="radio-inline">
-                  <label><input type="radio" name="adaKontrak" value="Ya" /> Ya</label>
-                  <label><input type="radio" name="adaKontrak" value="Tidak" checked /> Tidak</label>
-                </div>
-              </div>
-              <div class="form-row">
-                <label>Penyata Gaji?</label>
-                <div class="radio-inline">
-                  <label><input type="radio" name="adaPenyata" value="Ya" /> Ya</label>
-                  <label><input type="radio" name="adaPenyata" value="Tidak" checked /> Tidak</label>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
-        <!-- KAD KANAN: MAKLUMAT MAJIKAN (DILENGKAPKAN SEPENUHNYA) -->
+        <!-- KAD KANAN: MAKLUMAT MAJIKAN -->
         <div class="form-card">
           <div class="form-card-header">Maklumat Majikan</div>
           <div class="form-card-body">
             <div class="ssm-link-wrap">
               <a href="https://github.com/Hafiz6687/eLC/actions#start-of-content" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian Majikan LMD</a>
-              <a href="https://www.mydata-ssm.com.my/" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian MyData SSM</a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian MyData SSM</a>
             </div>
 
             <div class="form-row">
@@ -900,7 +838,7 @@
               </div>
             </div>
 
-            <!-- RUANGAN ALAMAT TEMPAT PEKERJAAN (DILENGKAPKAN DENGAN NAMA TEMPAT, POSKOD, NEGERI & BANDAR) -->
+            <!-- RUANGAN ALAMAT TEMPAT PEKERJAAN -->
             <div id="ruanganAlamatKerja" style="display: none; background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 16px;">
               <div class="form-row">
                 <label>Alamat Tempat Pekerjaan <span class="req">*</span></label>
@@ -1156,7 +1094,7 @@
       }
     }
 
-    // Kawalan Jenis Pendaftaran Majikan (Lengkap: SSM Enterprise, MyKad, Lain-lain)
+    // Kawalan Jenis Pendaftaran Majikan
     function kawalJenisDaftarMajikan() {
       const jenis = document.getElementById("jenisDaftarMajikan").value;
       const inp = document.getElementById("noPendMajikan");
@@ -1208,7 +1146,7 @@
       }
     }
 
-    // Kawalan Sektor Majikan (Munculkan kotak jika Lain-lain dipilih)
+    // Kawalan Sektor Majikan
     function kawalSektorMajikan() {
       const sektor = document.getElementById("sektorMajikan").value;
       const boxLain = document.getElementById("ruanganSektorLain");
@@ -1247,19 +1185,6 @@
       } else if (poskod.startsWith("40")) {
         elNegeri.value = "Selangor";
         elBandar.value = "Shah Alam";
-      }
-    }
-
-    // Togol Maklumat Perkhidmatan
-    function togglePerkhidmatan() {
-      const box = document.getElementById("ruanganPerkhidmatan");
-      const badge = document.getElementById("badgePerkhidmatan");
-      if (box.style.display === "none") {
-        box.style.display = "block";
-        badge.textContent = "▲ Sembunyi";
-      } else {
-        box.style.display = "none";
-        badge.textContent = "▼ Buka";
       }
     }
 
