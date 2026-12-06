@@ -1542,7 +1542,12 @@
 
     function formatDanKiraUmur(el) {
       const jenis = document.getElementById("jenisDaftarPengadu").value;
-      if (jenis !== "MyKad") return;
+      if (jenis !== "MyKad") {
+        const pos = el.selectionStart;
+        el.value = el.value.toUpperCase();
+        el.setSelectionRange(pos, pos);
+        return;
+      }
 
       let digits = el.value.replace(/\D/g, "").slice(0, 12);
       if (digits.length > 8) {
