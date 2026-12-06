@@ -910,16 +910,7 @@
             <div class="form-row">
               <label>Bandar <span class="req">*</span></label>
               <div>
-                <select id="bandarPengadu" class="form-control">
-                  <option value="">-Sila Pilih-</option>
-                  <option value="Kluang">Kluang</option>
-                  <option value="Johor Bahru">Johor Bahru</option>
-                  <option value="Batu Pahat">Batu Pahat</option>
-                  <option value="Muar">Muar</option>
-                  <option value="Segamat">Segamat</option>
-                  <option value="Kuala Lumpur">Kuala Lumpur</option>
-                  <option value="Shah Alam">Shah Alam</option>
-                </select>
+                <input type="text" id="bandarPengadu" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
               </div>
             </div>
 
@@ -1065,16 +1056,7 @@
             <div class="form-row">
               <label>Bandar <span class="req">*</span></label>
               <div>
-                <select id="bandarMajikan" class="form-control">
-                  <option value="">-Sila Pilih-</option>
-                  <option value="Kluang">Kluang</option>
-                  <option value="Johor Bahru">Johor Bahru</option>
-                  <option value="Batu Pahat">Batu Pahat</option>
-                  <option value="Muar">Muar</option>
-                  <option value="Segamat">Segamat</option>
-                  <option value="Kuala Lumpur">Kuala Lumpur</option>
-                  <option value="Shah Alam">Shah Alam</option>
-                </select>
+                <input type="text" id="bandarMajikan" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
               </div>
             </div>
 
@@ -1174,16 +1156,7 @@
               <div class="form-row" style="margin-bottom: 0;">
                 <label>Bandar Tempat Pekerjaan <span class="req">*</span></label>
                 <div>
-                  <select id="bandarKerja" class="form-control">
-                    <option value="">-Sila Pilih-</option>
-                    <option value="Kluang">Kluang</option>
-                    <option value="Johor Bahru">Johor Bahru</option>
-                    <option value="Batu Pahat">Batu Pahat</option>
-                    <option value="Muar">Muar</option>
-                    <option value="Segamat">Segamat</option>
-                    <option value="Kuala Lumpur">Kuala Lumpur</option>
-                    <option value="Shah Alam">Shah Alam</option>
-                  </select>
+                  <input type="text" id="bandarKerja" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
                 </div>
               </div>
             </div>
@@ -1779,28 +1752,93 @@
       if (poskod.length !== 5) return;
       const elNegeri = document.getElementById(idNegeri);
       const elBandar = document.getElementById(idBandar);
+      const p3 = poskod.slice(0, 3);
+      const p2 = poskod.slice(0, 2);
 
-      if (poskod.startsWith("86")) {
+      // Reset manualOverride supaya nilai auto-detect baharu tidak disekat
+      elBandar.dataset.manualOverride = "false";
+
+      if (p3 === "868" || p3 === "869") {
+        elNegeri.value = "Johor";
+        elBandar.value = "Mersing";
+      } else if (p2 === "86") {
         elNegeri.value = "Johor";
         elBandar.value = "Kluang";
-      } else if (poskod.startsWith("80") || poskod.startsWith("81") || poskod.startsWith("82")) {
+      } else if (p3 === "817") {
+        elNegeri.value = "Johor";
+        elBandar.value = "Pasir Gudang";
+      } else if (p3 === "819") {
+        elNegeri.value = "Johor";
+        elBandar.value = "Kota Tinggi";
+      } else if (p3 === "810") {
+        elNegeri.value = "Johor";
+        elBandar.value = "Kulai";
+      } else if (p2 === "80" || p2 === "81") {
         elNegeri.value = "Johor";
         elBandar.value = "Johor Bahru";
-      } else if (poskod.startsWith("83")) {
+      } else if (p2 === "82") {
+        elNegeri.value = "Johor";
+        elBandar.value = "Pontian";
+      } else if (p2 === "83") {
         elNegeri.value = "Johor";
         elBandar.value = "Batu Pahat";
-      } else if (poskod.startsWith("84")) {
+      } else if (p2 === "84") {
         elNegeri.value = "Johor";
         elBandar.value = "Muar";
-      } else if (poskod.startsWith("85")) {
+      } else if (p2 === "85") {
         elNegeri.value = "Johor";
         elBandar.value = "Segamat";
-      } else if (poskod.startsWith("50") || poskod.startsWith("51") || poskod.startsWith("52")) {
+      } else if (p2 === "50" || p2 === "51" || p2 === "52" || p2 === "53" || p2 === "54" || p2 === "55" || p2 === "56" || p2 === "57" || p2 === "58" || p2 === "59" || p2 === "60") {
         elNegeri.value = "W.P. Kuala Lumpur";
         elBandar.value = "Kuala Lumpur";
-      } else if (poskod.startsWith("40")) {
+      } else if (p2 === "62") {
+        elNegeri.value = "W.P. Putrajaya";
+        elBandar.value = "Putrajaya";
+      } else if (p2 === "87") {
+        elNegeri.value = "W.P. Labuan";
+        elBandar.value = "Labuan";
+      } else if (p2 === "40") {
         elNegeri.value = "Selangor";
         elBandar.value = "Shah Alam";
+      } else if (p2 === "46" || p2 === "47") {
+        elNegeri.value = "Selangor";
+        elBandar.value = "Petaling Jaya";
+      } else if (p2 === "41" || p2 === "42") {
+        elNegeri.value = "Selangor";
+        elBandar.value = "Klang";
+      } else if (p2 === "75" || p2 === "76" || p2 === "77" || p2 === "78") {
+        elNegeri.value = "Melaka";
+        elBandar.value = "Melaka";
+      } else if (p2 === "70" || p2 === "71" || p2 === "72" || p2 === "73") {
+        elNegeri.value = "Negeri Sembilan";
+        elBandar.value = "Seremban";
+      } else if (p2 === "25" || p2 === "26" || p2 === "27" || p2 === "28") {
+        elNegeri.value = "Pahang";
+        elBandar.value = "Kuantan";
+      } else if (p2 === "20" || p2 === "21" || p2 === "22" || p2 === "23" || p2 === "24") {
+        elNegeri.value = "Terengganu";
+        elBandar.value = "Kuala Terengganu";
+      } else if (p2 === "15" || p2 === "16" || p2 === "17" || p2 === "18") {
+        elNegeri.value = "Kelantan";
+        elBandar.value = "Kota Bharu";
+      } else if (p2 === "30" || p2 === "31" || p2 === "32" || p2 === "33" || p2 === "34" || p2 === "35" || p2 === "36") {
+        elNegeri.value = "Perak";
+        elBandar.value = "Ipoh";
+      } else if (p2 === "10" || p2 === "11" || p2 === "12" || p2 === "13" || p2 === "14") {
+        elNegeri.value = "Pulau Pinang";
+        elBandar.value = "George Town";
+      } else if (p2 === "05" || p2 === "06" || p2 === "07" || p2 === "08" || p2 === "09") {
+        elNegeri.value = "Kedah";
+        elBandar.value = "Alor Setar";
+      } else if (p2 === "01" || p2 === "02") {
+        elNegeri.value = "Perlis";
+        elBandar.value = "Kangar";
+      } else if (p2 === "88" || p2 === "89" || p2 === "90" || p2 === "91") {
+        elNegeri.value = "Sabah";
+        elBandar.value = "Kota Kinabalu";
+      } else if (p2 === "93" || p2 === "94" || p2 === "95" || p2 === "96" || p2 === "97" || p2 === "98") {
+        elNegeri.value = "Sarawak";
+        elBandar.value = "Kuching";
       }
     }
 
@@ -2641,16 +2679,19 @@
         "alamatPengadu1",
         "alamatPengadu2",
         "alamatPengadu3",
+        "bandarPengadu",
         "namaMajikan",
         "namaPemilikMajikan",
         "alamatMajikan1",
         "alamatMajikan2",
         "alamatMajikan3",
+        "bandarMajikan",
         "namaPengurus",
         "namaTempatKerja",
         "alamatKerja1",
         "alamatKerja2",
         "alamatKerja3",
+        "bandarKerja",
         "sektorLainMajikan",
         "jenisPerniagaan"
       ];
