@@ -633,6 +633,32 @@
     >
       <span class="menu-label">SENARAI ADUAN</span>
     </button>
+
+    <div class="stats" style="margin-top: auto; text-align: left; font-size: 11.5px; padding-top: 14px; color: #cbd5e1; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+      <div
+        id="infoPejabatSidebar"
+        contenteditable="true"
+        spellcheck="false"
+        style="outline: none; line-height: 1.45; padding: 8px; border-radius: 8px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
+        onfocus="this.style.backgroundColor='#334155'; this.style.color='#ffffff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+        onblur="this.style.backgroundColor='transparent'; this.style.color='#cbd5e1'; this.style.boxShadow='none'; simpanInfoPejabatSidebar(this);"
+        oninput="simpanInfoPejabatSidebar(this);"
+        title="Klik untuk edit maklumat pejabat"
+      ><strong style="color: #ffffff;">PEJABAT TENAGA KERJA KLUANG</strong><br>
+(KLUANG LABOUR OFFICE)<br>
+(KEMENTERIAN SUMBER MANUSIA)<br>
+(MINISTRY OF HUMAN RESOURCES)<br>
+JALAN PEJABAT KERAJAAN<br>
+86000 KLUANG<br>
+JOHOR DARUL TAKZIM
+<br><br>
+Telefon : 07-772 1646/2646<br>
+Telekerja : 07-7737111<br>
+E-mel : jtkdkluang@mohr.gov.my<br>
+Portal rasmi : jtksm.mohr.gov.my
+<br><br>
+<strong style="color: #93c5fd;">“Pekerja MADANI Kesuma Bangsa”</strong></div>
+    </div>
   </aside>
 
   <main class="main-content">
@@ -1373,8 +1399,39 @@
     let indexPaparanSemasa = -1;
 
     document.addEventListener("DOMContentLoaded", () => {
+      muatkanInfoPejabatSidebar();
       renderSenaraiAduan();
     });
+
+    async function simpanInfoPejabatSidebar(el) {
+      const htmlVal = el.innerHTML;
+      localStorage.setItem("myAduan_infoPejabatSidebar", htmlVal);
+
+      try {
+        if (window.db && window.doc && window.setDoc) {
+          const docRef = window.doc(window.db, "data_pengguna", "profil_hafiz_abubakar");
+          await window.setDoc(
+            docRef,
+            {
+              infoPejabatSidebar: htmlVal,
+              kemaskiniTerakhir: new Date().toISOString()
+            },
+            { merge: true }
+          );
+        }
+      } catch (err) {
+        console.error("Gagal menyimpan info pejabat ke awan:", err);
+      }
+    }
+
+    function muatkanInfoPejabatSidebar() {
+      const el = document.getElementById("infoPejabatSidebar");
+      if (!el) return;
+      const saved = localStorage.getItem("myAduan_infoPejabatSidebar");
+      if (saved) {
+        el.innerHTML = saved;
+      }
+    }
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
