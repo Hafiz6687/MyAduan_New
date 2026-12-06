@@ -1247,8 +1247,8 @@
         </div>
       </div>
 
-      <!-- KAD BAWAH: MAKLUMAT TUNTUTAN -->
-      <div class="form-card" style="margin-bottom: 0;">
+      <!-- KAD MAKLUMAT TUNTUTAN -->
+      <div class="form-card">
         <div class="form-card-header" id="tajukMaklumatTuntutan">Maklumat Tuntutan</div>
         <div class="form-card-body">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
@@ -1272,6 +1272,36 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- KAD BAHARU 1: MAKLUMAT TAMBAHAN (DI LUAR KAD MAKLUMAT TUNTUTAN) -->
+      <div class="form-card">
+        <div class="form-card-header">Maklumat Tambahan</div>
+        <div class="form-card-body">
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 600; color: #1e293b; cursor: pointer;">
+            <input type="checkbox" id="cbRahsiakanIdentiti" style="margin-top: 3px; width: 16px; height: 16px;" />
+            <div>
+              <div>Pengadu mohon identitinya dirahsiakan</div>
+              <div class="helper-text" style="margin-top: 2px; font-weight: 400;">*Tandakan jika Pengadu mohon identitinya dirahsiakan</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- KAD BAHARU 2: ULASAN PEGAWAI (DI LUAR KAD MAKLUMAT TUNTUTAN) -->
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header">Ulasan Pegawai</div>
+        <div class="form-card-body">
+          <div class="helper-text" style="margin-top: 0; margin-bottom: 10px; font-size: 12.5px;">
+            *Masukkan ulasan rasmi tambahan atau catatan khusus pegawai di ruangan ini.
+          </div>
+          <textarea
+            id="ulasanPegawai"
+            rows="4"
+            class="form-control"
+            placeholder="Taipkan ulasan pegawai di sini..."
+          ></textarea>
 
           <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
             <button type="button" class="btn-success" onclick="hantarBorangAduan()">Daftar</button>
@@ -2308,7 +2338,9 @@
         sektorLainMajikan: document.getElementById("sektorLainMajikan").value,
         jenisPerniagaan: document.getElementById("jenisPerniagaan").value,
         senaraiPengaduLain: JSON.parse(JSON.stringify(senaraiPengaduLain)),
-        senaraiAduan: JSON.parse(JSON.stringify(senaraiAduan))
+        senaraiAduan: JSON.parse(JSON.stringify(senaraiAduan)),
+        cbRahsiakanIdentiti: document.getElementById("cbRahsiakanIdentiti").checked,
+        ulasanPegawai: document.getElementById("ulasanPegawai").value
       };
 
       const tahunSemasa = now.getFullYear();
@@ -2378,7 +2410,7 @@
 
     function resetBorangAduanLangsung() {
       const container = document.getElementById("form-aduan-langsung");
-      container.querySelectorAll('input[type="text"], input[type="email"], input[type="number"], input[type="date"]').forEach((inp) => {
+      container.querySelectorAll('input[type="text"], input[type="email"], input[type="number"], input[type="date"], textarea').forEach((inp) => {
         inp.value = "";
         inp.dataset.manualOverride = "false";
       });
@@ -2569,9 +2601,12 @@
       document.getElementById("sektorLainMajikan").value = d.sektorLainMajikan || "";
       document.getElementById("jenisPerniagaan").value = d.jenisPerniagaan || "";
 
-      // 4. Pulihkan Senarai Tuntutan / Aduan
+      // 4. Pulihkan Senarai Tuntutan / Aduan & Maklumat Tambahan / Ulasan Pegawai
       senaraiAduan = d.senaraiAduan ? JSON.parse(JSON.stringify(d.senaraiAduan)) : [];
       renderJadualAduan();
+
+      document.getElementById("cbRahsiakanIdentiti").checked = !!d.cbRahsiakanIdentiti;
+      document.getElementById("ulasanPegawai").value = d.ulasanPegawai || "";
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
