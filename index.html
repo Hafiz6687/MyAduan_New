@@ -585,14 +585,15 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <!-- RUANGAN PEKERJAAN & GAJI (DISEMBUNYIKAN JIKA BUKAN PEKERJA) -->
+            <div class="form-row" id="ruanganJawatanPengadu">
               <label>Jawatan <span class="req">*</span></label>
               <div>
                 <input type="text" id="jawatanPengadu" class="form-control" placeholder="Jawatan" />
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="form-row" id="ruanganGajiPokokPengadu">
               <label>Gaji Pokok <span class="req">*</span></label>
               <div class="input-rm-wrap">
                 <span>RM</span>
@@ -606,7 +607,7 @@
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="form-row" id="ruanganJenisGajiPengadu">
               <label>Jenis Gaji <span class="req">*</span></label>
               <div>
                 <select id="jenisGajiPengadu" class="form-control" onchange="kawalJenisGajiPengadu()">
@@ -1106,7 +1107,7 @@
     });
 
     // =========================================================================
-    // KAWALAN JENIS PENGADU (INDIVIDU VS BERKUMPULAN) & PENGADU-PENGADU LAIN
+    // KAWALAN JENIS PENGADU (INDIVIDU/BERKUMPULAN & PEKERJA/BUKAN PEKERJA)
     // =========================================================================
     let senaraiPengaduLain = [];
 
@@ -1114,12 +1115,29 @@
       const jenis = document.getElementById("jenisPengadu").value;
       const isBerkumpulan =
         jenis === "Pekerja Berkumpulan" || jenis === "Bukan Pekerja (Berkumpulan)";
+      const isBukanPekerja =
+        jenis === "Bukan Pekerja (Individu)" || jenis === "Bukan Pekerja (Berkumpulan)";
 
       const boxBilangan = document.getElementById("ruanganBilanganPengadu");
       const inpBilangan = document.getElementById("bilanganPengadu");
       const lblNama = document.getElementById("lblNamaPengadu");
       const kadPengaduLain = document.getElementById("kadPengaduLain");
       const tajukTuntutan = document.getElementById("tajukMaklumatTuntutan");
+
+      // Kawalan sembunyi/papar Jawatan, Gaji Pokok & Jenis Gaji untuk Bukan Pekerja
+      const rowJawatan = document.getElementById("ruanganJawatanPengadu");
+      const rowGajiPokok = document.getElementById("ruanganGajiPokokPengadu");
+      const rowJenisGaji = document.getElementById("ruanganJenisGajiPengadu");
+
+      if (isBukanPekerja) {
+        rowJawatan.style.display = "none";
+        rowGajiPokok.style.display = "none";
+        rowJenisGaji.style.display = "none";
+      } else {
+        rowJawatan.style.display = "grid";
+        rowGajiPokok.style.display = "grid";
+        rowJenisGaji.style.display = "grid";
+      }
 
       if (isBerkumpulan) {
         boxBilangan.style.display = "grid";
