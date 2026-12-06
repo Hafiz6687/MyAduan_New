@@ -1323,229 +1323,6 @@ Portal rasmi : jtksm.mohr.gov.my
           ></textarea>
 
           <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
-            <button type="button" class="btn-success" onclick="hantarBorangAduan()">Daftar</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- BORANG PENDAFTARAN ADUAN (TELEKERJA - LAMPIRAN 3) -->
-    <div id="form-aduan-telekerja" style="display: none;">
-      <div class="form-grid-2">
-        <!-- KAD KIRI: BUTIRAN PENGADU -->
-        <div class="form-card">
-          <div class="form-card-header">BUTIRAN PENGADU</div>
-          <div class="form-card-body">
-            <div class="form-row">
-              <label>Nama Pengadu <span class="req">*</span></label>
-              <div>
-                <input type="text" id="tkNamaPengadu" class="form-control" placeholder="Nama penuh pengadu" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Alamat <span class="req">*</span></label>
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <input type="text" id="tkAlamatPengadu1" class="form-control" placeholder="Baris 1" />
-                <input type="text" id="tkAlamatPengadu2" class="form-control" placeholder="Baris 2" />
-                <input type="text" id="tkAlamatPengadu3" class="form-control" placeholder="Baris 3" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Poskod</label>
-              <div>
-                <input
-                  type="text"
-                  id="tkPoskodPengadu"
-                  class="form-control"
-                  style="max-width: 220px;"
-                  placeholder="Contoh: 86000"
-                  maxlength="5"
-                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'tkNegeriPengadu', 'tkBandarPengadu');"
-                />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Negeri</label>
-              <div>
-                <select id="tkNegeriPengadu" class="form-control">
-                  <option value="">-Sila Pilih-</option>
-                  <option value="Johor">Johor</option>
-                  <option value="Kedah">Kedah</option>
-                  <option value="Kelantan">Kelantan</option>
-                  <option value="Melaka">Melaka</option>
-                  <option value="Negeri Sembilan">Negeri Sembilan</option>
-                  <option value="Pahang">Pahang</option>
-                  <option value="Perak">Perak</option>
-                  <option value="Perlis">Perlis</option>
-                  <option value="Pulau Pinang">Pulau Pinang</option>
-                  <option value="Sabah">Sabah</option>
-                  <option value="Sarawak">Sarawak</option>
-                  <option value="Selangor">Selangor</option>
-                  <option value="Terengganu">Terengganu</option>
-                  <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
-                  <option value="W.P. Labuan">W.P. Labuan</option>
-                  <option value="W.P. Putrajaya">W.P. Putrajaya</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Bandar</label>
-              <div>
-                <input type="text" id="tkBandarPengadu" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>No. Kad Pengenalan</label>
-              <div>
-                <div style="display: flex; gap: 8px;">
-                  <select id="tkJenisIdPengadu" class="form-control" style="max-width: 115px;" onchange="kawalIdTelekerja()">
-                    <option value="MyKad" selected>MyKad</option>
-                    <option value="Pasport">Pasport</option>
-                  </select>
-                  <input
-                    type="text"
-                    id="tkNoKpPengadu"
-                    class="form-control"
-                    placeholder="Contoh: 880101-01-1234"
-                    maxlength="14"
-                    oninput="formatIdTelekerja(this)"
-                  />
-                </div>
-                <div class="helper-text">*Biarkan kosong jika pengadu tidak dapat mengemukakan No. KP</div>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>No. Telefon</label>
-              <div>
-                <input type="text" id="tkTelPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: 011-13064456" />
-              </div>
-            </div>
-
-            <div class="form-row" style="margin-bottom: 0;">
-              <label>Email</label>
-              <div>
-                <input type="email" id="tkEmelPengadu" class="form-control" style="max-width: 280px;" placeholder="Contoh: nama@email.com" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- KAD KANAN: BUTIRAN TEMPAT PEKERJAAN -->
-        <div class="form-card">
-          <div class="form-card-header">BUTIRAN TEMPAT PEKERJAAN</div>
-          <div class="form-card-body">
-            <div class="ssm-link-wrap">
-              <a href="https://github.com/Hafiz6687/eLC/actions#start-of-content" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian Majikan LMD</a>
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian MyData SSM</a>
-            </div>
-
-            <div class="form-row">
-              <label>Nama Majikan / Syarikat <span class="req">*</span></label>
-              <div>
-                <input type="text" id="tkNamaMajikan" class="form-control" placeholder="Nama penuh syarikat / majikan" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Alamat Tempat Pekerjaan <span class="req">*</span></label>
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <input type="text" id="tkAlamatKerja1" class="form-control" placeholder="Baris 1" />
-                <input type="text" id="tkAlamatKerja2" class="form-control" placeholder="Baris 2" />
-                <input type="text" id="tkAlamatKerja3" class="form-control" placeholder="Baris 3" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Poskod</label>
-              <div>
-                <input
-                  type="text"
-                  id="tkPoskodKerja"
-                  class="form-control"
-                  style="max-width: 220px;"
-                  placeholder="Contoh: 86000"
-                  maxlength="5"
-                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'tkNegeriKerja', 'tkBandarKerja');"
-                />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Negeri</label>
-              <div>
-                <select id="tkNegeriKerja" class="form-control">
-                  <option value="">-Sila Pilih-</option>
-                  <option value="Johor">Johor</option>
-                  <option value="Kedah">Kedah</option>
-                  <option value="Kelantan">Kelantan</option>
-                  <option value="Melaka">Melaka</option>
-                  <option value="Negeri Sembilan">Negeri Sembilan</option>
-                  <option value="Pahang">Pahang</option>
-                  <option value="Perak">Perak</option>
-                  <option value="Perlis">Perlis</option>
-                  <option value="Pulau Pinang">Pulau Pinang</option>
-                  <option value="Sabah">Sabah</option>
-                  <option value="Sarawak">Sarawak</option>
-                  <option value="Selangor">Selangor</option>
-                  <option value="Terengganu">Terengganu</option>
-                  <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
-                  <option value="W.P. Labuan">W.P. Labuan</option>
-                  <option value="W.P. Putrajaya">W.P. Putrajaya</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Bandar</label>
-              <div>
-                <input type="text" id="tkBandarKerja" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>Wakil majikan yang boleh dihubungi</label>
-              <div>
-                <input type="text" id="tkWakilMajikan" class="form-control" placeholder="Nama pengurus / penyelia / wakil majikan" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label>No. Telefon</label>
-              <div>
-                <input type="text" id="tkTelMajikan" class="form-control" style="max-width: 260px;" placeholder="Contoh: 012-7878491" />
-              </div>
-            </div>
-
-            <div class="form-row" style="margin-bottom: 0;">
-              <label>Email</label>
-              <div>
-                <input type="email" id="tkEmelMajikan" class="form-control" style="max-width: 280px;" placeholder="Contoh: syarikat@email.com" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- KAD BAWAH: BUTIRAN ISU ADUAN -->
-      <div class="form-card" style="margin-bottom: 0;">
-        <div class="form-card-header">BUTIRAN ISU ADUAN</div>
-        <div class="form-card-body">
-          <div style="font-size: 13.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Aduan kata—</div>
-          <textarea
-            id="tkButiranAduan"
-            rows="6"
-            class="form-control"
-            placeholder="Nyatakan kronologi dan butiran isu aduan pengadu di sini..."
-          ></textarea>
-          <div class="helper-text">*Sila nyatakan secara jelas kronologi kejadian dan isu aduan (contoh: kontrak perkhidmatan, cuti rehat mingguan, gaji, dll.)</div>
-
-          <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
             <button type="button" class="btn-success" onclick="hantarBorangTelekerja()">Daftar</button>
           </div>
         </div>
@@ -2825,6 +2602,19 @@ Portal rasmi : jtksm.mohr.gov.my
       kawalSektorMajikan();
       toggleAlamatTempatKerja();
       renderJadualAduan();
+
+      const containerTk = document.getElementById("form-aduan-telekerja");
+      if (containerTk) {
+        containerTk.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach((inp) => {
+          inp.value = "";
+          inp.dataset.manualOverride = "false";
+        });
+        containerTk.querySelectorAll("select").forEach((sel) => {
+          sel.selectedIndex = 0;
+        });
+        document.getElementById("tkJenisIdPengadu").value = "MyKad";
+        kawalIdTelekerja();
+      }
     }
 
     // =========================================================================
@@ -3043,6 +2833,289 @@ Portal rasmi : jtksm.mohr.gov.my
         localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
         renderSenaraiAduan();
       }
+    }
+
+    // =========================================================================
+    // FUNGSI BORANG ADUAN TELEKERJA (LAMPIRAN 3)
+    // =========================================================================
+    function kawalIdTelekerja() {
+      const jenis = document.getElementById("tkJenisIdPengadu").value;
+      const inp = document.getElementById("tkNoKpPengadu");
+      inp.value = "";
+      if (jenis === "MyKad") {
+        inp.placeholder = "Contoh: 880101-01-1234";
+        inp.maxLength = 14;
+      } else {
+        inp.placeholder = "Contoh: A12345678";
+        inp.maxLength = 20;
+      }
+    }
+
+    function formatIdTelekerja(el) {
+      const jenis = document.getElementById("tkJenisIdPengadu").value;
+      if (jenis === "MyKad") {
+        formatMyKadSahaja(el);
+      } else {
+        const pos = el.selectionStart;
+        el.value = el.value.toUpperCase();
+        el.setSelectionRange(pos, pos);
+      }
+    }
+
+    function hantarBorangTelekerja() {
+      const namaPengadu = document.getElementById("tkNamaPengadu").value.trim();
+      const namaMajikan = document.getElementById("tkNamaMajikan").value.trim();
+      const butiranAduan = document.getElementById("tkButiranAduan").value.trim();
+
+      if (!namaPengadu || !namaMajikan || !butiranAduan) {
+        alert("Sila lengkapkan sekurang-kurangnya Nama Pengadu, Nama Majikan / Syarikat, dan Butiran Isu Aduan.");
+        return;
+      }
+
+      janaPreviewBorangTelekerja();
+    }
+
+    function janaPreviewBorangTelekerja() {
+      const namaP = document.getElementById("tkNamaPengadu").value.trim();
+      const alamatP = [
+        document.getElementById("tkAlamatPengadu1").value.trim(),
+        document.getElementById("tkAlamatPengadu2").value.trim(),
+        document.getElementById("tkAlamatPengadu3").value.trim(),
+        [document.getElementById("tkPoskodPengadu").value.trim(), document.getElementById("tkBandarPengadu").value.trim()]
+          .filter(Boolean)
+          .join(" "),
+        document.getElementById("tkNegeriPengadu").value.trim()
+      ]
+        .filter(Boolean)
+        .join(", ");
+
+      const noKpP = document.getElementById("tkNoKpPengadu").value.trim() || "-";
+      const telP = document.getElementById("tkTelPengadu").value.trim();
+      const emelP = document.getElementById("tkEmelPengadu").value.trim();
+
+      const namaM = document.getElementById("tkNamaMajikan").value.trim().toUpperCase();
+      const alamatM = [
+        document.getElementById("tkAlamatKerja1").value.trim(),
+        document.getElementById("tkAlamatKerja2").value.trim(),
+        document.getElementById("tkAlamatKerja3").value.trim(),
+        [document.getElementById("tkPoskodKerja").value.trim(), document.getElementById("tkBandarKerja").value.trim()]
+          .filter(Boolean)
+          .join(" "),
+        document.getElementById("tkNegeriKerja").value.trim()
+      ]
+        .filter(Boolean)
+        .join(", ");
+
+      const wakilM = document.getElementById("tkWakilMajikan").value.trim();
+      const telM = document.getElementById("tkTelMajikan").value.trim();
+      const emelM = document.getElementById("tkEmelMajikan").value.trim();
+      const butiranAduan = document.getElementById("tkButiranAduan").value.trim();
+
+      const namaPegawai =
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR";
+
+      const now = new Date();
+      const bulanMY = [
+        "Januari", "Februari", "Mac", "April", "Mei", "Jun",
+        "Julai", "Ogos", "September", "Oktober", "November", "Disember"
+      ];
+      const tarikhTelekerja = `${now.getDate()} ${bulanMY[now.getMonth()]} ${now.getFullYear()}`;
+      const tarikhRingkas = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+      let jam = now.getHours();
+      const minit = String(now.getMinutes()).padStart(2, "0");
+      const ampmUpper = jam >= 12 ? "PTG" : "PG";
+      const ampmLower = jam >= 12 ? "petang" : "pagi";
+      jam = jam % 12 || 12;
+      const masaTelekerja = `${jam}:${minit} ${ampmUpper}`;
+      const masaRingkas = `${jam}.${minit} ${ampmLower}`;
+
+      const htmlBorang = `
+        <div class="kertas-borang-aduan">
+          <div class="ba-header">
+            <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" alt="Jata Negara" />
+            <div class="ba-header-title">JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA</div>
+            <div class="ba-header-subtitle">ADUAN MELALUI TELEKERJA</div>
+          </div>
+
+          <div class="ba-notes">
+            *Bagi pekerja yang telah diberhentikan/berhenti kerja, tuntutan berkaitan kewangan hendaklah dibuat secara fizikal ke Pejabat Tenaga Kerja berhampiran.
+          </div>
+
+          <!-- BUTIRAN PENGADU -->
+          <table class="ba-table" style="margin-bottom: 4px;">
+            <tr>
+              <td class="ba-sec-title">BUTIRAN PENGADU</td>
+            </tr>
+          </table>
+
+          <table class="ba-table" style="table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; margin-bottom: 10px;">
+            <colgroup>
+              <col style="width: 28%;" />
+              <col style="width: 3%;" />
+              <col style="width: 69%;" />
+            </colgroup>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Nama Pengadu</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${namaP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Alamat</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${alamatP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>No. Kad Pengenalan</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${noKpP}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>No. Telefon</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${telP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Email</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${emelP || "&nbsp;"}</td>
+            </tr>
+          </table>
+
+          <!-- BUTIRAN TEMPAT PEKERJAAN -->
+          <table class="ba-table" style="margin-bottom: 4px;">
+            <tr>
+              <td class="ba-sec-title">BUTIRAN TEMPAT PEKERJAAN</td>
+            </tr>
+          </table>
+
+          <table class="ba-table" style="table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; margin-bottom: 10px;">
+            <colgroup>
+              <col style="width: 28%;" />
+              <col style="width: 3%;" />
+              <col style="width: 69%;" />
+            </colgroup>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Nama Majikan/Syarikat</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${namaM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Alamat Tempat Pekerjaan</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${alamatM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Wakil majikan yang boleh dihubungi</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${wakilM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>No. Telefon</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${telM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Email</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${emelM || "&nbsp;"}</td>
+            </tr>
+          </table>
+
+          <!-- BUTIRAN ISU ADUAN -->
+          <table class="ba-table" style="margin-bottom: 0;">
+            <tr>
+              <td class="ba-sec-title">BUTIRAN ISU ADUAN</td>
+            </tr>
+          </table>
+          <div class="ba-aduan-box" style="min-height: 180px; margin-bottom: 16px;">
+            <div style="margin-bottom: 8px; font-weight: bold;">Aduan kata—</div>
+            <div style="white-space: pre-line; line-height: 1.45;">${butiranAduan}</div>
+          </div>
+
+          <!-- TANDATANGAN PEGAWAI PENERIMA -->
+          <table class="ba-table" style="table-layout: fixed; border-collapse: separate; border-spacing: 0 4px;">
+            <colgroup>
+              <col style="width: 24%;" />
+              <col style="width: 3%;" />
+              <col style="width: 73%;" />
+            </colgroup>
+            <tr>
+              <td style="border: none; padding-left: 2px; vertical-align: bottom;"><strong>Tandatangan Pegawai Penerima</strong></td>
+              <td style="border: none; vertical-align: bottom;">:</td>
+              <td style="border: none; vertical-align: bottom; padding-top: 26px;">
+                <div style="border-top: 1px solid #000000; width: 260px;">&nbsp;</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Nama</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none;">${namaPegawai}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Tarikh</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none;">${tarikhTelekerja}</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Masa</strong></td>
+              <td style="border: none;">:</td>
+              <td style="border: none;">${masaTelekerja}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const dataBorangMentah = {
+        modBorang: "TELEKERJA",
+        tkNamaPengadu: document.getElementById("tkNamaPengadu").value,
+        tkAlamatPengadu1: document.getElementById("tkAlamatPengadu1").value,
+        tkAlamatPengadu2: document.getElementById("tkAlamatPengadu2").value,
+        tkAlamatPengadu3: document.getElementById("tkAlamatPengadu3").value,
+        tkPoskodPengadu: document.getElementById("tkPoskodPengadu").value,
+        tkNegeriPengadu: document.getElementById("tkNegeriPengadu").value,
+        tkBandarPengadu: document.getElementById("tkBandarPengadu").value,
+        tkJenisIdPengadu: document.getElementById("tkJenisIdPengadu").value,
+        tkNoKpPengadu: document.getElementById("tkNoKpPengadu").value,
+        tkTelPengadu: document.getElementById("tkTelPengadu").value,
+        tkEmelPengadu: document.getElementById("tkEmelPengadu").value,
+        tkNamaMajikan: document.getElementById("tkNamaMajikan").value,
+        tkAlamatKerja1: document.getElementById("tkAlamatKerja1").value,
+        tkAlamatKerja2: document.getElementById("tkAlamatKerja2").value,
+        tkAlamatKerja3: document.getElementById("tkAlamatKerja3").value,
+        tkPoskodKerja: document.getElementById("tkPoskodKerja").value,
+        tkNegeriKerja: document.getElementById("tkNegeriKerja").value,
+        tkBandarKerja: document.getElementById("tkBandarKerja").value,
+        tkWakilMajikan: document.getElementById("tkWakilMajikan").value,
+        tkTelMajikan: document.getElementById("tkTelMajikan").value,
+        tkEmelMajikan: document.getElementById("tkEmelMajikan").value,
+        tkButiranAduan: document.getElementById("tkButiranAduan").value
+      };
+
+      const tahunSemasa = now.getFullYear();
+      const turutan = String(senaraiAduanDidaftarkan.length + 1).padStart(4, "0");
+      const noRujukanFinal =
+        indexEditRekod >= 0 && senaraiAduanDidaftarkan[indexEditRekod]
+          ? senaraiAduanDidaftarkan[indexEditRekod].noRujukan
+          : `TKJ/${tahunSemasa}/${turutan}`;
+
+      drafAduanSemasa = {
+        noRujukan: noRujukanFinal,
+        namaPengadu: namaP.toUpperCase() || "(TIADA NAMA)",
+        jenisPengadu: "Aduan Telekerja",
+        namaMajikan: namaM || "(TIADA NAMA MAJIKAN)",
+        tarikhDaftar: `${tarikhRingkas} (${masaRingkas})`,
+        htmlBorang: htmlBorang,
+        dataMentah: dataBorangMentah
+      };
+
+      document.getElementById("btnPreviewKemaskini").style.display = "inline-block";
+      document.getElementById("btnPreviewKemaskiniRekod").style.display = "none";
+      document.getElementById("btnPreviewSelesai").style.display = "inline-block";
+      document.getElementById("btnPreviewTutup").style.display = "none";
+
+      document.getElementById("previewKandunganBorangAduan").innerHTML = htmlBorang;
+      document.getElementById("printAreaBorangAduan").innerHTML = htmlBorang;
+      document.getElementById("modalPreviewBorangAduan").style.display = "flex";
     }
 
     // =========================================================================
