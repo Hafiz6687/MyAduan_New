@@ -135,6 +135,11 @@
       border-radius: 12px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
       overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .form-grid-2 .form-card {
+      margin-bottom: 0;
     }
 
     .form-card-header {
@@ -331,7 +336,7 @@
       background-color: #ef4444;
       color: #fff;
       border: none;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
       font-size: 12px;
       cursor: pointer;
@@ -471,12 +476,29 @@
             <div class="form-row">
               <label>Jenis Pengadu <span class="req">*</span></label>
               <div>
-                <select id="jenisPengadu" class="form-control">
+                <select id="jenisPengadu" class="form-control" onchange="kawalJenisPengadu()">
                   <option value="Pekerja Individu" selected>Pekerja Individu</option>
                   <option value="Pekerja Berkumpulan">Pekerja Berkumpulan</option>
                   <option value="Bukan Pekerja (Individu)">Bukan Pekerja (Individu)</option>
                   <option value="Bukan Pekerja (Berkumpulan)">Bukan Pekerja (Berkumpulan)</option>
                 </select>
+              </div>
+            </div>
+
+            <!-- RUANGAN BILANGAN PENGADU (MUNCUL BILA BERKUMPULAN) -->
+            <div class="form-row" id="ruanganBilanganPengadu" style="display: none;">
+              <label>Bilangan Pengadu <span class="req">*</span></label>
+              <div>
+                <input
+                  type="number"
+                  id="bilanganPengadu"
+                  class="form-control"
+                  style="max-width: 220px;"
+                  value="2"
+                  min="2"
+                  onchange="kemaskiniBilanganPengaduLain()"
+                />
+                <div class="helper-text">*Termasuk ketua pengadu</div>
               </div>
             </div>
 
@@ -519,7 +541,7 @@
             </div>
 
             <div class="form-row">
-              <label>Nama <span class="req">*</span></label>
+              <label id="lblNamaPengadu">Nama <span class="req">*</span></label>
               <div>
                 <input type="text" id="namaPengadu" class="form-control" placeholder="Nama penuh" />
               </div>
@@ -961,9 +983,38 @@
         </div>
       </div>
 
+      <!-- KAD BARU: MAKLUMAT PENGADU-PENGADU LAIN (MUNCUL BILA BERKUMPULAN) -->
+      <div class="form-card" id="kadPengaduLain" style="display: none;">
+        <div class="form-card-header" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;">
+          <span>Maklumat Pengadu-pengadu Lain</span>
+          <span style="font-size: 12px; font-weight: 500; color: #2563eb; font-style: italic;">* Senarai butiran pengadu yang terlibat dalam aduan berkumpulan.</span>
+        </div>
+        <div class="form-card-body">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+            <h4 style="font-size: 15px; font-weight: 700; color: #2563eb; margin: 0;">Senarai Pengadu Berkumpulan</h4>
+            <button type="button" class="btn-primary" onclick="tambahBarisPengaduLain()">+ Tambah Pengadu</button>
+          </div>
+
+          <table class="aduan-table">
+            <thead>
+              <tr>
+                <th style="width: 60px; text-align: center;">No.</th>
+                <th>Nama</th>
+                <th style="width: 25%;">No. KP / Pasport</th>
+                <th style="width: 22%;">Warganegara</th>
+                <th style="width: 90px; text-align: center;">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPengaduLain">
+              <!-- Baris pengadu lain dijana oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- KAD BAWAH: MAKLUMAT TUNTUTAN -->
-      <div class="form-card">
-        <div class="form-card-header">Maklumat Tuntutan</div>
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header" id="tajukMaklumatTuntutan">Maklumat Tuntutan</div>
         <div class="form-card-body">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <span style="color: #ef4444; font-size: 13px; font-weight: 500;">* Sila isi sekurang-kurangnya SATU tuntutan</span>
@@ -1054,6 +1105,132 @@
       });
     });
 
+    // =========================================================================
+    // KAWALAN JENIS PENGADU (INDIVIDU VS BERKUMPULAN) & PENGADU-PENGADU LAIN
+    // =========================================================================
+    let senaraiPengaduLain = [];
+
+    function kawalJenisPengadu() {
+      const jenis = document.getElementById("jenisPengadu").value;
+      const isBerkumpulan =
+        jenis === "Pekerja Berkumpulan" || jenis === "Bukan Pekerja (Berkumpulan)";
+
+      const boxBilangan = document.getElementById("ruanganBilanganPengadu");
+      const inpBilangan = document.getElementById("bilanganPengadu");
+      const lblNama = document.getElementById("lblNamaPengadu");
+      const kadPengaduLain = document.getElementById("kadPengaduLain");
+      const tajukTuntutan = document.getElementById("tajukMaklumatTuntutan");
+
+      if (isBerkumpulan) {
+        boxBilangan.style.display = "grid";
+        lblNama.innerHTML = 'Ketua Pengadu <span class="req">*</span>';
+        kadPengaduLain.style.display = "block";
+        tajukTuntutan.textContent = "Maklumat Tuntutan (Yang sama untuk semua pengadu lain)";
+
+        let bil = parseInt(inpBilangan.value, 10);
+        if (isNaN(bil) || bil < 2) {
+          bil = 2;
+          inpBilangan.value = 2;
+        }
+        selaraskanBarisPengaduLain(bil - 1);
+      } else {
+        boxBilangan.style.display = "none";
+        lblNama.innerHTML = 'Nama <span class="req">*</span>';
+        kadPengaduLain.style.display = "none";
+        tajukTuntutan.textContent = "Maklumat Tuntutan";
+      }
+    }
+
+    function selaraskanBarisPengaduLain(jumlahDiperlukan) {
+      while (senaraiPengaduLain.length < jumlahDiperlukan) {
+        senaraiPengaduLain.push({ nama: "", id: "", warganegara: "Malaysia" });
+      }
+      if (senaraiPengaduLain.length > jumlahDiperlukan) {
+        senaraiPengaduLain.length = jumlahDiperlukan;
+      }
+      renderJadualPengaduLain();
+    }
+
+    function kemaskiniBilanganPengaduLain() {
+      const inpBilangan = document.getElementById("bilanganPengadu");
+      let bil = parseInt(inpBilangan.value, 10);
+      if (isNaN(bil) || bil < 2) {
+        bil = 2;
+        inpBilangan.value = 2;
+      }
+      selaraskanBarisPengaduLain(bil - 1);
+    }
+
+    function tambahBarisPengaduLain() {
+      senaraiPengaduLain.push({ nama: "", id: "", warganegara: "Malaysia" });
+      document.getElementById("bilanganPengadu").value = senaraiPengaduLain.length + 1;
+      renderJadualPengaduLain();
+    }
+
+    function kemaskiniDataPengaduLain(index, field, value) {
+      if (senaraiPengaduLain[index]) {
+        senaraiPengaduLain[index][field] = value;
+      }
+    }
+
+    function hapusBarisPengaduLain(index) {
+      if (senaraiPengaduLain.length <= 1) {
+        alert("Aduan berkumpulan memerlukan sekurang-kurangnya 2 orang pengadu (termasuk ketua pengadu).");
+        return;
+      }
+      senaraiPengaduLain.splice(index, 1);
+      document.getElementById("bilanganPengadu").value = senaraiPengaduLain.length + 1;
+      renderJadualPengaduLain();
+    }
+
+    function renderJadualPengaduLain() {
+      const tbody = document.getElementById("tbodyPengaduLain");
+      if (senaraiPengaduLain.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Tiada pengadu lain direkodkan.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = senaraiPengaduLain
+        .map(
+          (item, i) => `
+          <tr>
+            <td style="text-align: center; font-weight: 600;">(${i + 1})</td>
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Nama Pengadu ${i + 2}"
+                value="${item.nama.replace(/"/g, "&quot;")}"
+                oninput="kemaskiniDataPengaduLain(${i}, 'nama', this.value)"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="No. KP / Pasport"
+                value="${item.id.replace(/"/g, "&quot;")}"
+                oninput="kemaskiniDataPengaduLain(${i}, 'id', this.value)"
+              />
+            </td>
+            <td>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Warganegara"
+                value="${item.warganegara.replace(/"/g, "&quot;")}"
+                oninput="kemaskiniDataPengaduLain(${i}, 'warganegara', this.value)"
+              />
+            </td>
+            <td style="text-align: center;">
+              <button type="button" class="btn-sm-del" onclick="hapusBarisPengaduLain(${i})" title="Hapus">🗑️</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
     // Kawalan Jenis Pendaftaran Pengadu, Warganegara & Auto-Kira Umur dari MyKad
     function kawalJenisDaftarPengadu() {
       const jenis = document.getElementById("jenisDaftarPengadu").value;
@@ -1069,7 +1246,7 @@
         inp.placeholder = "Contoh: 880101-01-1234";
         inp.maxLength = 14;
         hint.textContent = "Masukkan No. Kad Pengenalan";
-        
+
         warganegara.value = "Malaysia";
         warganegara.readOnly = true;
         warganegara.placeholder = "";
@@ -1140,7 +1317,7 @@
       }
     }
 
-    // Kawalan Bangsa Pengadu (Munculkan kotak jika Lain-lain dipilih)
+    // Kawalan Bangsa Pengadu
     function kawalBangsaPengadu() {
       const bangsa = document.getElementById("bangsaPengadu").value;
       const boxLain = document.getElementById("ruanganBangsaLain");
@@ -1152,7 +1329,7 @@
       }
     }
 
-    // Kawalan Jenis Gaji Pengadu (Munculkan kotak free text jika Lain-lain dipilih)
+    // Kawalan Jenis Gaji Pengadu
     function kawalJenisGajiPengadu() {
       const jenisGaji = document.getElementById("jenisGajiPengadu").value;
       const boxLain = document.getElementById("ruanganJenisGajiLain");
@@ -1163,7 +1340,7 @@
         document.getElementById("jenisGajiLainPengadu").value = "";
       }
     }
-    
+
     // Kawalan Jenis Pendaftaran Majikan
     function kawalJenisDaftarMajikan() {
       const jenis = document.getElementById("jenisDaftarMajikan").value;
