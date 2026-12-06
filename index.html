@@ -761,6 +761,24 @@
             </div>
 
             <!-- RUANGAN PEKERJAAN & GAJI (DISEMBUNYIKAN JIKA BUKAN PEKERJA) -->
+            <div class="form-row" id="ruanganKategoriPekerjaanPengadu">
+              <label>Kategori Pekerjaan <span class="req">*</span></label>
+              <div>
+                <select id="kategoriPekerjaanPengadu" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Pentadbiran, Pengurusan (Administration, Management)">Pentadbiran, Pengurusan (Administration, Management)</option>
+                  <option value="Professional (Professionals)">Professional (Professionals)</option>
+                  <option value="Juruteknik (Technicians and Related Works)">Juruteknik (Technicians and Related Works)</option>
+                  <option value="Kerja Perkeranian (Clerical Works)">Kerja Perkeranian (Clerical Works)</option>
+                  <option value="Kerja Perkhidmatan, Kedai dan Jualan (Service, Shop and Sales Works)">Kerja Perkhidmatan, Kedai dan Jualan (Service, Shop and Sales Works)</option>
+                  <option value="Kerja Kemahiran Pertanian Dan Perikanan (Skilled Agricultural and Fishery Works)">Kerja Kemahiran Pertanian Dan Perikanan (Skilled Agricultural and Fishery Works)</option>
+                  <option value="Pekerja Pertukangan Dan yang berkaitan (Craft and Related Works)">Pekerja Pertukangan Dan yang berkaitan (Craft and Related Works)</option>
+                  <option value="Operator dan Pemasang Logi dan Mesin (Plant and Machine Operators and Assemblers)">Operator dan Pemasang Logi dan Mesin (Plant and Machine Operators and Assemblers)</option>
+                  <option value="Pekerja Am (General Occupations)">Pekerja Am (General Occupations)</option>
+                </select>
+              </div>
+            </div>
+
             <div class="form-row" id="ruanganJawatanPengadu">
               <label>Jawatan <span class="req">*</span></label>
               <div>
@@ -1356,15 +1374,18 @@
       const kadPengaduLain = document.getElementById("kadPengaduLain");
       const tajukTuntutan = document.getElementById("tajukMaklumatTuntutan");
 
+      const rowKategoriPekerjaan = document.getElementById("ruanganKategoriPekerjaanPengadu");
       const rowJawatan = document.getElementById("ruanganJawatanPengadu");
       const rowGajiPokok = document.getElementById("ruanganGajiPokokPengadu");
       const rowJenisGaji = document.getElementById("ruanganJenisGajiPengadu");
 
       if (isBukanPekerja) {
+        rowKategoriPekerjaan.style.display = "none";
         rowJawatan.style.display = "none";
         rowGajiPokok.style.display = "none";
         rowJenisGaji.style.display = "none";
       } else {
+        rowKategoriPekerjaan.style.display = "grid";
         rowJawatan.style.display = "grid";
         rowGajiPokok.style.display = "grid";
         rowJenisGaji.style.display = "grid";
@@ -1786,8 +1807,11 @@
       const bangsaLain = document.getElementById("bangsaLainPengadu").value.trim();
       const bangsaCetak = bangsaSel === "Lain-lain" ? bangsaLain : bangsaSel;
 
+      const kategoriPekerjaanCetak = isPekerja
+        ? document.getElementById("kategoriPekerjaanPengadu").value.trim()
+        : "-";
       const jawatanCetak = isPekerja ? document.getElementById("jawatanPengadu").value.trim() : "-";
-
+      
       let gajiCetak = "-";
       if (isPekerja) {
         const gajiPokokRaw = document.getElementById("gajiPokokPengadu").value.trim();
@@ -1985,7 +2009,7 @@
               <td><strong>(8) Emel:</strong></td>
               <td colspan="2">${emelP || "&nbsp;"}</td>
               <td><strong>(9) Kategori Pekerjaan:</strong></td>
-              <td colspan="2">&nbsp;</td>
+              <td colspan="2">${kategoriPekerjaanCetak || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
@@ -2115,6 +2139,7 @@
         umurPengadu: document.getElementById("umurPengadu").value,
         bangsaPengadu: document.getElementById("bangsaPengadu").value,
         bangsaLainPengadu: document.getElementById("bangsaLainPengadu").value,
+        kategoriPekerjaanPengadu: document.getElementById("kategoriPekerjaanPengadu").value,
         jawatanPengadu: document.getElementById("jawatanPengadu").value,
         gajiPokokPengadu: document.getElementById("gajiPokokPengadu").value,
         jenisGajiPengadu: document.getElementById("jenisGajiPengadu").value,
@@ -2350,6 +2375,7 @@
       kawalBangsaPengadu();
       document.getElementById("bangsaLainPengadu").value = d.bangsaLainPengadu || "";
 
+      document.getElementById("kategoriPekerjaanPengadu").value = d.kategoriPekerjaanPengadu || "";
       document.getElementById("jawatanPengadu").value = d.jawatanPengadu || "";
       document.getElementById("gajiPokokPengadu").value = d.gajiPokokPengadu || "";
       document.getElementById("jenisGajiPengadu").value = d.jenisGajiPengadu || "";
