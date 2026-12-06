@@ -2198,13 +2198,38 @@
             <div style="margin-top: 14px;"><strong>Catatan:</strong></div>
           </div>
 
-          <!-- PENGAKUAN & ULASAN PEGAWAI -->
-          <table class="ba-table">
+          <!-- PENGAKUAN (BORDERLESS + GARIS BAWAH PADA RUANG MAKLUMAT) -->
+          <table class="ba-table" style="table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; margin-bottom: 10px;">
+            <colgroup>
+              <col style="width: 10%;" />
+              <col style="width: 32%;" />
+              <col style="width: 16%;" />
+              <col style="width: 42%;" />
+            </colgroup>
             <tr>
-              <td colspan="2">
+              <td colspan="4" style="border: none; padding-left: 2px; padding-bottom: 6px;">
                 <strong>PENGAKUAN :</strong><br />
                 Saya mengaku dengan sesungguhnya bahawa semua maklumat yang diberikan di atas adalah benar.
               </td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>Tarikh:</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${tarikhSemasa}</td>
+              <td style="border: none;">&nbsp;</td>
+              <td style="border: none;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="border: none; padding-left: 2px; padding-top: 8px;"><strong>Masa:</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000; padding-top: 8px;">${masaSemasa}</td>
+              <td style="border: none; padding-left: 16px; padding-top: 8px;"><strong>Tandatangan :</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000; padding-top: 8px;">${namaP || "&nbsp;"}</td>
+            </tr>
+          </table>
+
+          <!-- ULASAN PEGAWAI (BORDER DIKEKALKAN) -->
+          <table class="ba-table">
+            <tr>
+              <td colspan="2" class="ba-sec-title">UNTUK KEGUNAAN PEJABAT TENAGA KERJA – ULASAN PEGAWAI BERTUGAS</td>
             </tr>
             <tr>
               <td style="width: 45%;">
@@ -2212,19 +2237,6 @@
                 <strong>Masa:</strong> ${masaSemasa}
               </td>
               <td style="width: 55%; vertical-align: bottom;">
-                <br /><br />
-                <strong>Tandatangan :</strong> ${namaP || "......................................................."}
-              </td>
-            </tr>
-            <tr>
-              <td colspan="2" class="ba-sec-title">UNTUK KEGUNAAN PEJABAT TENAGA KERJA – ULASAN PEGAWAI BERTUGAS</td>
-            </tr>
-            <tr>
-              <td>
-                <strong>Tarikh:</strong> ${tarikhSemasa}<br /><br />
-                <strong>Masa:</strong> ${masaSemasa}
-              </td>
-              <td style="vertical-align: bottom;">
                 <br /><br />
                 <strong>Nama Pegawai:</strong> MOHAMAD HAFIZ BIN ABU BAKAR
               </td>
