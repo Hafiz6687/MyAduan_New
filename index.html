@@ -2057,7 +2057,20 @@
             </tr>
           </table>
 
-          <table class="ba-table" style="table-layout: fixed;">
+          <!-- KEPALA SUBSEKSYEN A. BUTIRAN PENGADU -->
+          <table class="ba-table" style="margin-bottom: 4px;">
+            <tr>
+              <td class="ba-subsec-title" style="border-right: none;">A. BUTIRAN PENGADU</td>
+              <td class="ba-subsec-title" style="border-left: none; text-align: center; width: 45%;">
+                <span class="ba-check-box">${isPekerja ? "✓" : "&nbsp;"}</span> PEKERJA
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span class="ba-check-box">${!isPekerja ? "✓" : "&nbsp;"}</span> BUKAN PEKERJA
+              </td>
+            </tr>
+          </table>
+
+          <!-- MEDAN (1) HINGGA (16) - BORDERLESS & GARIS BAWAH PADA RUANG MAKLUMAT -->
+          <table class="ba-table" style="table-layout: fixed; border-collapse: separate; border-spacing: 0 3px;">
             <colgroup>
               <col style="width: 14%;" />
               <col style="width: 9%;" />
@@ -2068,62 +2081,54 @@
               <col style="width: 20%;" />
             </colgroup>
             <tr>
-              <td colspan="4" class="ba-subsec-title" style="border-right: none;">A. BUTIRAN PENGADU</td>
-              <td colspan="3" class="ba-subsec-title" style="border-left: none; text-align: center;">
-                <span class="ba-check-box">${isPekerja ? "✓" : "&nbsp;"}</span> PEKERJA
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <span class="ba-check-box">${!isPekerja ? "✓" : "&nbsp;"}</span> BUKAN PEKERJA
-              </td>
+              <td style="border: none; padding-left: 2px;"><strong>(1) Nama:</strong></td>
+              <td colspan="6" style="border: none; border-bottom: 1px solid #000000;">${namaP || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(1) Nama:</strong></td>
-              <td colspan="6">${namaP || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(2) Jantina:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${jantinaP || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(3) Umur:</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${umurCetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(4) Bangsa:</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${bangsaCetak || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(2) Jantina:</strong></td>
-              <td colspan="2">${jantinaP || "&nbsp;"}</td>
-              <td><strong>(3) Umur:</strong></td>
-              <td>${umurCetak || "&nbsp;"}</td>
-              <td><strong>(4) Bangsa:</strong></td>
-              <td>${bangsaCetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(5) Alamat:</strong></td>
+              <td colspan="6" style="border: none; border-bottom: 1px solid #000000;">${alamatP || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(5) Alamat:</strong></td>
-              <td colspan="6">${alamatP || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(6) No. K/P:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${noKP_Cetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(7) No. Tel:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${telP || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(6) No. K/P:</strong></td>
-              <td colspan="3">${noKP_Cetak || "&nbsp;"}</td>
-              <td><strong>(7) No. Tel:</strong></td>
-              <td colspan="2">${telP || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(8) Emel:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${emelP || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(9) Kategori Pekerjaan:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${kategoriPekerjaanCetak || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(8) Emel:</strong></td>
-              <td colspan="3">${emelP || "&nbsp;"}</td>
-              <td><strong>(9) Kategori Pekerjaan:</strong></td>
-              <td colspan="2">${kategoriPekerjaanCetak || "&nbsp;"}</td>
+              <td colspan="2" style="border: none; padding-left: 2px;"><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${noPasport_Cetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${tarikhLuputPasCetak || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td colspan="2"><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
-              <td colspan="2">${noPasport_Cetak || "&nbsp;"}</td>
-              <td><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
-              <td colspan="2">${tarikhLuputPasCetak || "&nbsp;"}</td>
+              <td colspan="2" style="border: none; padding-left: 2px;"><strong>(12) Kewarganegaraan:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${warganegaraP || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(13) Jawatan:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${jawatanCetak}</td>
             </tr>
             <tr>
-              <td colspan="2"><strong>(12) Kewarganegaraan:</strong></td>
-              <td colspan="2">${warganegaraP || "&nbsp;"}</td>
-              <td><strong>(13) Jawatan:</strong></td>
-              <td colspan="2">${jawatanCetak}</td>
+              <td colspan="2" style="border: none; padding-left: 2px;"><strong>(14) Tempoh Berkhidmat:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${tempohBerkhidmatCetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 8px;"><strong>(15) Gaji:</strong></td>
+              <td colspan="2" style="border: none; border-bottom: 1px solid #000000;">${gajiCetak}</td>
             </tr>
             <tr>
-              <td colspan="2"><strong>(14) Tempoh Berkhidmat:</strong></td>
-              <td colspan="2">${tempohBerkhidmatCetak || "&nbsp;"}</td>
-              <td><strong>(15) Gaji:</strong></td>
-              <td colspan="2">${gajiCetak}</td>
-            </tr>
-            <tr>
-              <td colspan="2"><strong>(16) Bayaran-bayaran Lain:</strong></td>
-              <td colspan="5">${bayaranLainCetak || "&nbsp;"}</td>
+              <td colspan="2" style="border: none; padding-left: 2px;"><strong>(16) Bayaran-bayaran Lain:</strong></td>
+              <td colspan="5" style="border: none; border-bottom: 1px solid #000000;">${bayaranLainCetak || "&nbsp;"}</td>
             </tr>
           </table>
 
