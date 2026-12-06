@@ -1940,7 +1940,15 @@
             </tr>
           </table>
 
-          <table class="ba-table">
+          <table class="ba-table" style="table-layout: fixed;">
+            <colgroup>
+              <col style="width: 23%;" />
+              <col style="width: 14%;" />
+              <col style="width: 10%;" />
+              <col style="width: 19%;" />
+              <col style="width: 14%;" />
+              <col style="width: 20%;" />
+            </colgroup>
             <tr>
               <td colspan="3" class="ba-subsec-title" style="border-right: none;">A. BUTIRAN PENGADU</td>
               <td colspan="3" class="ba-subsec-title" style="border-left: none; text-align: center;">
@@ -1949,16 +1957,17 @@
                 <span class="ba-check-box">${!isPekerja ? "✓" : "&nbsp;"}</span> BUKAN PEKERJA
               </td>
             </tr>
-              <td style="width: 24%;"><strong>(1) Nama:</strong></td>
+            <tr>
+              <td><strong>(1) Nama:</strong></td>
               <td colspan="5">${namaP || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(2) Jantina:</strong></td>
-              <td style="width: 14%;">${jantinaP || "&nbsp;"}</td>
-              <td style="width: 15%;"><strong>(3) Umur:</strong></td>
-              <td style="width: 12%;">${umurCetak || "&nbsp;"}</td>
-              <td style="width: 15%;"><strong>(4) Bangsa:</strong></td>
-              <td style="width: 20%;">${bangsaCetak || "&nbsp;"}</td>
+              <td>${jantinaP || "&nbsp;"}</td>
+              <td><strong>(3) Umur:</strong></td>
+              <td>${umurCetak || "&nbsp;"}</td>
+              <td><strong>(4) Bangsa:</strong></td>
+              <td>${bangsaCetak || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(5) Alamat:</strong></td>
