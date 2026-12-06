@@ -415,9 +415,170 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    /* =======================================================================
+       GAYA PREVIEW A4 & CETAKAN BORANG ADUAN (LAMPIRAN 2)
+       ======================================================================= */
+    .preview-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 2000;
+      flex-direction: column;
+    }
+
+    .preview-toolbar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .preview-toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .preview-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px 16px;
+      display: flex;
+      justify-content: center;
+      background: #525659;
+    }
+
+    .kertas-borang-aduan {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.2cm 1.5cm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.25;
+    }
+
+    .kertas-borang-aduan * {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .ba-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .ba-header img {
+      width: 68px;
+      height: auto;
+      margin-bottom: 4px;
+    }
+
+    .ba-header-title {
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .ba-header-subtitle {
+      font-size: 11pt;
+      font-weight: bold;
+      text-decoration: underline;
+      margin-top: 2px;
+    }
+
+    .ba-notes {
+      font-size: 7.5pt;
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .ba-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 9pt;
+    }
+
+    .ba-table th,
+    .ba-table td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+
+    .ba-sec-title {
+      background-color: #e2e8f0;
+      font-weight: bold;
+      font-size: 9.5pt;
+      text-transform: uppercase;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .ba-subsec-title {
+      background-color: #f1f5f9;
+      font-weight: bold;
+      font-size: 9pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .ba-check-box {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #000;
+      text-align: center;
+      line-height: 13px;
+      font-weight: bold;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .ba-aduan-box {
+      border: 1px solid #000;
+      padding: 8px;
+      min-height: 115px;
+      margin-bottom: 8px;
+      font-size: 9pt;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff;
+      }
+      body > *:not(#printAreaBorangAduan) {
+        display: none !important;
+      }
+      #printAreaBorangAduan {
+        display: block !important;
+        width: 100%;
+      }
+      .kertas-borang-aduan {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- KAWASAN CETAKAN TERSEMBUNYI -->
+  <div id="printAreaBorangAduan" style="display: none;"></div>
+
   <aside class="sidebar" aria-label="Menu Sisi">
     <div class="sidebar-title">Menu Utama</div>
 
@@ -1078,6 +1239,21 @@
     </div>
   </div>
 
+  <!-- MODAL PREVIEW BORANG ADUAN (LAMPIRAN 2) -->
+  <div class="preview-overlay" id="modalPreviewBorangAduan">
+    <div class="preview-toolbar">
+      <div style="font-weight: 700; font-size: 15px;">📄 Preview Borang Aduan (Lampiran 2)</div>
+      <div class="preview-toolbar-actions">
+        <button type="button" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
+        <button type="button" class="btn-primary" onclick="cetakBorangAduan()">🖨️ Cetak Borang Aduan</button>
+        <button type="button" class="btn-success" onclick="selesaiDaftarAduan()">✅ Selesai</button>
+      </div>
+    </div>
+    <div class="preview-scroll-area">
+      <div id="previewKandunganBorangAduan"></div>
+    </div>
+  </div>
+
   <script>
     const buttons = document.querySelectorAll(".menu-btn");
     const previewTitle = document.getElementById("preview-title");
@@ -1124,7 +1300,6 @@
       const kadPengaduLain = document.getElementById("kadPengaduLain");
       const tajukTuntutan = document.getElementById("tajukMaklumatTuntutan");
 
-      // Kawalan sembunyi/papar Jawatan, Gaji Pokok & Jenis Gaji untuk Bukan Pekerja
       const rowJawatan = document.getElementById("ruanganJawatanPengadu");
       const rowGajiPokok = document.getElementById("ruanganGajiPokokPengadu");
       const rowJenisGaji = document.getElementById("ruanganJenisGajiPengadu");
@@ -1301,7 +1476,6 @@
         el.value = digits;
       }
 
-      // Auto-kira Umur (apabila 6 digit pertama lengkap)
       if (digits.length >= 6) {
         const yy = parseInt(digits.slice(0, 2), 10);
         const currentYear = new Date().getFullYear();
@@ -1312,7 +1486,6 @@
         document.getElementById("umurPengadu").value = "";
       }
 
-      // Auto-detect Jantina (apabila 12 digit lengkap, masih boleh diubah secara manual)
       if (digits.length === 12) {
         const lastDigit = parseInt(digits.charAt(11), 10);
         const jantinaAuto = lastDigit % 2 !== 0 ? "Lelaki" : "Perempuan";
@@ -1323,7 +1496,6 @@
       }
     }
 
-    // Format MyKad umum (untuk Pemilik Enterprise / Majikan Individu)
     function formatMyKadSahaja(el) {
       let digits = el.value.replace(/\D/g, "").slice(0, 12);
       if (digits.length > 8) {
@@ -1335,7 +1507,6 @@
       }
     }
 
-    // Kawalan Bangsa Pengadu
     function kawalBangsaPengadu() {
       const bangsa = document.getElementById("bangsaPengadu").value;
       const boxLain = document.getElementById("ruanganBangsaLain");
@@ -1347,7 +1518,6 @@
       }
     }
 
-    // Kawalan Jenis Gaji Pengadu
     function kawalJenisGajiPengadu() {
       const jenisGaji = document.getElementById("jenisGajiPengadu").value;
       const boxLain = document.getElementById("ruanganJenisGajiLain");
@@ -1359,7 +1529,6 @@
       }
     }
 
-    // Kawalan Jenis Pendaftaran Majikan
     function kawalJenisDaftarMajikan() {
       const jenis = document.getElementById("jenisDaftarMajikan").value;
       const inp = document.getElementById("noPendMajikan");
@@ -1411,7 +1580,6 @@
       }
     }
 
-    // Kawalan Sektor Majikan
     function kawalSektorMajikan() {
       const sektor = document.getElementById("sektorMajikan").value;
       const boxLain = document.getElementById("ruanganSektorLain");
@@ -1423,7 +1591,6 @@
       }
     }
 
-    // Auto-isi Negeri & Bandar apabila 5 digit poskod ditaip
     function autoPoskod(poskod, idNegeri, idBandar) {
       if (poskod.length !== 5) return;
       const elNegeri = document.getElementById(idNegeri);
@@ -1453,7 +1620,6 @@
       }
     }
 
-    // Togol Alamat Tempat Pekerjaan
     function toggleAlamatTempatKerja() {
       const checked = document.getElementById("cbAlamatKerjaBerbeza").checked;
       document.getElementById("ruanganAlamatKerja").style.display = checked ? "block" : "none";
@@ -1529,11 +1695,351 @@
         .join("");
     }
 
+    // =========================================================================
+    // PENJANAAN PREVIEW BORANG ADUAN (LAMPIRAN 2) APABILA KLIK DAFTAR
+    // =========================================================================
     function hantarBorangAduan() {
       if (senaraiAduan.length === 0) {
         alert("Sila isi sekurang-kurangnya SATU tuntutan / jenis aduan sebelum meneruskan.");
         return;
       }
+      janaPreviewBorangAduan();
+    }
+
+    function janaPreviewBorangAduan() {
+      // 1. Ekstrak Maklumat Pengadu
+      const jenisPengadu = document.getElementById("jenisPengadu").value;
+      const isPekerja = jenisPengadu.startsWith("Pekerja");
+      const isBerkumpulan = jenisPengadu.includes("Berkumpulan");
+
+      const jenisDaftarP = document.getElementById("jenisDaftarPengadu").value;
+      const noPendP = document.getElementById("noPendPengadu").value.trim();
+      const noKP_Cetak = jenisDaftarP === "MyKad" ? noPendP : "";
+      const noPasport_Cetak = jenisDaftarP === "Pasport" ? noPendP : "";
+
+      const warganegaraP = document.getElementById("warganegaraPengadu").value.trim();
+      const namaP = document.getElementById("namaPengadu").value.trim().toUpperCase();
+      const jantinaRadio = document.querySelector('input[name="jantinaPengadu"]:checked');
+      const jantinaP = jantinaRadio ? jantinaRadio.value : "";
+
+      const umurRaw = document.getElementById("umurPengadu").value.trim();
+      const umurCetak = umurRaw.replace(/\s*Tahun/i, "");
+
+      const bangsaSel = document.getElementById("bangsaPengadu").value;
+      const bangsaLain = document.getElementById("bangsaLainPengadu").value.trim();
+      const bangsaCetak = bangsaSel === "Lain-lain" ? bangsaLain : bangsaSel;
+
+      const jawatanCetak = isPekerja ? document.getElementById("jawatanPengadu").value.trim() : "-";
+
+      let gajiCetak = "-";
+      if (isPekerja) {
+        const gajiPokokRaw = document.getElementById("gajiPokokPengadu").value.trim();
+        const jenisGajiSel = document.getElementById("jenisGajiPengadu").value;
+        const jenisGajiLain = document.getElementById("jenisGajiLainPengadu").value.trim();
+        const jenisGajiTeks = jenisGajiSel === "Lain-lain" ? jenisGajiLain : jenisGajiSel;
+
+        if (gajiPokokRaw) {
+          const gajiNum = parseFloat(gajiPokokRaw);
+          const gajiFormatted = !isNaN(gajiNum)
+            ? gajiNum.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : gajiPokokRaw;
+          gajiCetak = `RM${gajiFormatted} ${jenisGajiTeks.toLowerCase()}`.trim();
+        }
+      }
+
+      const alamatP = [
+        document.getElementById("alamatPengadu1").value.trim(),
+        document.getElementById("alamatPengadu2").value.trim(),
+        document.getElementById("alamatPengadu3").value.trim(),
+        [document.getElementById("poskodPengadu").value.trim(), document.getElementById("bandarPengadu").value.trim()]
+          .filter(Boolean)
+          .join(" "),
+        document.getElementById("negeriPengadu").value.trim()
+      ]
+        .filter(Boolean)
+        .join(", ")
+        .toUpperCase();
+
+      const telP = [document.getElementById("hpPengadu").value.trim(), document.getElementById("telPengadu").value.trim()]
+        .filter(Boolean)
+        .join(" / ");
+      const emelP = document.getElementById("emelPengadu").value.trim();
+
+      // 2. Ekstrak Maklumat Pengadu-pengadu Lain (Bahagian I B)
+      let barisPengaduLainHTML = "";
+      const senaraiPaparan = isBerkumpulan ? senaraiPengaduLain : [];
+      const jumlahBarisB = Math.max(4, senaraiPaparan.length);
+
+      for (let i = 0; i < jumlahBarisB; i++) {
+        const pLain = senaraiPaparan[i] || { nama: "", id: "", warganegara: "" };
+        barisPengaduLainHTML += `
+          <tr>
+            <td style="text-align: center; width: 45px;">(${i + 1})</td>
+            <td>${pLain.nama ? pLain.nama.toUpperCase() : "&nbsp;"}</td>
+            <td style="width: 24%;">${pLain.id ? pLain.id.toUpperCase() : "&nbsp;"}</td>
+            <td style="width: 22%;">${pLain.nama || pLain.id ? pLain.warganegara : "&nbsp;"}</td>
+          </tr>
+        `;
+      }
+
+      // 3. Ekstrak Maklumat Majikan (Bahagian II)
+      const namaM = document.getElementById("namaMajikan").value.trim().toUpperCase();
+      const alamatM = [
+        document.getElementById("alamatMajikan1").value.trim(),
+        document.getElementById("alamatMajikan2").value.trim(),
+        document.getElementById("alamatMajikan3").value.trim(),
+        [document.getElementById("poskodMajikan").value.trim(), document.getElementById("bandarMajikan").value.trim()]
+          .filter(Boolean)
+          .join(" "),
+        document.getElementById("negeriMajikan").value.trim()
+      ]
+        .filter(Boolean)
+        .join(", ")
+        .toUpperCase();
+
+      let alamatKerjaCetak = alamatM;
+      if (document.getElementById("cbAlamatKerjaBerbeza").checked) {
+        alamatKerjaCetak = [
+          document.getElementById("namaTempatKerja").value.trim(),
+          document.getElementById("alamatKerja1").value.trim(),
+          document.getElementById("alamatKerja2").value.trim(),
+          document.getElementById("alamatKerja3").value.trim(),
+          [document.getElementById("poskodKerja").value.trim(), document.getElementById("bandarKerja").value.trim()]
+            .filter(Boolean)
+            .join(" "),
+          document.getElementById("negeriKerja").value.trim()
+        ]
+          .filter(Boolean)
+          .join(", ")
+          .toUpperCase();
+      }
+
+      const namaPengurus = document.getElementById("namaPengurus").value.trim().toUpperCase();
+      const telM = [document.getElementById("hpMajikan").value.trim(), document.getElementById("telMajikan").value.trim()]
+        .filter(Boolean)
+        .join(" / ");
+      const emelM = document.getElementById("emelMajikan").value.trim();
+
+      const sektorSel = document.getElementById("sektorMajikan").value;
+      const sektorLain = document.getElementById("sektorLainMajikan").value.trim();
+      const sektorFinal = sektorSel === "Lain-lain" ? sektorLain : sektorSel;
+      const jenisPerniagaan = document.getElementById("jenisPerniagaan").value.trim();
+      const jenisPerusahaanCetak =
+        sektorFinal && jenisPerniagaan
+          ? `${sektorFinal} (${jenisPerniagaan})`
+          : sektorFinal || jenisPerniagaan;
+
+      // 4. Ekstrak Butiran Aduan (Bahagian III)
+      const senaraiButiranAduanHTML = senaraiAduan
+        .map(
+          (item, idx) =>
+            `<div style="margin-bottom: 6px;">${idx + 1}) <strong>${item.jenis}</strong>: ${item.keterangan}</div>`
+        )
+        .join("");
+
+      // 5. Tarikh & Masa Semasa
+      const now = new Date();
+      const tarikhSemasa = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+      let jam = now.getHours();
+      const minit = String(now.getMinutes()).padStart(2, "0");
+      const ampm = jam >= 12 ? "petang" : "pagi";
+      jam = jam % 12 || 12;
+      const masaSemasa = `${jam}.${minit} ${ampm}`;
+
+      // 6. Bina Template Lengkap Borang Aduan (Lampiran 2)
+      const htmlBorang = `
+        <div class="kertas-borang-aduan">
+          <div class="ba-header">
+            <img src="jata-negara.png" alt="Jata Negara" onerror="this.style.display='none'" />
+            <div class="ba-header-title">JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA</div>
+            <div class="ba-header-subtitle">BORANG ADUAN</div>
+          </div>
+
+          <div class="ba-notes">
+            *Bagi pekerja yang telah diberhentikan/berhenti kerja, tuntutan berkaitan kewangan hendaklah dibuat secara fizikal ke Pejabat Tenaga Kerja berhampiran.<br />
+            **Borang ini hendaklah dilengkapkan dan disertakan satu salinan Kad Pengenalan / Pasport, serta dokumen-dokumen berkaitan penggajian pengadu (jika ada). Jika aduan dibuat secara berkumpulan sila lengkapkan juga BAHAGIAN I (B).
+          </div>
+
+          <!-- BAHAGIAN I : PENGADU -->
+          <table class="ba-table">
+            <tr>
+              <td colspan="6" class="ba-sec-title">BAHAGIAN I : PENGADU</td>
+            </tr>
+            <tr>
+              <td colspan="3" class="ba-subsec-title">A. BUTIRAN PENGADU</td>
+              <td colspan="3" class="ba-subsec-title" style="text-align: center;">
+                <span class="ba-check-box">${isPekerja ? "✓" : "&nbsp;"}</span> PEKERJA
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span class="ba-check-box">${!isPekerja ? "✓" : "&nbsp;"}</span> BUKAN PEKERJA
+              </td>
+            </tr>
+            <tr>
+              <td style="width: 24%;"><strong>(1) Nama:</strong></td>
+              <td colspan="5">${namaP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(2) Jantina:</strong></td>
+              <td style="width: 14%;">${jantinaP || "&nbsp;"}</td>
+              <td style="width: 15%;"><strong>(3) Umur:</strong></td>
+              <td style="width: 12%;">${umurCetak || "&nbsp;"}</td>
+              <td style="width: 15%;"><strong>(4) Bangsa:</strong></td>
+              <td style="width: 20%;">${bangsaCetak || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(5) Alamat:</strong></td>
+              <td colspan="5">${alamatP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(6) No. K/P:</strong></td>
+              <td colspan="2">${noKP_Cetak || "&nbsp;"}</td>
+              <td><strong>(7) No. Tel:</strong></td>
+              <td colspan="2">${telP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(8) Emel:</strong></td>
+              <td colspan="2">${emelP || "&nbsp;"}</td>
+              <td><strong>(9) Kategori Pekerjaan:</strong></td>
+              <td colspan="2">&nbsp;</td>
+            </tr>
+            <tr>
+              <td colspan="2"><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
+              <td colspan="4">${noPasport_Cetak || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td colspan="2"><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
+              <td>&nbsp;</td>
+              <td><strong>(12) Kewarganegaraan:</strong></td>
+              <td colspan="2">${warganegaraP || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(13) Jawatan:</strong></td>
+              <td colspan="5">${jawatanCetak}</td>
+            </tr>
+            <tr>
+              <td><strong>(14) Tempoh Berkhidmat:</strong></td>
+              <td colspan="2">&nbsp;</td>
+              <td><strong>(15) Gaji:</strong></td>
+              <td colspan="2">${gajiCetak}</td>
+            </tr>
+            <tr>
+              <td><strong>(16) Bayaran-bayaran Lain:</strong></td>
+              <td colspan="5">&nbsp;</td>
+            </tr>
+          </table>
+
+          <!-- BAHAGIAN I (B) : BUTIRAN PENGADU YANG LAIN -->
+          <table class="ba-table">
+            <tr>
+              <td colspan="4" class="ba-subsec-title">B. BUTIRAN PENGADU YANG LAIN <span style="font-weight: normal; font-size: 8.5pt;">(Salinan Kad Pengenalan/ Pasport disertakan jika perlu)</span></td>
+            </tr>
+            <tr style="background-color: #f8fafc; font-weight: bold; text-align: center;">
+              <td style="width: 45px;">No.</td>
+              <td>Nama</td>
+              <td style="width: 24%;">No. KP/Pasport</td>
+              <td style="width: 22%;">Warganegara</td>
+            </tr>
+            ${barisPengaduLainHTML}
+          </table>
+
+          <!-- BAHAGIAN II : BUTIR-BUTIR TEMPAT PEKERJAAN -->
+          <table class="ba-table">
+            <tr>
+              <td colspan="4" class="ba-sec-title">BAHAGIAN II : BUTIR-BUTIR TEMPAT PEKERJAAN</td>
+            </tr>
+            <tr>
+              <td style="width: 28%;"><strong>(1) Nama Majikan / Syarikat:</strong></td>
+              <td colspan="3">${namaM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(2) Alamat Majikan:</strong></td>
+              <td colspan="3">${alamatM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(3) Alamat Tempat Pekerjaan:</strong></td>
+              <td colspan="3">${alamatKerjaCetak || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(4) Nama Pengurus:</strong></td>
+              <td colspan="3">${namaPengurus || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(5) No. Tel/Bimbit:</strong></td>
+              <td style="width: 25%;">${telM || "&nbsp;"}</td>
+              <td style="width: 15%;"><strong>(6) E-mail:</strong></td>
+              <td style="width: 32%;">${emelM || "&nbsp;"}</td>
+            </tr>
+            <tr>
+              <td><strong>(6) Jenis Perusahaan:</strong></td>
+              <td colspan="3">${jenisPerusahaanCetak || "&nbsp;"}</td>
+            </tr>
+          </table>
+
+          <!-- BAHAGIAN III : ADUAN -->
+          <table class="ba-table" style="margin-bottom: 0;">
+            <tr>
+              <td colspan="2" class="ba-sec-title">BAHAGIAN III : ADUAN</td>
+            </tr>
+          </table>
+          <div class="ba-aduan-box">
+            <div style="font-weight: bold;">BUTIRAN ADUAN</div>
+            <div style="font-size: 8pt; font-style: italic; margin-bottom: 8px;">
+              (Sila senaraikan di bawah, satu atau lebih isu aduan seperti gaji, cuti, masa bekerja, penganiayaan, pelanggaran syarat-syarat pekerjaan, kemudahan penginapan pekerja, kemudahan di tempat pekerjaan, gangguan seksual dan sebagainya.)
+            </div>
+            <div style="margin-bottom: 6px;">Aduan kata—</div>
+            ${senaraiButiranAduanHTML}
+            <div style="margin-top: 14px;"><strong>Catatan:</strong></div>
+          </div>
+
+          <!-- PENGAKUAN & ULASAN PEGAWAI -->
+          <table class="ba-table">
+            <tr>
+              <td colspan="2">
+                <strong>PENGAKUAN :</strong><br />
+                Saya mengaku dengan sesungguhnya bahawa semua maklumat yang diberikan di atas adalah benar.
+              </td>
+            </tr>
+            <tr>
+              <td style="width: 45%;">
+                <strong>Tarikh:</strong> ${tarikhSemasa}<br /><br />
+                <strong>Masa:</strong> ${masaSemasa}
+              </td>
+              <td style="width: 55%; vertical-align: bottom;">
+                <br /><br />
+                <strong>Tandatangan :</strong> ${namaP || "......................................................."}
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" class="ba-sec-title">UNTUK KEGUNAAN PEJABAT TENAGA KERJA – ULASAN PEGAWAI BERTUGAS</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Tarikh:</strong> ${tarikhSemasa}<br /><br />
+                <strong>Masa:</strong> ${masaSemasa}
+              </td>
+              <td style="vertical-align: bottom;">
+                <br /><br />
+                <strong>Nama Pegawai:</strong> MOHAMAD HAFIZ BIN ABU BAKAR
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("previewKandunganBorangAduan").innerHTML = htmlBorang;
+      document.getElementById("printAreaBorangAduan").innerHTML = htmlBorang;
+      document.getElementById("modalPreviewBorangAduan").style.display = "flex";
+    }
+
+    function tutupPreviewBorangAduan() {
+      document.getElementById("modalPreviewBorangAduan").style.display = "none";
+    }
+
+    function cetakBorangAduan() {
+      window.print();
+    }
+
+    function selesaiDaftarAduan() {
+      document.getElementById("modalPreviewBorangAduan").style.display = "none";
       alert("Aduan berjaya didaftarkan.");
     }
   </script>
