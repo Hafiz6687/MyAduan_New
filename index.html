@@ -2060,14 +2060,15 @@
           <table class="ba-table" style="table-layout: fixed;">
             <colgroup>
               <col style="width: 14%;" />
-              <col style="width: 23%;" />
+              <col style="width: 9%;" />
+              <col style="width: 14%;" />
               <col style="width: 10%;" />
               <col style="width: 19%;" />
               <col style="width: 14%;" />
               <col style="width: 20%;" />
             </colgroup>
             <tr>
-              <td colspan="3" class="ba-subsec-title" style="border-right: none;">A. BUTIRAN PENGADU</td>
+              <td colspan="4" class="ba-subsec-title" style="border-right: none;">A. BUTIRAN PENGADU</td>
               <td colspan="3" class="ba-subsec-title" style="border-left: none; text-align: center;">
                 <span class="ba-check-box">${isPekerja ? "✓" : "&nbsp;"}</span> PEKERJA
                 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -2076,11 +2077,11 @@
             </tr>
             <tr>
               <td><strong>(1) Nama:</strong></td>
-              <td colspan="5">${namaP || "&nbsp;"}</td>
+              <td colspan="6">${namaP || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(2) Jantina:</strong></td>
-              <td>${jantinaP || "&nbsp;"}</td>
+              <td colspan="2">${jantinaP || "&nbsp;"}</td>
               <td><strong>(3) Umur:</strong></td>
               <td>${umurCetak || "&nbsp;"}</td>
               <td><strong>(4) Bangsa:</strong></td>
@@ -2088,40 +2089,40 @@
             </tr>
             <tr>
               <td><strong>(5) Alamat:</strong></td>
-              <td colspan="5">${alamatP || "&nbsp;"}</td>
+              <td colspan="6">${alamatP || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(6) No. K/P:</strong></td>
-              <td colspan="2">${noKP_Cetak || "&nbsp;"}</td>
+              <td colspan="3">${noKP_Cetak || "&nbsp;"}</td>
               <td><strong>(7) No. Tel:</strong></td>
               <td colspan="2">${telP || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(8) Emel:</strong></td>
-              <td colspan="2">${emelP || "&nbsp;"}</td>
+              <td colspan="3">${emelP || "&nbsp;"}</td>
               <td><strong>(9) Kategori Pekerjaan:</strong></td>
               <td colspan="2">${kategoriPekerjaanCetak || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
+              <td colspan="2"><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
               <td colspan="2">${noPasport_Cetak || "&nbsp;"}</td>
               <td><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
               <td colspan="2">${tarikhLuputPasCetak || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(12) Kewarganegaraan:</strong></td>
+              <td colspan="2"><strong>(12) Kewarganegaraan:</strong></td>
               <td colspan="2">${warganegaraP || "&nbsp;"}</td>
               <td><strong>(13) Jawatan:</strong></td>
               <td colspan="2">${jawatanCetak}</td>
             </tr>
             <tr>
-              <td><strong>(14) Tempoh Berkhidmat:</strong></td>
+              <td colspan="2"><strong>(14) Tempoh Berkhidmat:</strong></td>
               <td colspan="2">${tempohBerkhidmatCetak || "&nbsp;"}</td>
               <td><strong>(15) Gaji:</strong></td>
               <td colspan="2">${gajiCetak}</td>
             </tr>
             <tr>
-              <td><strong>(16) Bayaran-bayaran Lain:</strong></td>
+              <td colspan="2"><strong>(16) Bayaran-bayaran Lain:</strong></td>
               <td colspan="5">${bayaranLainCetak || "&nbsp;"}</td>
             </tr>
           </table>
