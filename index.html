@@ -1777,7 +1777,8 @@
       const jantinaP = jantinaRadio ? jantinaRadio.value : "";
 
       const umurRaw = document.getElementById("umurPengadu").value.trim();
-      const umurCetak = umurRaw.replace(/\s*Tahun/i, "");
+      const umurAngka = umurRaw.replace(/\s*Tahun/i, "");
+      const umurCetak = umurAngka ? `${umurAngka} Tahun` : "";
 
       const bangsaSel = document.getElementById("bangsaPengadu").value;
       const bangsaLain = document.getElementById("bangsaLainPengadu").value.trim();
@@ -1820,19 +1821,37 @@
       const emelP = document.getElementById("emelPengadu").value.trim();
 
       // 2. Ekstrak Maklumat Pengadu-pengadu Lain (Bahagian I B)
-      let barisPengaduLainHTML = "";
-      const senaraiPaparan = isBerkumpulan ? senaraiPengaduLain : [];
-      const jumlahBarisB = Math.max(4, senaraiPaparan.length);
-
-      for (let i = 0; i < jumlahBarisB; i++) {
-        const pLain = senaraiPaparan[i] || { nama: "", id: "", warganegara: "" };
-        barisPengaduLainHTML += `
+      let bahagianIB_HTML = "";
+      if (!isBerkumpulan) {
+        bahagianIB_HTML = `
           <tr>
-            <td style="text-align: center; width: 45px;">(${i + 1})</td>
-            <td>${pLain.nama ? pLain.nama.toUpperCase() : "&nbsp;"}</td>
-            <td style="width: 24%;">${pLain.id ? pLain.id.toUpperCase() : "&nbsp;"}</td>
-            <td style="width: 22%;">${pLain.nama || pLain.id ? pLain.warganegara : "&nbsp;"}</td>
+            <td colspan="4" style="text-align: center; font-style: italic; padding: 6px;">-Tiada-</td>
           </tr>
+        `;
+      } else {
+        let barisPengaduLainHTML = "";
+        const jumlahBarisB = Math.max(4, senaraiPengaduLain.length);
+
+        for (let i = 0; i < jumlahBarisB; i++) {
+          const pLain = senaraiPengaduLain[i] || { nama: "", id: "", warganegara: "" };
+          barisPengaduLainHTML += `
+            <tr>
+              <td style="text-align: center; width: 45px;">(${i + 1})</td>
+              <td>${pLain.nama ? pLain.nama.toUpperCase() : "&nbsp;"}</td>
+              <td style="width: 24%;">${pLain.id ? pLain.id.toUpperCase() : "&nbsp;"}</td>
+              <td style="width: 22%;">${pLain.nama || pLain.id ? pLain.warganegara : "&nbsp;"}</td>
+            </tr>
+          `;
+        }
+
+        bahagianIB_HTML = `
+          <tr style="background-color: #f8fafc; font-weight: bold; text-align: center;">
+            <td style="width: 45px;">No.</td>
+            <td>Nama</td>
+            <td style="width: 24%;">No. KP/Pasport</td>
+            <td style="width: 22%;">Warganegara</td>
+          </tr>
+          ${barisPengaduLainHTML}
         `;
       }
 
@@ -1915,10 +1934,13 @@
           </div>
 
           <!-- BAHAGIAN I : PENGADU -->
-          <table class="ba-table">
+          <table class="ba-table" style="margin-bottom: 8px;">
             <tr>
-              <td colspan="6" class="ba-sec-title">BAHAGIAN I : PENGADU</td>
+              <td class="ba-sec-title">BAHAGIAN I : PENGADU</td>
             </tr>
+          </table>
+
+          <table class="ba-table">
             <tr>
               <td colspan="3" class="ba-subsec-title" style="border-right: none;">A. BUTIRAN PENGADU</td>
               <td colspan="3" class="ba-subsec-title" style="border-left: none; text-align: center;">
@@ -1956,17 +1978,15 @@
             </tr>
             <tr>
               <td colspan="2"><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
-              <td colspan="4">${noPasport_Cetak || "&nbsp;"}</td>
+              <td>${noPasport_Cetak || "&nbsp;"}</td>
+              <td><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
+              <td colspan="2">&nbsp;</td>
             </tr>
             <tr>
-              <td colspan="2"><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
-              <td>&nbsp;</td>
               <td><strong>(12) Kewarganegaraan:</strong></td>
               <td colspan="2">${warganegaraP || "&nbsp;"}</td>
-            </tr>
-            <tr>
               <td><strong>(13) Jawatan:</strong></td>
-              <td colspan="5">${jawatanCetak}</td>
+              <td colspan="2">${jawatanCetak}</td>
             </tr>
             <tr>
               <td><strong>(14) Tempoh Berkhidmat:</strong></td>
@@ -1985,13 +2005,7 @@
             <tr>
               <td colspan="4" class="ba-subsec-title">B. BUTIRAN PENGADU YANG LAIN <span style="font-weight: normal; font-size: 8.5pt;">(Salinan Kad Pengenalan/ Pasport disertakan jika perlu)</span></td>
             </tr>
-            <tr style="background-color: #f8fafc; font-weight: bold; text-align: center;">
-              <td style="width: 45px;">No.</td>
-              <td>Nama</td>
-              <td style="width: 24%;">No. KP/Pasport</td>
-              <td style="width: 22%;">Warganegara</td>
-            </tr>
-            ${barisPengaduLainHTML}
+            ${bahagianIB_HTML}
           </table>
 
           <!-- BAHAGIAN II : BUTIR-BUTIR TEMPAT PEKERJAAN -->
