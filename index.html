@@ -2210,6 +2210,103 @@
         renderSenaraiAduan();
       }
     }
+
+    // =========================================================================
+    // SUNTIKAN TITLE CASE PINTAR (MAKLUMAT PENGADU & MAKLUMAT MAJIKAN)
+    // =========================================================================
+    (function aktifkanTitleCasePintar() {
+      // Senarai medan teks dalam Maklumat Pengadu & Maklumat Majikan (kecuali No. Pend, Poskod, Tel, Emel)
+      const senaraiIdTitleCase = [
+        "warganegaraPengadu",
+        "namaPengadu",
+        "bangsaLainPengadu",
+        "jawatanPengadu",
+        "jenisGajiLainPengadu",
+        "alamatPengadu1",
+        "alamatPengadu2",
+        "alamatPengadu3",
+        "namaMajikan",
+        "namaPemilikMajikan",
+        "alamatMajikan1",
+        "alamatMajikan2",
+        "alamatMajikan3",
+        "namaPengurus",
+        "namaTempatKerja",
+        "alamatKerja1",
+        "alamatKerja2",
+        "alamatKerja3",
+        "sektorLainMajikan",
+        "jenisPerniagaan"
+      ];
+
+      function terapkanTitleCasePintar(el) {
+        if (!el) return;
+
+        el.addEventListener("input", function (e) {
+          // Jika pengguna sedang memadam/menyunting secara manual atau menampal teks tersuai selepas edit manual
+          if (this.dataset.manualOverride === "true") {
+            // Jika medan dikosongkan sepenuhnya, aktifkan semula auto Title Case
+            if (this.value.trim() === "") {
+              this.dataset.manualOverride = "false";
+            }
+            return;
+          }
+
+          // Jika pengguna menaip huruf kecil di tengah-tengah perkataan atau menyunting aksara sedia ada
+          const pos = this.selectionStart;
+          const val = this.value;
+
+          // Kesan jika pengguna sengaja menaip huruf kecil selepas ruang (contoh: menaip "bin" atau "binti")
+          if (e.inputType === "insertText" && e.data && /^[a-z]$/.test(e.data)) {
+            const sebelum = val.slice(0, pos - 1);
+            // Jika aksara sebelumnya adalah huruf besar (bermakna pengguna padam huruf besar & ganti dengan huruf kecil secara manual)
+            if (this.dataset.lastDeletedUpper === "true") {
+              this.dataset.manualOverride = "true";
+              this.dataset.lastDeletedUpper = "false";
+              return;
+            }
+          }
+          this.dataset.lastDeletedUpper = "false";
+
+          // Tukar huruf pertama setiap perkataan kepada huruf besar tanpa mengubah huruf lain yang ditaip besar (cth: SDN BHD)
+          const formatted = val.replace(/(^|\s|[\/\(\-])([a-z])/g, function (match, sep, char) {
+            return sep + char.toUpperCase();
+          });
+
+          if (val !== formatted) {
+            this.value = formatted;
+            this.setSelectionRange(pos, pos);
+          }
+        });
+
+        // Kesan jika pengguna memadam huruf besar menggunakan Backspace/Delete untuk menukarnya kepada huruf kecil secara manual
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Backspace" || e.key === "Delete") {
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            let charDihapus = "";
+
+            if (start !== end) {
+              charDihapus = this.value.slice(start, end);
+            } else if (e.key === "Backspace" && start > 0) {
+              charDihapus = this.value.charAt(start - 1);
+            } else if (e.key === "Delete" && start < this.value.length) {
+              charDihapus = this.value.charAt(start);
+            }
+
+            // Jika pengguna memadam huruf besar yang berada di awal perkataan
+            if (/^[A-Z]$/.test(charDihapus)) {
+              this.dataset.lastDeletedUpper = "true";
+            }
+          }
+        });
+      }
+
+      // Pasang pada semua medan dalam senarai
+      senaraiIdTitleCase.forEach((id) => {
+        terapkanTitleCasePintar(document.getElementById(id));
+      });
+    })();
   </script>
 </body>
 </html>
