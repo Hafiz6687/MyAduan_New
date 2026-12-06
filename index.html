@@ -702,6 +702,14 @@
               </div>
             </div>
 
+            <!-- RUANGAN TARIKH LUPUT PAS PEKERJA (MUNCUL BILA PASPORT DIPILIH) -->
+            <div class="form-row" id="ruanganTarikhLuputPas" style="display: none;">
+              <label>Tarikh Luput Pas Pekerja:</label>
+              <div>
+                <input type="date" id="tarikhLuputPasPengadu" class="form-control" style="max-width: 220px;" />
+              </div>
+            </div>
+
             <div class="form-row">
               <label>Warganegara <span class="req">*</span></label>
               <div>
@@ -786,6 +794,31 @@
               </div>
             </div>
 
+            <!-- RUANGAN TEMPOH BERKHIDMAT (PASTI = KALENDAR, TIDAK PASTI = FREE TEXT) -->
+            <div class="form-row" id="ruanganTempohBerkhidmatPengadu">
+              <label>Tempoh Berkhidmat:</label>
+              <div>
+                <div class="radio-inline">
+                  <label>
+                    <input type="radio" name="jenisTempohBerkhidmat" value="Pasti" checked onchange="kawalTempohBerkhidmat()" />
+                    Pasti
+                  </label>
+                  <label>
+                    <input type="radio" name="jenisTempohBerkhidmat" value="Tidak Pasti" onchange="kawalTempohBerkhidmat()" />
+                    Tidak Pasti
+                  </label>
+                </div>
+                <div id="inputTempohPastiWrap" style="margin-top: 8px;">
+                  <input type="date" id="tempohBerkhidmatTarikh" class="form-control" style="max-width: 220px;" />
+                  <div class="helper-text">*Pilih tarikh mula berkhidmat</div>
+                </div>
+                <div id="inputTempohTidakPastiWrap" style="display: none; margin-top: 8px;">
+                  <input type="text" id="tempohBerkhidmatTeks" class="form-control" placeholder="Contoh: September 2026 / Lebih kurang 2 tahun" />
+                  <div class="helper-text">*Nyatakan anggaran tempoh atau tarikh mula berkhidmat</div>
+                </div>
+              </div>
+            </div>
+
             <div class="form-row" id="ruanganGajiPokokPengadu">
               <label>Gaji Pokok <span class="req">*</span></label>
               <div class="input-rm-wrap">
@@ -814,6 +847,14 @@
                   <input type="text" id="jenisGajiLainPengadu" class="form-control" placeholder="Nyatakan jenis gaji (Contoh: Komisen / Ikut Trip / Borong)" />
                   <div class="helper-text">*Sila nyatakan jenis gaji lain</div>
                 </div>
+              </div>
+            </div>
+
+            <!-- RUANGAN BAYARAN-BAYARAN LAIN -->
+            <div class="form-row" id="ruanganBayaranLainPengadu">
+              <label>Bayaran-bayaran Lain:</label>
+              <div>
+                <input type="text" id="bayaranLainPengadu" class="form-control" placeholder="Contoh: Elaun Kedatangan RM100 / Elaun Makan (jika ada)" />
               </div>
             </div>
 
@@ -1376,19 +1417,25 @@
 
       const rowKategoriPekerjaan = document.getElementById("ruanganKategoriPekerjaanPengadu");
       const rowJawatan = document.getElementById("ruanganJawatanPengadu");
+      const rowTempohBerkhidmat = document.getElementById("ruanganTempohBerkhidmatPengadu");
       const rowGajiPokok = document.getElementById("ruanganGajiPokokPengadu");
       const rowJenisGaji = document.getElementById("ruanganJenisGajiPengadu");
+      const rowBayaranLain = document.getElementById("ruanganBayaranLainPengadu");
 
       if (isBukanPekerja) {
         rowKategoriPekerjaan.style.display = "none";
         rowJawatan.style.display = "none";
+        rowTempohBerkhidmat.style.display = "none";
         rowGajiPokok.style.display = "none";
         rowJenisGaji.style.display = "none";
+        rowBayaranLain.style.display = "none";
       } else {
         rowKategoriPekerjaan.style.display = "grid";
         rowJawatan.style.display = "grid";
+        rowTempohBerkhidmat.style.display = "grid";
         rowGajiPokok.style.display = "grid";
         rowJenisGaji.style.display = "grid";
+        rowBayaranLain.style.display = "grid";
       }
 
       if (isBerkumpulan) {
@@ -1509,13 +1556,17 @@
       const hint = document.getElementById("hintNoPendPengadu");
       const umur = document.getElementById("umurPengadu");
       const warganegara = document.getElementById("warganegaraPengadu");
+      const boxTarikhLuputPas = document.getElementById("ruanganTarikhLuputPas");
 
       inp.value = "";
+      document.getElementById("tarikhLuputPasPengadu").value = "";
+
       if (jenis === "MyKad") {
         lbl.innerHTML = 'No. MyKad <span class="req">*</span>';
         inp.placeholder = "Contoh: 880101-01-1234";
         inp.maxLength = 14;
         hint.textContent = "Masukkan No. Kad Pengenalan";
+        boxTarikhLuputPas.style.display = "none";
 
         warganegara.value = "Malaysia";
         warganegara.readOnly = true;
@@ -1529,6 +1580,7 @@
         inp.placeholder = "Contoh: A12345678";
         inp.maxLength = 20;
         hint.textContent = "Masukkan No. Pasport";
+        boxTarikhLuputPas.style.display = "grid";
 
         warganegara.value = "";
         warganegara.readOnly = false;
@@ -1538,6 +1590,26 @@
         umur.value = "";
         umur.placeholder = "Masukkan umur";
       }
+    }
+
+    function kawalTempohBerkhidmat() {
+      const pilihan = document.querySelector('input[name="jenisTempohBerkhidmat"]:checked')?.value || "Pasti";
+      const wrapPasti = document.getElementById("inputTempohPastiWrap");
+      const wrapTidakPasti = document.getElementById("inputTempohTidakPastiWrap");
+
+      if (pilihan === "Pasti") {
+        wrapPasti.style.display = "block";
+        wrapTidakPasti.style.display = "none";
+      } else {
+        wrapPasti.style.display = "none";
+        wrapTidakPasti.style.display = "block";
+      }
+    }
+
+    function formatTarikhMY(isoDate) {
+      if (!isoDate || !isoDate.includes("-")) return isoDate || "";
+      const [yyyy, mm, dd] = isoDate.split("-");
+      return `${dd}/${mm}/${yyyy}`;
     }
 
     function formatDanKiraUmur(el) {
@@ -1812,11 +1884,25 @@
       const bangsaLain = document.getElementById("bangsaLainPengadu").value.trim();
       const bangsaCetak = bangsaSel === "Lain-lain" ? bangsaLain : bangsaSel;
 
+      const tarikhLuputPasRaw = document.getElementById("tarikhLuputPasPengadu").value;
+      const tarikhLuputPasCetak = jenisDaftarP === "Pasport" ? formatTarikhMY(tarikhLuputPasRaw) : "";
+
       const kategoriPekerjaanCetak = isPekerja
         ? document.getElementById("kategoriPekerjaanPengadu").value.trim()
         : "-";
       const jawatanCetak = isPekerja ? document.getElementById("jawatanPengadu").value.trim() : "-";
-      
+
+      const jenisTempohSel =
+        document.querySelector('input[name="jenisTempohBerkhidmat"]:checked')?.value || "Pasti";
+      const tempohTarikhRaw = document.getElementById("tempohBerkhidmatTarikh").value;
+      const tempohTeksRaw = document.getElementById("tempohBerkhidmatTeks").value.trim();
+      const tempohBerkhidmatCetak = !isPekerja
+        ? "-"
+        : jenisTempohSel === "Pasti"
+        ? formatTarikhMY(tempohTarikhRaw)
+        : tempohTeksRaw;
+
+      const bayaranLainCetak = isPekerja ? document.getElementById("bayaranLainPengadu").value.trim() : "-";
       let gajiCetak = "-";
       if (isPekerja) {
         const gajiPokokRaw = document.getElementById("gajiPokokPengadu").value.trim();
@@ -2020,7 +2106,7 @@
               <td><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
               <td colspan="2">${noPasport_Cetak || "&nbsp;"}</td>
               <td><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
-              <td colspan="2">&nbsp;</td>
+              <td colspan="2">${tarikhLuputPasCetak || "&nbsp;"}</td>
             </tr>
             <tr>
               <td><strong>(12) Kewarganegaraan:</strong></td>
@@ -2030,13 +2116,13 @@
             </tr>
             <tr>
               <td><strong>(14) Tempoh Berkhidmat:</strong></td>
-              <td colspan="2">&nbsp;</td>
+              <td colspan="2">${tempohBerkhidmatCetak || "&nbsp;"}</td>
               <td><strong>(15) Gaji:</strong></td>
               <td colspan="2">${gajiCetak}</td>
             </tr>
             <tr>
               <td><strong>(16) Bayaran-bayaran Lain:</strong></td>
-              <td colspan="5">&nbsp;</td>
+              <td colspan="5">${bayaranLainCetak || "&nbsp;"}</td>
             </tr>
           </table>
 
@@ -2138,6 +2224,7 @@
         bilanganPengadu: document.getElementById("bilanganPengadu").value,
         jenisDaftarPengadu: document.getElementById("jenisDaftarPengadu").value,
         noPendPengadu: document.getElementById("noPendPengadu").value,
+        tarikhLuputPasPengadu: document.getElementById("tarikhLuputPasPengadu").value,
         warganegaraPengadu: document.getElementById("warganegaraPengadu").value,
         namaPengadu: document.getElementById("namaPengadu").value,
         jantinaPengadu: jantinaP,
@@ -2146,9 +2233,13 @@
         bangsaLainPengadu: document.getElementById("bangsaLainPengadu").value,
         kategoriPekerjaanPengadu: document.getElementById("kategoriPekerjaanPengadu").value,
         jawatanPengadu: document.getElementById("jawatanPengadu").value,
+        jenisTempohBerkhidmat: jenisTempohSel,
+        tempohBerkhidmatTarikh: document.getElementById("tempohBerkhidmatTarikh").value,
+        tempohBerkhidmatTeks: document.getElementById("tempohBerkhidmatTeks").value,
         gajiPokokPengadu: document.getElementById("gajiPokokPengadu").value,
         jenisGajiPengadu: document.getElementById("jenisGajiPengadu").value,
         jenisGajiLainPengadu: document.getElementById("jenisGajiLainPengadu").value,
+        bayaranLainPengadu: document.getElementById("bayaranLainPengadu").value,
         alamatPengadu1: document.getElementById("alamatPengadu1").value,
         alamatPengadu2: document.getElementById("alamatPengadu2").value,
         alamatPengadu3: document.getElementById("alamatPengadu3").value,
@@ -2255,7 +2346,7 @@
 
     function resetBorangAduanLangsung() {
       const container = document.getElementById("form-aduan-langsung");
-      container.querySelectorAll('input[type="text"], input[type="email"], input[type="number"]').forEach((inp) => {
+      container.querySelectorAll('input[type="text"], input[type="email"], input[type="number"], input[type="date"]').forEach((inp) => {
         inp.value = "";
         inp.dataset.manualOverride = "false";
       });
@@ -2276,8 +2367,12 @@
       senaraiPengaduLain = [];
       senaraiAduan = [];
 
+      const radioPasti = document.querySelector('input[name="jenisTempohBerkhidmat"][value="Pasti"]');
+      if (radioPasti) radioPasti.checked = true;
+
       kawalJenisPengadu();
       kawalJenisDaftarPengadu();
+      kawalTempohBerkhidmat();
       kawalBangsaPengadu();
       kawalJenisGajiPengadu();
       kawalJenisDaftarMajikan();
@@ -2368,6 +2463,7 @@
       document.getElementById("jenisDaftarPengadu").value = d.jenisDaftarPengadu || "MyKad";
       kawalJenisDaftarPengadu();
       document.getElementById("noPendPengadu").value = d.noPendPengadu || "";
+      document.getElementById("tarikhLuputPasPengadu").value = d.tarikhLuputPasPengadu || "";
       document.getElementById("warganegaraPengadu").value = d.warganegaraPengadu || "Malaysia";
       document.getElementById("namaPengadu").value = d.namaPengadu || "";
 
@@ -2382,10 +2478,20 @@
 
       document.getElementById("kategoriPekerjaanPengadu").value = d.kategoriPekerjaanPengadu || "";
       document.getElementById("jawatanPengadu").value = d.jawatanPengadu || "";
+
+      const jenisTempohPulih = d.jenisTempohBerkhidmat || "Pasti";
+      document.querySelectorAll('input[name="jenisTempohBerkhidmat"]').forEach((r) => {
+        r.checked = r.value === jenisTempohPulih;
+      });
+      kawalTempohBerkhidmat();
+      document.getElementById("tempohBerkhidmatTarikh").value = d.tempohBerkhidmatTarikh || "";
+      document.getElementById("tempohBerkhidmatTeks").value = d.tempohBerkhidmatTeks || "";
+
       document.getElementById("gajiPokokPengadu").value = d.gajiPokokPengadu || "";
       document.getElementById("jenisGajiPengadu").value = d.jenisGajiPengadu || "";
       kawalJenisGajiPengadu();
       document.getElementById("jenisGajiLainPengadu").value = d.jenisGajiLainPengadu || "";
+      document.getElementById("bayaranLainPengadu").value = d.bayaranLainPengadu || "";
 
       document.getElementById("alamatPengadu1").value = d.alamatPengadu1 || "";
       document.getElementById("alamatPengadu2").value = d.alamatPengadu2 || "";
@@ -2455,7 +2561,9 @@
         "namaPengadu",
         "bangsaLainPengadu",
         "jawatanPengadu",
+        "tempohBerkhidmatTeks",
         "jenisGajiLainPengadu",
+        "bayaranLainPengadu",
         "alamatPengadu1",
         "alamatPengadu2",
         "alamatPengadu3",
