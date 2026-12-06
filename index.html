@@ -523,6 +523,8 @@
       border: 1px solid #000000;
       padding: 4px 6px;
       vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .ba-sec-title {
@@ -1986,8 +1988,8 @@
               <td colspan="2">&nbsp;</td>
             </tr>
             <tr>
-              <td colspan="2"><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
-              <td>${noPasport_Cetak || "&nbsp;"}</td>
+              <td><strong>(10) No. Pasport (Pekerja Imigran):</strong></td>
+              <td colspan="2">${noPasport_Cetak || "&nbsp;"}</td>
               <td><strong>(11) Tarikh Luput Pas Pekerja:</strong></td>
               <td colspan="2">&nbsp;</td>
             </tr>
