@@ -119,7 +119,7 @@
       color: #475569;
     }
 
-    /* Gaya Borang Pendaftaran Aduan Langsung */
+    /* Gaya Borang Pendaftaran Aduan */
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -432,7 +432,7 @@
     }
 
     /* =======================================================================
-       GAYA PREVIEW A4 & CETAKAN BORANG ADUAN (LAMPIRAN 2)
+       GAYA PREVIEW A4 & CETAKAN BORANG ADUAN (LAMPIRAN 2 & LAMPIRAN 3)
        ======================================================================= */
     .preview-overlay {
       display: none;
@@ -1323,6 +1323,229 @@ Portal rasmi : jtksm.mohr.gov.my
           ></textarea>
 
           <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+            <button type="button" class="btn-success" onclick="hantarBorangAduan()">Daftar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BORANG PENDAFTARAN ADUAN (TELEKERJA - LAMPIRAN 3) -->
+    <div id="form-aduan-telekerja" style="display: none;">
+      <div class="form-grid-2">
+        <!-- KAD KIRI: BUTIRAN PENGADU -->
+        <div class="form-card">
+          <div class="form-card-header">BUTIRAN PENGADU</div>
+          <div class="form-card-body">
+            <div class="form-row">
+              <label>Nama Pengadu <span class="req">*</span></label>
+              <div>
+                <input type="text" id="tkNamaPengadu" class="form-control" placeholder="Nama penuh pengadu" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Alamat <span class="req">*</span></label>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <input type="text" id="tkAlamatPengadu1" class="form-control" placeholder="Baris 1" />
+                <input type="text" id="tkAlamatPengadu2" class="form-control" placeholder="Baris 2" />
+                <input type="text" id="tkAlamatPengadu3" class="form-control" placeholder="Baris 3" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Poskod</label>
+              <div>
+                <input
+                  type="text"
+                  id="tkPoskodPengadu"
+                  class="form-control"
+                  style="max-width: 220px;"
+                  placeholder="Contoh: 86000"
+                  maxlength="5"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'tkNegeriPengadu', 'tkBandarPengadu');"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Negeri</label>
+              <div>
+                <select id="tkNegeriPengadu" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Johor">Johor</option>
+                  <option value="Kedah">Kedah</option>
+                  <option value="Kelantan">Kelantan</option>
+                  <option value="Melaka">Melaka</option>
+                  <option value="Negeri Sembilan">Negeri Sembilan</option>
+                  <option value="Pahang">Pahang</option>
+                  <option value="Perak">Perak</option>
+                  <option value="Perlis">Perlis</option>
+                  <option value="Pulau Pinang">Pulau Pinang</option>
+                  <option value="Sabah">Sabah</option>
+                  <option value="Sarawak">Sarawak</option>
+                  <option value="Selangor">Selangor</option>
+                  <option value="Terengganu">Terengganu</option>
+                  <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                  <option value="W.P. Labuan">W.P. Labuan</option>
+                  <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Bandar</label>
+              <div>
+                <input type="text" id="tkBandarPengadu" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Kad Pengenalan</label>
+              <div>
+                <div style="display: flex; gap: 8px;">
+                  <select id="tkJenisIdPengadu" class="form-control" style="max-width: 115px;" onchange="kawalIdTelekerja()">
+                    <option value="MyKad" selected>MyKad</option>
+                    <option value="Pasport">Pasport</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="tkNoKpPengadu"
+                    class="form-control"
+                    placeholder="Contoh: 880101-01-1234"
+                    maxlength="14"
+                    oninput="formatIdTelekerja(this)"
+                  />
+                </div>
+                <div class="helper-text">*Biarkan kosong jika pengadu tidak dapat mengemukakan No. KP</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Telefon</label>
+              <div>
+                <input type="text" id="tkTelPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: 011-13064456" />
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>Email</label>
+              <div>
+                <input type="email" id="tkEmelPengadu" class="form-control" style="max-width: 280px;" placeholder="Contoh: nama@email.com" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KAD KANAN: BUTIRAN TEMPAT PEKERJAAN -->
+        <div class="form-card">
+          <div class="form-card-header">BUTIRAN TEMPAT PEKERJAAN</div>
+          <div class="form-card-body">
+            <div class="ssm-link-wrap">
+              <a href="https://github.com/Hafiz6687/eLC/actions#start-of-content" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian Majikan LMD</a>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="ssm-link">🔍 Carian MyData SSM</a>
+            </div>
+
+            <div class="form-row">
+              <label>Nama Majikan / Syarikat <span class="req">*</span></label>
+              <div>
+                <input type="text" id="tkNamaMajikan" class="form-control" placeholder="Nama penuh syarikat / majikan" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Alamat Tempat Pekerjaan <span class="req">*</span></label>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <input type="text" id="tkAlamatKerja1" class="form-control" placeholder="Baris 1" />
+                <input type="text" id="tkAlamatKerja2" class="form-control" placeholder="Baris 2" />
+                <input type="text" id="tkAlamatKerja3" class="form-control" placeholder="Baris 3" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Poskod</label>
+              <div>
+                <input
+                  type="text"
+                  id="tkPoskodKerja"
+                  class="form-control"
+                  style="max-width: 220px;"
+                  placeholder="Contoh: 86000"
+                  maxlength="5"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'tkNegeriKerja', 'tkBandarKerja');"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Negeri</label>
+              <div>
+                <select id="tkNegeriKerja" class="form-control">
+                  <option value="">-Sila Pilih-</option>
+                  <option value="Johor">Johor</option>
+                  <option value="Kedah">Kedah</option>
+                  <option value="Kelantan">Kelantan</option>
+                  <option value="Melaka">Melaka</option>
+                  <option value="Negeri Sembilan">Negeri Sembilan</option>
+                  <option value="Pahang">Pahang</option>
+                  <option value="Perak">Perak</option>
+                  <option value="Perlis">Perlis</option>
+                  <option value="Pulau Pinang">Pulau Pinang</option>
+                  <option value="Sabah">Sabah</option>
+                  <option value="Sarawak">Sarawak</option>
+                  <option value="Selangor">Selangor</option>
+                  <option value="Terengganu">Terengganu</option>
+                  <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                  <option value="W.P. Labuan">W.P. Labuan</option>
+                  <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Bandar</label>
+              <div>
+                <input type="text" id="tkBandarKerja" class="form-control" placeholder="Auto-isi dari poskod atau taip bandar" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>Wakil majikan yang boleh dihubungi</label>
+              <div>
+                <input type="text" id="tkWakilMajikan" class="form-control" placeholder="Nama pengurus / penyelia / wakil majikan" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label>No. Telefon</label>
+              <div>
+                <input type="text" id="tkTelMajikan" class="form-control" style="max-width: 260px;" placeholder="Contoh: 012-7878491" />
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>Email</label>
+              <div>
+                <input type="email" id="tkEmelMajikan" class="form-control" style="max-width: 280px;" placeholder="Contoh: syarikat@email.com" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD BAWAH: BUTIRAN ISU ADUAN -->
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header">BUTIRAN ISU ADUAN</div>
+        <div class="form-card-body">
+          <div style="font-size: 13.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">Aduan kata—</div>
+          <textarea
+            id="tkButiranAduan"
+            rows="6"
+            class="form-control"
+            placeholder="Nyatakan kronologi dan butiran isu aduan pengadu di sini..."
+          ></textarea>
+          <div class="helper-text">*Sila nyatakan secara jelas kronologi kejadian dan isu aduan (contoh: kontrak perkhidmatan, cuti rehat mingguan, gaji, dll.)</div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
             <button type="button" class="btn-success" onclick="hantarBorangTelekerja()">Daftar</button>
           </div>
         </div>
@@ -1386,10 +1609,10 @@ Portal rasmi : jtksm.mohr.gov.my
     </div>
   </div>
 
-  <!-- MODAL PREVIEW BORANG ADUAN (LAMPIRAN 2) -->
+  <!-- MODAL PREVIEW BORANG ADUAN (LAMPIRAN 2 & LAMPIRAN 3) -->
   <div class="preview-overlay" id="modalPreviewBorangAduan">
     <div class="preview-toolbar">
-      <div style="font-weight: 700; font-size: 15px;">📄 Preview Borang Aduan (Lampiran 2)</div>
+      <div style="font-weight: 700; font-size: 15px;">📄 Preview Borang Aduan</div>
       <div class="preview-toolbar-actions">
         <button type="button" id="btnPreviewKemaskini" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
         <button type="button" id="btnPreviewKemaskiniRekod" class="btn-cancel" style="display: none;" onclick="kemaskiniRekodDariSenarai()">✏️ Kemaskini</button>
@@ -1410,10 +1633,9 @@ Portal rasmi : jtksm.mohr.gov.my
     const formAduanLangsung = document.getElementById("form-aduan-langsung");
     const viewSenaraiAduan = document.getElementById("view-senarai-aduan");
 
-    // Muatkan rekod aduan dari localStorage semasa halaman dibuka
     let senaraiAduanDidaftarkan = JSON.parse(localStorage.getItem("myAduan_senarai") || "[]");
     let drafAduanSemasa = null;
-    let indexEditRekod = -1; // -1 = Daftar Baru, >= 0 = Sedang Kemaskini Rekod Sedia Ada
+    let indexEditRekod = -1;
     let indexPaparanSemasa = -1;
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1663,7 +1885,6 @@ Portal rasmi : jtksm.mohr.gov.my
         .join("");
     }
 
-    // Kawalan Jenis Pendaftaran Pengadu, Warganegara & Auto-Kira Umur dari MyKad
     function kawalJenisDaftarPengadu() {
       const jenis = document.getElementById("jenisDaftarPengadu").value;
       const lbl = document.getElementById("lblNoPendPengadu");
@@ -1867,7 +2088,6 @@ Portal rasmi : jtksm.mohr.gov.my
       const p3 = poskod.slice(0, 3);
       const p2 = poskod.slice(0, 2);
 
-      // Reset manualOverride supaya nilai auto-detect baharu tidak disekat
       elBandar.dataset.manualOverride = "false";
 
       if (p3 === "868" || p3 === "869") {
@@ -2041,7 +2261,6 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     function janaPreviewBorangAduan() {
-      // 1. Ekstrak Maklumat Pengadu
       const jenisPengadu = document.getElementById("jenisPengadu").value;
       const isPekerja = jenisPengadu.startsWith("Pekerja");
       const isBerkumpulan = jenisPengadu.includes("Berkumpulan");
@@ -2117,7 +2336,6 @@ Portal rasmi : jtksm.mohr.gov.my
         .join(" / ");
       const emelP = document.getElementById("emelPengadu").value.trim();
 
-      // 2. Ekstrak Maklumat Pengadu-pengadu Lain (Bahagian I B)
       let bahagianIB_HTML = "";
       const senaraiPengaduLainSah = senaraiPengaduLain.filter(
         (p) => (p.nama && p.nama.trim() !== "") || (p.id && p.id.trim() !== "")
@@ -2154,7 +2372,6 @@ Portal rasmi : jtksm.mohr.gov.my
         `;
       }
 
-      // 3. Ekstrak Maklumat Majikan (Bahagian II)
       const namaM = document.getElementById("namaMajikan").value.trim().toUpperCase();
       const alamatM = [
         document.getElementById("alamatMajikan1").value.trim(),
@@ -2201,7 +2418,6 @@ Portal rasmi : jtksm.mohr.gov.my
           ? `${sektorFinal} (${jenisPerniagaan})`
           : sektorFinal || jenisPerniagaan;
 
-      // 4. Ekstrak Butiran Aduan & Catatan Rahsia Identiti (Bahagian III)
       const senaraiButiranAduanHTML = senaraiAduan
         .map(
           (item, idx) =>
@@ -2214,7 +2430,6 @@ Portal rasmi : jtksm.mohr.gov.my
         ? "Pengadu mohon identitinya dirahsiakan."
         : "";
 
-      // 5. Tarikh & Masa Semasa
       const now = new Date();
       const tarikhSemasa = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
       let jam = now.getHours();
@@ -2223,7 +2438,6 @@ Portal rasmi : jtksm.mohr.gov.my
       jam = jam % 12 || 12;
       const masaSemasa = `${jam}.${minit} ${ampm}`;
 
-      // 6. Bina Template Lengkap Borang Aduan (Lampiran 2)
       const htmlBorang = `
         <div class="kertas-borang-aduan">
           <div class="ba-header">
@@ -2385,7 +2599,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div style="margin-top: 14px;"><strong>Catatan:</strong> ${catatanAduanCetak}</div>
           </div>
 
-          <!-- PENGAKUAN (BORDERLESS & GARIS TANDATANGAN DI ATAS NAMA) -->
+          <!-- PENGAKUAN -->
           <table class="ba-table" style="table-layout: fixed; border-collapse: collapse; margin-bottom: 10px;">
             <colgroup>
               <col style="width: 40%;" />
@@ -2439,7 +2653,6 @@ Portal rasmi : jtksm.mohr.gov.my
         </div>
       `;
 
-      // Kumpul semua nilai mentah borang untuk tujuan kemaskini pada masa hadapan
       const dataBorangMentah = {
         jenisPengadu: document.getElementById("jenisPengadu").value,
         bilanganPengadu: document.getElementById("bilanganPengadu").value,
@@ -2519,7 +2732,6 @@ Portal rasmi : jtksm.mohr.gov.my
         dataMentah: dataBorangMentah
       };
 
-      // Tunjukkan butang mod pendaftaran (Kemaskini & Selesai)
       document.getElementById("btnPreviewKemaskini").style.display = "inline-block";
       document.getElementById("btnPreviewKemaskiniRekod").style.display = "none";
       document.getElementById("btnPreviewSelesai").style.display = "inline-block";
@@ -2543,6 +2755,7 @@ Portal rasmi : jtksm.mohr.gov.my
     // =========================================================================
     function selesaiDaftarAduan() {
       const sedangKemaskini = indexEditRekod >= 0;
+      const isTelekerja = drafAduanSemasa?.dataMentah?.modBorang === "TELEKERJA";
 
       if (drafAduanSemasa) {
         if (sedangKemaskini && senaraiAduanDidaftarkan[indexEditRekod]) {
@@ -2555,7 +2768,9 @@ Portal rasmi : jtksm.mohr.gov.my
       }
 
       indexEditRekod = -1;
-      previewDetail.textContent = "Remark: ADUAN LANSUNG | Action: pendaftaran-aduan-lansung";
+      previewDetail.textContent = isTelekerja
+        ? "Remark: TELEKERJA | Action: pendaftaran-aduan-telekerja"
+        : "Remark: ADUAN LANSUNG | Action: pendaftaran-aduan-lansung";
       document.getElementById("modalPreviewBorangAduan").style.display = "none";
       resetBorangAduanLangsung();
       renderSenaraiAduan();
@@ -2656,7 +2871,6 @@ Portal rasmi : jtksm.mohr.gov.my
 
       indexPaparanSemasa = index;
 
-      // Paparkan butang Kemaskini, Cetak & Tutup di dalam Preview Senarai Aduan
       document.getElementById("btnPreviewKemaskini").style.display = "none";
       document.getElementById("btnPreviewKemaskiniRekod").style.display = "inline-block";
       document.getElementById("btnPreviewSelesai").style.display = "none";
@@ -2679,7 +2893,6 @@ Portal rasmi : jtksm.mohr.gov.my
       const d = rekod.dataMentah;
       indexEditRekod = indexPaparanSemasa;
 
-      // Semak jika rekod adalah jenis TELEKERJA
       if (d.modBorang === "TELEKERJA") {
         document.getElementById("modalPreviewBorangAduan").style.display = "none";
         buttons.forEach((b) => b.classList.remove("active"));
@@ -2721,7 +2934,6 @@ Portal rasmi : jtksm.mohr.gov.my
         return;
       }
 
-      // 1. Tutup modal preview & tukar paparan menu kepada PENDAFTARAN ADUAN (ADUAN LANSUNG)
       document.getElementById("modalPreviewBorangAduan").style.display = "none";
       buttons.forEach((b) => b.classList.remove("active"));
       const btnAduanLangsung = document.querySelector('.menu-btn[data-action="pendaftaran-aduan-lansung"]');
@@ -2734,7 +2946,6 @@ Portal rasmi : jtksm.mohr.gov.my
       if (elTk) elTk.style.display = "none";
       formAduanLangsung.style.display = "block";
 
-      // 2. Pulihkan medan Pengadu
       document.getElementById("jenisPengadu").value = d.jenisPengadu || "Pekerja Individu";
       document.getElementById("bilanganPengadu").value = d.bilanganPengadu || 2;
       senaraiPengaduLain = d.senaraiPengaduLain ? JSON.parse(JSON.stringify(d.senaraiPengaduLain)) : [];
@@ -2783,7 +2994,6 @@ Portal rasmi : jtksm.mohr.gov.my
       document.getElementById("hpPengadu").value = d.hpPengadu || "";
       document.getElementById("emelPengadu").value = d.emelPengadu || "";
 
-      // 3. Pulihkan medan Majikan
       document.getElementById("jenisDaftarMajikan").value = d.jenisDaftarMajikan || "";
       kawalJenisDaftarMajikan();
       document.getElementById("noPendMajikan").value = d.noPendMajikan || "";
@@ -2817,7 +3027,6 @@ Portal rasmi : jtksm.mohr.gov.my
       document.getElementById("sektorLainMajikan").value = d.sektorLainMajikan || "";
       document.getElementById("jenisPerniagaan").value = d.jenisPerniagaan || "";
 
-      // 4. Pulihkan Senarai Tuntutan / Aduan & Maklumat Tambahan / Ulasan Pegawai
       senaraiAduan = d.senaraiAduan ? JSON.parse(JSON.stringify(d.senaraiAduan)) : [];
       renderJadualAduan();
 
