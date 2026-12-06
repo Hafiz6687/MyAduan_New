@@ -368,6 +368,17 @@
       font-style: italic;
     }
 
+    .badge-jenis {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      background-color: #dbeafe;
+      color: #1e40af;
+      margin-top: 4px;
+    }
+
     /* Modal Tambah Jenis Aduan */
     .modal-backdrop {
       display: none;
@@ -1206,6 +1217,31 @@
         </div>
       </div>
     </div>
+
+    <!-- PAPARAN SENARAI ADUAN -->
+    <div id="view-senarai-aduan" style="display: none;">
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header">Senarai Aduan Didaftarkan</div>
+        <div class="form-card-body">
+          <table class="aduan-table">
+            <thead>
+              <tr>
+                <th style="width: 16%;">No. Rujukan</th>
+                <th style="width: 24%;">Pengadu</th>
+                <th style="width: 24%;">Majikan</th>
+                <th style="width: 16%;">Tarikh Daftar</th>
+                <th style="width: 20%; text-align: center;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySenaraiAduan">
+              <tr>
+                <td colspan="5" class="empty-row">Tiada aduan didaftarkan setakat ini.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- MODAL TAMBAH / KEMASKINI JENIS ADUAN -->
@@ -1244,9 +1280,10 @@
     <div class="preview-toolbar">
       <div style="font-weight: 700; font-size: 15px;">📄 Preview Borang Aduan (Lampiran 2)</div>
       <div class="preview-toolbar-actions">
-        <button type="button" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
+        <button type="button" id="btnPreviewKemaskini" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
         <button type="button" class="btn-primary" onclick="cetakBorangAduan()">🖨️ Cetak Borang Aduan</button>
-        <button type="button" class="btn-success" onclick="selesaiDaftarAduan()">✅ Selesai</button>
+        <button type="button" id="btnPreviewSelesai" class="btn-success" onclick="selesaiDaftarAduan()">✅ Selesai</button>
+        <button type="button" id="btnPreviewTutup" class="btn-cancel" style="display: none;" onclick="tutupPreviewBorangAduan()">✖ Tutup</button>
       </div>
     </div>
     <div class="preview-scroll-area">
@@ -1259,6 +1296,15 @@
     const previewTitle = document.getElementById("preview-title");
     const previewDetail = document.getElementById("preview-detail");
     const formAduanLangsung = document.getElementById("form-aduan-langsung");
+    const viewSenaraiAduan = document.getElementById("view-senarai-aduan");
+
+    // Muatkan rekod aduan dari localStorage semasa halaman dibuka
+    let senaraiAduanDidaftarkan = JSON.parse(localStorage.getItem("myAduan_senarai") || "[]");
+    let drafAduanSemasa = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSenaraiAduan();
+    });
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1274,10 +1320,14 @@
           ? `Remark: ${remark} | Action: ${action}`
           : `Action: ${action}`;
 
+        formAduanLangsung.style.display = "none";
+        viewSenaraiAduan.style.display = "none";
+
         if (action === "pendaftaran-aduan-lansung") {
           formAduanLangsung.style.display = "block";
-        } else {
-          formAduanLangsung.style.display = "none";
+        } else if (action === "senarai-aduan") {
+          viewSenaraiAduan.style.display = "block";
+          renderSenaraiAduan();
         }
       });
     });
@@ -1850,7 +1900,7 @@
       const htmlBorang = `
         <div class="kertas-borang-aduan">
           <div class="ba-header">
-            <img src="jata-negara.png" alt="Jata Negara" onerror="this.style.display='none'" />
+            <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" alt="Jata Negara" />
             <div class="ba-header-title">JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA</div>
             <div class="ba-header-subtitle">BORANG ADUAN</div>
           </div>
@@ -2025,6 +2075,23 @@
         </div>
       `;
 
+      // Simpan sementara data ini supaya apabila klik Selesai ia terus masuk ke Senarai Aduan
+      const tahunSemasa = now.getFullYear();
+      const turutan = String(senaraiAduanDidaftarkan.length + 1).padStart(4, "0");
+      drafAduanSemasa = {
+        noRujukan: `ADU/${tahunSemasa}/${turutan}`,
+        namaPengadu: namaP || "(TIADA NAMA)",
+        jenisPengadu: jenisPengadu,
+        namaMajikan: namaM || "(TIADA NAMA MAJIKAN)",
+        tarikhDaftar: `${tarikhSemasa} (${masaSemasa})`,
+        htmlBorang: htmlBorang
+      };
+
+      // Tunjukkan butang mod pendaftaran (Kemaskini & Selesai)
+      document.getElementById("btnPreviewKemaskini").style.display = "inline-block";
+      document.getElementById("btnPreviewSelesai").style.display = "inline-block";
+      document.getElementById("btnPreviewTutup").style.display = "none";
+
       document.getElementById("previewKandunganBorangAduan").innerHTML = htmlBorang;
       document.getElementById("printAreaBorangAduan").innerHTML = htmlBorang;
       document.getElementById("modalPreviewBorangAduan").style.display = "flex";
@@ -2038,9 +2105,110 @@
       window.print();
     }
 
+    // =========================================================================
+    // SIMPAN KE SENARAI ADUAN & KOSONGKAN BORANG APABILA KLIK SELESAI
+    // =========================================================================
     function selesaiDaftarAduan() {
+      if (drafAduanSemasa) {
+        senaraiAduanDidaftarkan.unshift(drafAduanSemasa);
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        drafAduanSemasa = null;
+      }
+
       document.getElementById("modalPreviewBorangAduan").style.display = "none";
-      alert("Aduan berjaya didaftarkan.");
+      resetBorangAduanLangsung();
+      renderSenaraiAduan();
+
+      alert("Aduan berjaya didaftarkan dan disimpan dalam Senarai Aduan.");
+    }
+
+    function resetBorangAduanLangsung() {
+      // Reset semua input teks, nombor, email & select dalam borang
+      const container = document.getElementById("form-aduan-langsung");
+      container.querySelectorAll('input[type="text"], input[type="email"], input[type="number"]').forEach((inp) => {
+        inp.value = "";
+      });
+      container.querySelectorAll('input[type="radio"]').forEach((rad) => {
+        rad.checked = false;
+      });
+      container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+      });
+      container.querySelectorAll("select").forEach((sel) => {
+        sel.selectedIndex = 0;
+      });
+
+      // Kembalikan nilai lalai bagi medan khas
+      document.getElementById("jenisPengadu").value = "Pekerja Individu";
+      document.getElementById("jenisDaftarPengadu").value = "MyKad";
+      document.getElementById("bilanganPengadu").value = 2;
+
+      senaraiPengaduLain = [];
+      senaraiAduan = [];
+
+      kawalJenisPengadu();
+      kawalJenisDaftarPengadu();
+      kawalBangsaPengadu();
+      kawalJenisGajiPengadu();
+      kawalJenisDaftarMajikan();
+      kawalSektorMajikan();
+      toggleAlamatTempatKerja();
+      renderJadualAduan();
+    }
+
+    // =========================================================================
+    // PENGURUSAN JADUAL SENARAI ADUAN (PAPAR & HAPUS)
+    // =========================================================================
+    function renderSenaraiAduan() {
+      const tbody = document.getElementById("tbodySenaraiAduan");
+      if (!tbody) return;
+
+      if (senaraiAduanDidaftarkan.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Tiada aduan didaftarkan setakat ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = senaraiAduanDidaftarkan
+        .map(
+          (rekod, idx) => `
+          <tr>
+            <td style="font-weight: 700; color: #2563eb;">${rekod.noRujukan}</td>
+            <td>
+              <div style="font-weight: 600;">${rekod.namaPengadu}</div>
+              <span class="badge-jenis">${rekod.jenisPengadu}</span>
+            </td>
+            <td style="font-weight: 500;">${rekod.namaMajikan}</td>
+            <td>${rekod.tarikhDaftar}</td>
+            <td style="text-align: center; white-space: nowrap;">
+              <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${idx})" style="margin-right: 6px;">📄 Papar</button>
+              <button type="button" class="btn-sm-del" onclick="hapusRekodAduan(${idx})">🗑️ Hapus</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function paparRekodAduan(index) {
+      const rekod = senaraiAduanDidaftarkan[index];
+      if (!rekod) return;
+
+      // Sembunyikan butang Kemaskini & Selesai kerana ini adalah rekod yang telah didaftarkan
+      document.getElementById("btnPreviewKemaskini").style.display = "none";
+      document.getElementById("btnPreviewSelesai").style.display = "none";
+      document.getElementById("btnPreviewTutup").style.display = "inline-block";
+
+      document.getElementById("previewKandunganBorangAduan").innerHTML = rekod.htmlBorang;
+      document.getElementById("printAreaBorangAduan").innerHTML = rekod.htmlBorang;
+      document.getElementById("modalPreviewBorangAduan").style.display = "flex";
+    }
+
+    function hapusRekodAduan(index) {
+      if (confirm("Adakah anda pasti ingin memadam rekod aduan ini daripada Senarai Aduan?")) {
+        senaraiAduanDidaftarkan.splice(index, 1);
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        renderSenaraiAduan();
+      }
     }
   </script>
 </body>
