@@ -2049,13 +2049,18 @@
           ? `${sektorFinal} (${jenisPerniagaan})`
           : sektorFinal || jenisPerniagaan;
 
-      // 4. Ekstrak Butiran Aduan (Bahagian III)
+      // 4. Ekstrak Butiran Aduan & Catatan Rahsia Identiti (Bahagian III)
       const senaraiButiranAduanHTML = senaraiAduan
         .map(
           (item, idx) =>
             `<div style="margin-bottom: 6px;">${idx + 1}) <strong>${item.jenis}</strong>: ${item.keterangan}</div>`
         )
         .join("");
+
+      const isRahsiakanIdentiti = document.getElementById("cbRahsiakanIdentiti").checked;
+      const catatanAduanCetak = isRahsiakanIdentiti
+        ? "Pengadu mohon identitinya dirahsiakan."
+        : "";
 
       // 5. Tarikh & Masa Semasa
       const now = new Date();
@@ -2225,7 +2230,7 @@
             </div>
             <div style="margin-bottom: 6px;">Aduan kata—</div>
             ${senaraiButiranAduanHTML}
-            <div style="margin-top: 14px;"><strong>Catatan:</strong></div>
+            <div style="margin-top: 14px;"><strong>Catatan:</strong> ${catatanAduanCetak}</div>
           </div>
 
           <!-- PENGAKUAN (BORDERLESS & GARIS TANDATANGAN DI ATAS NAMA) -->
