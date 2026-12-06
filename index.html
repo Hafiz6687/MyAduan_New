@@ -2141,35 +2141,44 @@
           </table>
 
           <!-- BAHAGIAN II : BUTIR-BUTIR TEMPAT PEKERJAAN -->
-          <table class="ba-table">
+          <table class="ba-table" style="margin-bottom: 4px;">
             <tr>
-              <td colspan="4" class="ba-sec-title">BAHAGIAN II : BUTIR-BUTIR TEMPAT PEKERJAAN</td>
+              <td class="ba-sec-title">BAHAGIAN II : BUTIR-BUTIR TEMPAT PEKERJAAN</td>
+            </tr>
+          </table>
+
+          <table class="ba-table" style="table-layout: fixed; border-collapse: separate; border-spacing: 0 3px;">
+            <colgroup>
+              <col style="width: 28%;" />
+              <col style="width: 25%;" />
+              <col style="width: 15%;" />
+              <col style="width: 32%;" />
+            </colgroup>
+            <tr>
+              <td style="border: none; padding-left: 2px;"><strong>(1) Nama Majikan / Syarikat:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${namaM || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td style="width: 28%;"><strong>(1) Nama Majikan / Syarikat:</strong></td>
-              <td colspan="3">${namaM || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(2) Alamat Majikan:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${alamatM || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(2) Alamat Majikan:</strong></td>
-              <td colspan="3">${alamatM || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(3) Alamat Tempat Pekerjaan:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${alamatKerjaCetak || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(3) Alamat Tempat Pekerjaan:</strong></td>
-              <td colspan="3">${alamatKerjaCetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(4) Nama Pengurus:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${namaPengurus || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(4) Nama Pengurus:</strong></td>
-              <td colspan="3">${namaPengurus || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(5) No. Tel/Bimbit:</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${telM || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 10px;"><strong>(6) E-mail:</strong></td>
+              <td style="border: none; border-bottom: 1px solid #000000;">${emelM || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td><strong>(5) No. Tel/Bimbit:</strong></td>
-              <td style="width: 25%;">${telM || "&nbsp;"}</td>
-              <td style="width: 15%;"><strong>(6) E-mail:</strong></td>
-              <td style="width: 32%;">${emelM || "&nbsp;"}</td>
-            </tr>
-            <tr>
-              <td><strong>(6) Jenis Perusahaan:</strong></td>
-              <td colspan="3">${jenisPerusahaanCetak || "&nbsp;"}</td>
+              <td style="border: none; padding-left: 2px;"><strong>(6) Jenis Perusahaan:</strong></td>
+              <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${jenisPerusahaanCetak || "&nbsp;"}</td>
             </tr>
           </table>
 
