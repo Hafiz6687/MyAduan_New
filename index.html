@@ -1281,6 +1281,7 @@
       <div style="font-weight: 700; font-size: 15px;">📄 Preview Borang Aduan (Lampiran 2)</div>
       <div class="preview-toolbar-actions">
         <button type="button" id="btnPreviewKemaskini" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
+        <button type="button" id="btnPreviewKemaskiniRekod" class="btn-cancel" style="display: none;" onclick="kemaskiniRekodDariSenarai()">✏️ Kemaskini</button>
         <button type="button" class="btn-primary" onclick="cetakBorangAduan()">🖨️ Cetak Borang Aduan</button>
         <button type="button" id="btnPreviewSelesai" class="btn-success" onclick="selesaiDaftarAduan()">✅ Selesai</button>
         <button type="button" id="btnPreviewTutup" class="btn-cancel" style="display: none;" onclick="tutupPreviewBorangAduan()">✖ Tutup</button>
@@ -1301,6 +1302,8 @@
     // Muatkan rekod aduan dari localStorage semasa halaman dibuka
     let senaraiAduanDidaftarkan = JSON.parse(localStorage.getItem("myAduan_senarai") || "[]");
     let drafAduanSemasa = null;
+    let indexEditRekod = -1; // -1 = Daftar Baru, >= 0 = Sedang Kemaskini Rekod Sedia Ada
+    let indexPaparanSemasa = -1;
 
     document.addEventListener("DOMContentLoaded", () => {
       renderSenaraiAduan();
@@ -2075,20 +2078,81 @@
         </div>
       `;
 
-      // Simpan sementara data ini supaya apabila klik Selesai ia terus masuk ke Senarai Aduan
+      // Kumpul semua nilai mentah borang untuk tujuan kemaskini pada masa hadapan
+      const dataBorangMentah = {
+        jenisPengadu: document.getElementById("jenisPengadu").value,
+        bilanganPengadu: document.getElementById("bilanganPengadu").value,
+        jenisDaftarPengadu: document.getElementById("jenisDaftarPengadu").value,
+        noPendPengadu: document.getElementById("noPendPengadu").value,
+        warganegaraPengadu: document.getElementById("warganegaraPengadu").value,
+        namaPengadu: document.getElementById("namaPengadu").value,
+        jantinaPengadu: jantinaP,
+        umurPengadu: document.getElementById("umurPengadu").value,
+        bangsaPengadu: document.getElementById("bangsaPengadu").value,
+        bangsaLainPengadu: document.getElementById("bangsaLainPengadu").value,
+        jawatanPengadu: document.getElementById("jawatanPengadu").value,
+        gajiPokokPengadu: document.getElementById("gajiPokokPengadu").value,
+        jenisGajiPengadu: document.getElementById("jenisGajiPengadu").value,
+        jenisGajiLainPengadu: document.getElementById("jenisGajiLainPengadu").value,
+        alamatPengadu1: document.getElementById("alamatPengadu1").value,
+        alamatPengadu2: document.getElementById("alamatPengadu2").value,
+        alamatPengadu3: document.getElementById("alamatPengadu3").value,
+        poskodPengadu: document.getElementById("poskodPengadu").value,
+        negeriPengadu: document.getElementById("negeriPengadu").value,
+        bandarPengadu: document.getElementById("bandarPengadu").value,
+        telPengadu: document.getElementById("telPengadu").value,
+        hpPengadu: document.getElementById("hpPengadu").value,
+        emelPengadu: document.getElementById("emelPengadu").value,
+        jenisDaftarMajikan: document.getElementById("jenisDaftarMajikan").value,
+        noPendMajikan: document.getElementById("noPendMajikan").value,
+        namaMajikan: document.getElementById("namaMajikan").value,
+        namaPemilikMajikan: document.getElementById("namaPemilikMajikan").value,
+        kpPemilikMajikan: document.getElementById("kpPemilikMajikan").value,
+        alamatMajikan1: document.getElementById("alamatMajikan1").value,
+        alamatMajikan2: document.getElementById("alamatMajikan2").value,
+        alamatMajikan3: document.getElementById("alamatMajikan3").value,
+        poskodMajikan: document.getElementById("poskodMajikan").value,
+        negeriMajikan: document.getElementById("negeriMajikan").value,
+        bandarMajikan: document.getElementById("bandarMajikan").value,
+        telMajikan: document.getElementById("telMajikan").value,
+        hpMajikan: document.getElementById("hpMajikan").value,
+        emelMajikan: document.getElementById("emelMajikan").value,
+        namaPengurus: document.getElementById("namaPengurus").value,
+        cbAlamatKerjaBerbeza: document.getElementById("cbAlamatKerjaBerbeza").checked,
+        namaTempatKerja: document.getElementById("namaTempatKerja").value,
+        alamatKerja1: document.getElementById("alamatKerja1").value,
+        alamatKerja2: document.getElementById("alamatKerja2").value,
+        alamatKerja3: document.getElementById("alamatKerja3").value,
+        poskodKerja: document.getElementById("poskodKerja").value,
+        negeriKerja: document.getElementById("negeriKerja").value,
+        bandarKerja: document.getElementById("bandarKerja").value,
+        sektorMajikan: document.getElementById("sektorMajikan").value,
+        sektorLainMajikan: document.getElementById("sektorLainMajikan").value,
+        jenisPerniagaan: document.getElementById("jenisPerniagaan").value,
+        senaraiPengaduLain: JSON.parse(JSON.stringify(senaraiPengaduLain)),
+        senaraiAduan: JSON.parse(JSON.stringify(senaraiAduan))
+      };
+
       const tahunSemasa = now.getFullYear();
       const turutan = String(senaraiAduanDidaftarkan.length + 1).padStart(4, "0");
+      const noRujukanFinal =
+        indexEditRekod >= 0 && senaraiAduanDidaftarkan[indexEditRekod]
+          ? senaraiAduanDidaftarkan[indexEditRekod].noRujukan
+          : `ADU/${tahunSemasa}/${turutan}`;
+
       drafAduanSemasa = {
-        noRujukan: `ADU/${tahunSemasa}/${turutan}`,
+        noRujukan: noRujukanFinal,
         namaPengadu: namaP || "(TIADA NAMA)",
         jenisPengadu: jenisPengadu,
         namaMajikan: namaM || "(TIADA NAMA MAJIKAN)",
         tarikhDaftar: `${tarikhSemasa} (${masaSemasa})`,
-        htmlBorang: htmlBorang
+        htmlBorang: htmlBorang,
+        dataMentah: dataBorangMentah
       };
 
       // Tunjukkan butang mod pendaftaran (Kemaskini & Selesai)
       document.getElementById("btnPreviewKemaskini").style.display = "inline-block";
+      document.getElementById("btnPreviewKemaskiniRekod").style.display = "none";
       document.getElementById("btnPreviewSelesai").style.display = "inline-block";
       document.getElementById("btnPreviewTutup").style.display = "none";
 
@@ -2109,24 +2173,36 @@
     // SIMPAN KE SENARAI ADUAN & KOSONGKAN BORANG APABILA KLIK SELESAI
     // =========================================================================
     function selesaiDaftarAduan() {
+      const sedangKemaskini = indexEditRekod >= 0;
+
       if (drafAduanSemasa) {
-        senaraiAduanDidaftarkan.unshift(drafAduanSemasa);
+        if (sedangKemaskini && senaraiAduanDidaftarkan[indexEditRekod]) {
+          senaraiAduanDidaftarkan[indexEditRekod] = drafAduanSemasa;
+        } else {
+          senaraiAduanDidaftarkan.unshift(drafAduanSemasa);
+        }
         localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
         drafAduanSemasa = null;
       }
 
+      indexEditRekod = -1;
+      previewDetail.textContent = "Remark: ADUAN LANSUNG | Action: pendaftaran-aduan-lansung";
       document.getElementById("modalPreviewBorangAduan").style.display = "none";
       resetBorangAduanLangsung();
       renderSenaraiAduan();
 
-      alert("Aduan berjaya didaftarkan dan disimpan dalam Senarai Aduan.");
+      alert(
+        sedangKemaskini
+          ? "Rekod aduan berjaya dikemaskini."
+          : "Aduan berjaya didaftarkan dan disimpan dalam Senarai Aduan."
+      );
     }
 
     function resetBorangAduanLangsung() {
-      // Reset semua input teks, nombor, email & select dalam borang
       const container = document.getElementById("form-aduan-langsung");
       container.querySelectorAll('input[type="text"], input[type="email"], input[type="number"]').forEach((inp) => {
         inp.value = "";
+        inp.dataset.manualOverride = "false";
       });
       container.querySelectorAll('input[type="radio"]').forEach((rad) => {
         rad.checked = false;
@@ -2138,7 +2214,6 @@
         sel.selectedIndex = 0;
       });
 
-      // Kembalikan nilai lalai bagi medan khas
       document.getElementById("jenisPengadu").value = "Pekerja Individu";
       document.getElementById("jenisDaftarPengadu").value = "MyKad";
       document.getElementById("bilanganPengadu").value = 2;
@@ -2157,7 +2232,7 @@
     }
 
     // =========================================================================
-    // PENGURUSAN JADUAL SENARAI ADUAN (PAPAR & HAPUS)
+    // PENGURUSAN JADUAL SENARAI ADUAN (PAPAR, KEMASKINI & HAPUS)
     // =========================================================================
     function renderSenaraiAduan() {
       const tbody = document.getElementById("tbodySenaraiAduan");
@@ -2193,14 +2268,118 @@
       const rekod = senaraiAduanDidaftarkan[index];
       if (!rekod) return;
 
-      // Sembunyikan butang Kemaskini & Selesai kerana ini adalah rekod yang telah didaftarkan
+      indexPaparanSemasa = index;
+
+      // Paparkan butang Kemaskini, Cetak & Tutup di dalam Preview Senarai Aduan
       document.getElementById("btnPreviewKemaskini").style.display = "none";
+      document.getElementById("btnPreviewKemaskiniRekod").style.display = "inline-block";
       document.getElementById("btnPreviewSelesai").style.display = "none";
       document.getElementById("btnPreviewTutup").style.display = "inline-block";
 
       document.getElementById("previewKandunganBorangAduan").innerHTML = rekod.htmlBorang;
       document.getElementById("printAreaBorangAduan").innerHTML = rekod.htmlBorang;
       document.getElementById("modalPreviewBorangAduan").style.display = "flex";
+    }
+
+    function kemaskiniRekodDariSenarai() {
+      const rekod = senaraiAduanDidaftarkan[indexPaparanSemasa];
+      if (!rekod) return;
+
+      if (!rekod.dataMentah) {
+        alert("Rekod lama ini tidak mempunyai data suntingan borang. Sila daftar rekod baharu.");
+        return;
+      }
+
+      const d = rekod.dataMentah;
+      indexEditRekod = indexPaparanSemasa;
+
+      // 1. Tutup modal preview & tukar paparan menu kepada PENDAFTARAN ADUAN (ADUAN LANSUNG)
+      document.getElementById("modalPreviewBorangAduan").style.display = "none";
+      buttons.forEach((b) => b.classList.remove("active"));
+      const btnAduanLangsung = document.querySelector('.menu-btn[data-action="pendaftaran-aduan-lansung"]');
+      if (btnAduanLangsung) btnAduanLangsung.classList.add("active");
+
+      previewTitle.textContent = "PENDAFTARAN ADUAN";
+      previewDetail.textContent = `Remark: ADUAN LANSUNG | Mod Kemaskini (${rekod.noRujukan})`;
+      viewSenaraiAduan.style.display = "none";
+      formAduanLangsung.style.display = "block";
+
+      // 2. Pulihkan medan Pengadu
+      document.getElementById("jenisPengadu").value = d.jenisPengadu || "Pekerja Individu";
+      document.getElementById("bilanganPengadu").value = d.bilanganPengadu || 2;
+      senaraiPengaduLain = d.senaraiPengaduLain ? JSON.parse(JSON.stringify(d.senaraiPengaduLain)) : [];
+      kawalJenisPengadu();
+
+      document.getElementById("jenisDaftarPengadu").value = d.jenisDaftarPengadu || "MyKad";
+      kawalJenisDaftarPengadu();
+      document.getElementById("noPendPengadu").value = d.noPendPengadu || "";
+      document.getElementById("warganegaraPengadu").value = d.warganegaraPengadu || "Malaysia";
+      document.getElementById("namaPengadu").value = d.namaPengadu || "";
+
+      document.querySelectorAll('input[name="jantinaPengadu"]').forEach((r) => {
+        r.checked = r.value === d.jantinaPengadu;
+      });
+      document.getElementById("umurPengadu").value = d.umurPengadu || "";
+
+      document.getElementById("bangsaPengadu").value = d.bangsaPengadu || "";
+      kawalBangsaPengadu();
+      document.getElementById("bangsaLainPengadu").value = d.bangsaLainPengadu || "";
+
+      document.getElementById("jawatanPengadu").value = d.jawatanPengadu || "";
+      document.getElementById("gajiPokokPengadu").value = d.gajiPokokPengadu || "";
+      document.getElementById("jenisGajiPengadu").value = d.jenisGajiPengadu || "";
+      kawalJenisGajiPengadu();
+      document.getElementById("jenisGajiLainPengadu").value = d.jenisGajiLainPengadu || "";
+
+      document.getElementById("alamatPengadu1").value = d.alamatPengadu1 || "";
+      document.getElementById("alamatPengadu2").value = d.alamatPengadu2 || "";
+      document.getElementById("alamatPengadu3").value = d.alamatPengadu3 || "";
+      document.getElementById("poskodPengadu").value = d.poskodPengadu || "";
+      document.getElementById("negeriPengadu").value = d.negeriPengadu || "";
+      document.getElementById("bandarPengadu").value = d.bandarPengadu || "";
+      document.getElementById("telPengadu").value = d.telPengadu || "";
+      document.getElementById("hpPengadu").value = d.hpPengadu || "";
+      document.getElementById("emelPengadu").value = d.emelPengadu || "";
+
+      // 3. Pulihkan medan Majikan
+      document.getElementById("jenisDaftarMajikan").value = d.jenisDaftarMajikan || "";
+      kawalJenisDaftarMajikan();
+      document.getElementById("noPendMajikan").value = d.noPendMajikan || "";
+      document.getElementById("namaMajikan").value = d.namaMajikan || "";
+      document.getElementById("namaPemilikMajikan").value = d.namaPemilikMajikan || "";
+      document.getElementById("kpPemilikMajikan").value = d.kpPemilikMajikan || "";
+
+      document.getElementById("alamatMajikan1").value = d.alamatMajikan1 || "";
+      document.getElementById("alamatMajikan2").value = d.alamatMajikan2 || "";
+      document.getElementById("alamatMajikan3").value = d.alamatMajikan3 || "";
+      document.getElementById("poskodMajikan").value = d.poskodMajikan || "";
+      document.getElementById("negeriMajikan").value = d.negeriMajikan || "";
+      document.getElementById("bandarMajikan").value = d.bandarMajikan || "";
+      document.getElementById("telMajikan").value = d.telMajikan || "";
+      document.getElementById("hpMajikan").value = d.hpMajikan || "";
+      document.getElementById("emelMajikan").value = d.emelMajikan || "";
+      document.getElementById("namaPengurus").value = d.namaPengurus || "";
+
+      document.getElementById("cbAlamatKerjaBerbeza").checked = !!d.cbAlamatKerjaBerbeza;
+      toggleAlamatTempatKerja();
+      document.getElementById("namaTempatKerja").value = d.namaTempatKerja || "";
+      document.getElementById("alamatKerja1").value = d.alamatKerja1 || "";
+      document.getElementById("alamatKerja2").value = d.alamatKerja2 || "";
+      document.getElementById("alamatKerja3").value = d.alamatKerja3 || "";
+      document.getElementById("poskodKerja").value = d.poskodKerja || "";
+      document.getElementById("negeriKerja").value = d.negeriKerja || "";
+      document.getElementById("bandarKerja").value = d.bandarKerja || "";
+
+      document.getElementById("sektorMajikan").value = d.sektorMajikan || "";
+      kawalSektorMajikan();
+      document.getElementById("sektorLainMajikan").value = d.sektorLainMajikan || "";
+      document.getElementById("jenisPerniagaan").value = d.jenisPerniagaan || "";
+
+      // 4. Pulihkan Senarai Tuntutan / Aduan
+      senaraiAduan = d.senaraiAduan ? JSON.parse(JSON.stringify(d.senaraiAduan)) : [];
+      renderJadualAduan();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function hapusRekodAduan(index) {
@@ -2215,7 +2394,6 @@
     // SUNTIKAN TITLE CASE PINTAR (MAKLUMAT PENGADU & MAKLUMAT MAJIKAN)
     // =========================================================================
     (function aktifkanTitleCasePintar() {
-      // Senarai medan teks dalam Maklumat Pengadu & Maklumat Majikan (kecuali No. Pend, Poskod, Tel, Emel)
       const senaraiIdTitleCase = [
         "warganegaraPengadu",
         "namaPengadu",
@@ -2243,23 +2421,17 @@
         if (!el) return;
 
         el.addEventListener("input", function (e) {
-          // Jika pengguna sedang memadam/menyunting secara manual atau menampal teks tersuai selepas edit manual
           if (this.dataset.manualOverride === "true") {
-            // Jika medan dikosongkan sepenuhnya, aktifkan semula auto Title Case
             if (this.value.trim() === "") {
               this.dataset.manualOverride = "false";
             }
             return;
           }
 
-          // Jika pengguna menaip huruf kecil di tengah-tengah perkataan atau menyunting aksara sedia ada
           const pos = this.selectionStart;
           const val = this.value;
 
-          // Kesan jika pengguna sengaja menaip huruf kecil selepas ruang (contoh: menaip "bin" atau "binti")
           if (e.inputType === "insertText" && e.data && /^[a-z]$/.test(e.data)) {
-            const sebelum = val.slice(0, pos - 1);
-            // Jika aksara sebelumnya adalah huruf besar (bermakna pengguna padam huruf besar & ganti dengan huruf kecil secara manual)
             if (this.dataset.lastDeletedUpper === "true") {
               this.dataset.manualOverride = "true";
               this.dataset.lastDeletedUpper = "false";
@@ -2268,7 +2440,6 @@
           }
           this.dataset.lastDeletedUpper = "false";
 
-          // Tukar huruf pertama setiap perkataan kepada huruf besar tanpa mengubah huruf lain yang ditaip besar (cth: SDN BHD)
           const formatted = val.replace(/(^|\s|[\/\(\-])([a-z])/g, function (match, sep, char) {
             return sep + char.toUpperCase();
           });
@@ -2279,7 +2450,6 @@
           }
         });
 
-        // Kesan jika pengguna memadam huruf besar menggunakan Backspace/Delete untuk menukarnya kepada huruf kecil secara manual
         el.addEventListener("keydown", function (e) {
           if (e.key === "Backspace" || e.key === "Delete") {
             const start = this.selectionStart;
@@ -2294,7 +2464,6 @@
               charDihapus = this.value.charAt(start);
             }
 
-            // Jika pengguna memadam huruf besar yang berada di awal perkataan
             if (/^[A-Z]$/.test(charDihapus)) {
               this.dataset.lastDeletedUpper = "true";
             }
@@ -2302,7 +2471,6 @@
         });
       }
 
-      // Pasang pada semua medan dalam senarai
       senaraiIdTitleCase.forEach((id) => {
         terapkanTitleCasePintar(document.getElementById(id));
       });
