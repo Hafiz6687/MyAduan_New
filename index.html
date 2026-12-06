@@ -1193,9 +1193,11 @@
 
       <!-- KAD BARU: MAKLUMAT PENGADU-PENGADU LAIN (MUNCUL BILA BERKUMPULAN) -->
       <div class="form-card" id="kadPengaduLain" style="display: none;">
-        <div class="form-card-header" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;">
-          <span>Maklumat Pengadu-pengadu Lain</span>
-          <span style="font-size: 12px; font-weight: 500; color: #2563eb; font-style: italic;">* Senarai butiran pengadu yang terlibat dalam aduan berkumpulan.</span>
+        <div class="form-card-header">
+          <div>
+            <div>Maklumat Pengadu-pengadu Lain</div>
+            <div style="font-size: 12px; font-weight: 500; color: #2563eb; font-style: italic; margin-top: 2px;">* Senarai butiran pengadu yang terlibat dalam aduan berkumpulan.</div>
+          </div>
         </div>
         <div class="form-card-body">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
@@ -2007,27 +2009,29 @@
 
       // 2. Ekstrak Maklumat Pengadu-pengadu Lain (Bahagian I B)
       let bahagianIB_HTML = "";
-      if (!isBerkumpulan) {
+      const senaraiPengaduLainSah = senaraiPengaduLain.filter(
+        (p) => (p.nama && p.nama.trim() !== "") || (p.id && p.id.trim() !== "")
+      );
+
+      if (!isBerkumpulan || senaraiPengaduLainSah.length === 0) {
         bahagianIB_HTML = `
           <tr>
             <td colspan="4" style="text-align: center; font-style: italic; padding: 6px;">-Tiada-</td>
           </tr>
         `;
       } else {
-        let barisPengaduLainHTML = "";
-        const jumlahBarisB = Math.max(4, senaraiPengaduLain.length);
-
-        for (let i = 0; i < jumlahBarisB; i++) {
-          const pLain = senaraiPengaduLain[i] || { nama: "", id: "", warganegara: "" };
-          barisPengaduLainHTML += `
+        const barisPengaduLainHTML = senaraiPengaduLainSah
+          .map(
+            (pLain, i) => `
             <tr>
               <td style="text-align: center; width: 45px;">(${i + 1})</td>
               <td>${pLain.nama ? pLain.nama.toUpperCase() : "&nbsp;"}</td>
               <td style="width: 24%;">${pLain.id ? pLain.id.toUpperCase() : "&nbsp;"}</td>
-              <td style="width: 22%;">${pLain.nama || pLain.id ? pLain.warganegara : "&nbsp;"}</td>
+              <td style="width: 22%;">${pLain.warganegara || "&nbsp;"}</td>
             </tr>
-          `;
-        }
+          `
+          )
+          .join("");
 
         bahagianIB_HTML = `
           <tr style="background-color: #f8fafc; font-weight: bold; text-align: center;">
