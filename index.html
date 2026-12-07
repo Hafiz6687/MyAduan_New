@@ -330,10 +330,30 @@
       background-color: #2563eb;
       color: #fff;
       border: none;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-sm-edit:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-sm-warning {
+      background-color: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm-warning:hover {
+      background-color: #d97706;
     }
 
     .btn-sm-del {
@@ -343,7 +363,12 @@
       padding: 6px 10px;
       border-radius: 6px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-sm-del:hover {
+      background-color: #dc2626;
     }
 
     .aduan-table {
@@ -358,6 +383,7 @@
       border: 1px solid #e2e8f0;
       padding: 11px 14px;
       text-align: left;
+      vertical-align: top;
     }
 
     .aduan-table th {
@@ -383,7 +409,118 @@
       margin-top: 4px;
     }
 
-    /* Modal Tambah Jenis Aduan */
+    /* Gaya Kad Statistik & Badge Status Siasatan */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 4px solid #2563eb;
+    }
+
+    .stat-box.baru { border-left-color: #2563eb; }
+    .stat-box.siasatan { border-left-color: #f59e0b; }
+    .stat-box.tindakan { border-left-color: #8b5cf6; }
+    .stat-box.selesai { border-left-color: #10b981; }
+
+    .stat-box-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .stat-box-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-baru {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-siasatan {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-tindakan {
+      background-color: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .status-selesai {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-batal {
+      background-color: #fee2e2;
+      color: #991b1b;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .log-sejarah-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-size: 12.5px;
+    }
+
+    .log-sejarah-item {
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .log-sejarah-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Modal Tambah Jenis Aduan & Kemaskini Siasatan */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -398,7 +535,9 @@
     .modal-dialog {
       background: #ffffff;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
@@ -1554,12 +1693,72 @@ Portal rasmi : jtksm.mohr.gov.my
 
     <!-- PAPARAN PENGURUSAN ADUAN -->
     <div id="view-pengurusan-aduan" style="display: none;">
+      <!-- RINGKASAN STATUS -->
+      <div class="stats-grid">
+        <div class="stat-box baru">
+          <div class="stat-box-label">Aduan Baru</div>
+          <div class="stat-box-val" id="statAduanBaru">0</div>
+        </div>
+        <div class="stat-box siasatan">
+          <div class="stat-box-label">Dalam Siasatan</div>
+          <div class="stat-box-val" id="statDalamSiasatan">0</div>
+        </div>
+        <div class="stat-box tindakan">
+          <div class="stat-box-label">Tindakan Susulan / Pemeriksaan</div>
+          <div class="stat-box-val" id="statTindakanSusulan">0</div>
+        </div>
+        <div class="stat-box selesai">
+          <div class="stat-box-label">Selesai / Ditutup</div>
+          <div class="stat-box-val" id="statSelesai">0</div>
+        </div>
+      </div>
+
       <div class="form-card" style="margin-bottom: 0;">
-        <div class="form-card-header">Pengurusan Aduan</div>
+        <div class="form-card-header">Pengurusan Status Siasatan & Tindakan Kes</div>
         <div class="form-card-body">
-          <p style="font-size: 13.5px; color: #475569;">
-            Modul pengurusan dan tindakan susulan aduan sedang dalam pembangunan. Sila gunakan menu <strong>Senarai Aduan</strong> untuk menyemak atau mencetak rekod sedia ada.
-          </p>
+          <!-- BAR CARIAN & PENAPIS -->
+          <div class="filter-bar">
+            <input
+              type="text"
+              id="cariPengurusanAduan"
+              class="form-control"
+              style="max-width: 320px;"
+              placeholder="🔍 Cari No. Rujukan, Pengadu, atau Majikan..."
+              oninput="renderPengurusanAduan()"
+            />
+            <select
+              id="tapisStatusPengurusan"
+              class="form-control"
+              style="max-width: 240px;"
+              onchange="renderPengurusanAduan()"
+            >
+              <option value="">Semua Status Siasatan</option>
+              <option value="Baru Diterima">Baru Diterima</option>
+              <option value="Dalam Siasatan">Dalam Siasatan</option>
+              <option value="Pemeriksaan / Lawatan Tapak">Pemeriksaan / Lawatan Tapak</option>
+              <option value="Panggilan Siasatan / Rundingan">Panggilan Siasatan / Rundingan</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Ditutup / Tiada Tindakan Lanjut">Ditutup / Tiada Tindakan Lanjut</option>
+            </select>
+          </div>
+
+          <table class="aduan-table">
+            <thead>
+              <tr>
+                <th style="width: 14%;">No. Rujukan</th>
+                <th style="width: 20%;">Pengadu & Majikan</th>
+                <th style="width: 17%;">Status Siasatan</th>
+                <th style="width: 13%;">Tarikh Tindakan</th>
+                <th style="width: 22%;">Catatan Kes Terkini</th>
+                <th style="width: 14%; text-align: center;">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPengurusanAduan">
+              <tr>
+                <td colspan="6" class="empty-row">Tiada rekod aduan untuk diuruskan setakat ini.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -1572,16 +1771,17 @@ Portal rasmi : jtksm.mohr.gov.my
           <table class="aduan-table">
             <thead>
               <tr>
-                <th style="width: 16%;">No. Rujukan</th>
-                <th style="width: 24%;">Pengadu</th>
-                <th style="width: 24%;">Majikan</th>
-                <th style="width: 16%;">Tarikh Daftar</th>
-                <th style="width: 20%; text-align: center;">Tindakan</th>
+                <th style="width: 15%;">No. Rujukan</th>
+                <th style="width: 22%;">Pengadu</th>
+                <th style="width: 22%;">Majikan</th>
+                <th style="width: 15%;">Status Kes</th>
+                <th style="width: 12%;">Tarikh Daftar</th>
+                <th style="width: 14%; text-align: center;">Tindakan</th>
               </tr>
             </thead>
             <tbody id="tbodySenaraiAduan">
               <tr>
-                <td colspan="5" class="empty-row">Tiada aduan didaftarkan setakat ini.</td>
+                <td colspan="6" class="empty-row">Tiada aduan didaftarkan setakat ini.</td>
               </tr>
             </tbody>
           </table>
@@ -1598,7 +1798,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
       <div style="margin-bottom: 14px;">
         <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Jenis Aduan <span class="req">*</span></label>
-        <select id="inputJenisAduan" class="form-control">
+        <select id="inputJenisAduan" class="form-control" onchange="kawalInputJenisAduanLain()">
           <option value="">-Sila Pilih-</option>
           <option value="Gaji Tertunggak / Tidak Dibayar">Gaji Tertunggak / Tidak Dibayar</option>
           <option value="Potongan Gaji Tidak Sah">Potongan Gaji Tidak Sah</option>
@@ -1607,6 +1807,18 @@ Portal rasmi : jtksm.mohr.gov.my
           <option value="Penamatan Kerja Tanpa Notis">Penamatan Kerja Tanpa Notis</option>
           <option value="Lain-lain">Lain-lain</option>
         </select>
+
+        <!-- RUANGAN TAJUK UTAMA JENIS ADUAN (MUNCUL BILA PILIH LAIN-LAIN) -->
+        <div id="ruanganJenisAduanLain" style="display: none; margin-top: 10px;">
+          <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Tajuk Utama Jenis Aduan <span class="req">*</span></label>
+          <input
+            type="text"
+            id="inputJenisAduanLain"
+            class="form-control"
+            placeholder="Contoh: Kadar Bayaran Kerja Lebih Masa / Kontrak Perkhidmatan"
+          />
+          <div class="helper-text">*Tajuk ini akan dipaparkan sebagai tajuk utama tuntutan di dalam Borang Aduan</div>
+        </div>
       </div>
 
       <div>
@@ -1617,6 +1829,59 @@ Portal rasmi : jtksm.mohr.gov.my
       <div class="modal-footer">
         <button type="button" class="btn-cancel" onclick="tutupModalAduan()">Batal</button>
         <button type="button" class="btn-success" onclick="simpanJenisAduan()">✔ Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KEMASKINI STATUS SIASATAN & TINDAKAN KES -->
+  <div class="modal-backdrop" id="modalKemaskiniSiasatan">
+    <div class="modal-dialog" style="max-width: 580px;">
+      <div class="modal-header">📋 Kemaskini Status Siasatan & Tindakan Kes</div>
+      <input type="hidden" id="indexSiasatanSemasa" value="-1" />
+
+      <!-- RINGKASAN REKOD -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 13px; line-height: 1.5;">
+        <div><strong>No. Rujukan:</strong> <span id="infoSiasatanNoRujukan" style="color: #2563eb; font-weight: 700;"></span></div>
+        <div><strong>Pengadu:</strong> <span id="infoSiasatanPengadu"></span></div>
+        <div><strong>Majikan:</strong> <span id="infoSiasatanMajikan"></span></div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Status Siasatan <span class="req">*</span></label>
+        <select id="inputStatusSiasatan" class="form-control">
+          <option value="Baru Diterima">Baru Diterima</option>
+          <option value="Dalam Siasatan">Dalam Siasatan</option>
+          <option value="Pemeriksaan / Lawatan Tapak">Pemeriksaan / Lawatan Tapak</option>
+          <option value="Panggilan Siasatan / Rundingan">Panggilan Siasatan / Rundingan</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Ditutup / Tiada Tindakan Lanjut">Ditutup / Tiada Tindakan Lanjut</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Tarikh Tindakan <span class="req">*</span></label>
+        <input type="date" id="inputTarikhTindakan" class="form-control" style="max-width: 220px;" />
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Catatan Kes / Perkembangan Siasatan <span class="req">*</span></label>
+        <textarea
+          id="inputCatatanKes"
+          rows="4"
+          class="form-control"
+          placeholder="Nyatakan tindakan yang telah diambil, hasil pemeriksaan, maklum balas majikan/pengadu, atau arahan lanjut..."
+        ></textarea>
+      </div>
+
+      <!-- SEJARAH TINDAKAN KES -->
+      <div id="bahagianSejarahTindakan" style="display: none;">
+        <label style="display: block; font-size: 12.5px; font-weight: 700; color: #334155;">Sejarah Kemaskini Tindakan:</label>
+        <div id="senaraiSejarahTindakan" class="log-sejarah-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="tutupModalSiasatan()">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanKemaskiniSiasatan()">✔ Simpan Kemaskini</button>
       </div>
     </div>
   </div>
@@ -1654,6 +1919,7 @@ Portal rasmi : jtksm.mohr.gov.my
       muatkanNamaPegawaiSidebar();
       muatkanInfoPejabatSidebar();
       renderSenaraiAduan();
+      renderPengurusanAduan();
     });
 
     async function simpanNamaPegawaiSidebar(el) {
@@ -1748,6 +2014,7 @@ Portal rasmi : jtksm.mohr.gov.my
           if (formAduanTelekerja) formAduanTelekerja.style.display = "block";
         } else if (action === "pengurusan-aduan") {
           if (viewPengurusanAduan) viewPengurusanAduan.style.display = "block";
+          renderPengurusanAduan();
         } else if (action === "senarai-aduan") {
           viewSenaraiAduan.style.display = "block";
           renderSenaraiAduan();
@@ -2203,15 +2470,50 @@ Portal rasmi : jtksm.mohr.gov.my
     // Pengurusan Jadual & Modal Jenis Aduan
     let senaraiAduan = [];
 
+    function kawalInputJenisAduanLain() {
+      const jenisSel = document.getElementById("inputJenisAduan").value;
+      const boxLain = document.getElementById("ruanganJenisAduanLain");
+      const inpLain = document.getElementById("inputJenisAduanLain");
+
+      if (jenisSel === "Lain-lain") {
+        boxLain.style.display = "block";
+        inpLain.focus();
+      } else {
+        boxLain.style.display = "none";
+        inpLain.value = "";
+        inpLain.dataset.manualOverride = "false";
+      }
+    }
+
     function bukaModalAduan(index = -1) {
       document.getElementById("editIndexAduan").value = index;
+      const selJenis = document.getElementById("inputJenisAduan");
+      const inpLain = document.getElementById("inputJenisAduanLain");
+      const boxLain = document.getElementById("ruanganJenisAduanLain");
+
+      inpLain.value = "";
+      inpLain.dataset.manualOverride = "false";
+      boxLain.style.display = "none";
+
       if (index >= 0) {
         document.getElementById("tajukModalAduan").textContent = "Kemaskini Jenis Aduan";
-        document.getElementById("inputJenisAduan").value = senaraiAduan[index].jenis;
+        const jenisSediaAda = senaraiAduan[index].jenis;
+        const senaraiPilihanStandard = Array.from(selJenis.options)
+          .map((opt) => opt.value)
+          .filter((val) => val !== "" && val !== "Lain-lain");
+
+        if (senaraiPilihanStandard.includes(jenisSediaAda)) {
+          selJenis.value = jenisSediaAda;
+        } else {
+          selJenis.value = "Lain-lain";
+          boxLain.style.display = "block";
+          inpLain.value = jenisSediaAda;
+        }
+
         document.getElementById("inputKeteranganAduan").value = senaraiAduan[index].keterangan;
       } else {
         document.getElementById("tajukModalAduan").textContent = "Tambah Jenis Aduan";
-        document.getElementById("inputJenisAduan").value = "";
+        selJenis.value = "";
         document.getElementById("inputKeteranganAduan").value = "";
       }
       document.getElementById("modalJenisAduan").style.display = "flex";
@@ -2222,19 +2524,33 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     function simpanJenisAduan() {
-      const jenis = document.getElementById("inputJenisAduan").value.trim();
+      const jenisPilihan = document.getElementById("inputJenisAduan").value.trim();
+      const jenisLain = document.getElementById("inputJenisAduanLain").value.trim();
       const keterangan = document.getElementById("inputKeteranganAduan").value.trim();
       const idx = parseInt(document.getElementById("editIndexAduan").value, 10);
 
-      if (!jenis || !keterangan) {
-        alert("Sila lengkapkan Jenis Aduan dan Keterangan Aduan.");
+      if (!jenisPilihan) {
+        alert("Sila pilih Jenis Aduan.");
         return;
       }
 
+      if (jenisPilihan === "Lain-lain" && !jenisLain) {
+        alert("Sila nyatakan Tajuk Utama Jenis Aduan bagi pilihan Lain-lain.");
+        document.getElementById("inputJenisAduanLain").focus();
+        return;
+      }
+
+      if (!keterangan) {
+        alert("Sila lengkapkan Keterangan Aduan.");
+        return;
+      }
+
+      const tajukJenisFinal = jenisPilihan === "Lain-lain" ? jenisLain : jenisPilihan;
+
       if (idx >= 0) {
-        senaraiAduan[idx] = { jenis, keterangan };
+        senaraiAduan[idx] = { jenis: tajukJenisFinal, keterangan };
       } else {
-        senaraiAduan.push({ jenis, keterangan });
+        senaraiAduan.push({ jenis: tajukJenisFinal, keterangan });
       }
 
       renderJadualAduan();
@@ -2453,6 +2769,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
       const now = new Date();
       const tarikhSemasa = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+      const tarikhIsoSemasa = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
       let jam = now.getHours();
       const minit = String(now.getMinutes()).padStart(2, "0");
       const ampm = jam >= 12 ? "petang" : "pagi";
@@ -2741,17 +3058,28 @@ Portal rasmi : jtksm.mohr.gov.my
       };
 
       const tahunSemasa = now.getFullYear();
-      const noRujukanFinal =
-        indexEditRekod >= 0 && senaraiAduanDidaftarkan[indexEditRekod]
-          ? senaraiAduanDidaftarkan[indexEditRekod].noRujukan
-          : janaNoRujukanUnik("ADU", tahunSemasa);
+      const rekodSediaAda = indexEditRekod >= 0 ? senaraiAduanDidaftarkan[indexEditRekod] : null;
+      const noRujukanFinal = rekodSediaAda
+        ? rekodSediaAda.noRujukan
+        : janaNoRujukanUnik("ADU", tahunSemasa);
 
       drafAduanSemasa = {
         noRujukan: noRujukanFinal,
         namaPengadu: namaP || "(TIADA NAMA)",
         jenisPengadu: jenisPengadu,
         namaMajikan: namaM || "(TIADA NAMA MAJIKAN)",
-        tarikhDaftar: `${tarikhSemasa} (${masaSemasa})`,
+        tarikhDaftar: rekodSediaAda ? rekodSediaAda.tarikhDaftar : `${tarikhSemasa} (${masaSemasa})`,
+        statusSiasatan: rekodSediaAda?.statusSiasatan || "Baru Diterima",
+        tarikhTindakan: rekodSediaAda?.tarikhTindakan || tarikhIsoSemasa,
+        catatanKes: rekodSediaAda?.catatanKes || "Aduan baru didaftarkan.",
+        sejarahTindakan: rekodSediaAda?.sejarahTindakan || [
+          {
+            tarikh: tarikhIsoSemasa,
+            status: "Baru Diterima",
+            catatan: "Aduan didaftarkan oleh pegawai bertugas.",
+            pegawai: (document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR").toUpperCase()
+          }
+        ],
         htmlBorang: htmlBorang,
         dataMentah: dataBorangMentah
       };
@@ -2804,6 +3132,7 @@ Portal rasmi : jtksm.mohr.gov.my
       }
 
       renderSenaraiAduan();
+      renderPengurusanAduan();
 
       alert(
         sedangKemaskini
@@ -2864,6 +3193,193 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     // =========================================================================
+    // PENGURUSAN ADUAN (KEMASKINI STATUS SIASATAN, TARIKH TINDAKAN & CATATAN)
+    // =========================================================================
+    function dapatkanKelasBadgeStatus(status) {
+      if (status === "Dalam Siasatan") return "status-siasatan";
+      if (status === "Pemeriksaan / Lawatan Tapak" || status === "Panggilan Siasatan / Rundingan") return "status-tindakan";
+      if (status === "Selesai") return "status-selesai";
+      if (status === "Ditutup / Tiada Tindakan Lanjut") return "status-batal";
+      return "status-baru";
+    }
+
+    function kemaskiniStatistikPengurusan() {
+      let baru = 0;
+      let siasatan = 0;
+      let tindakan = 0;
+      let selesai = 0;
+
+      senaraiAduanDidaftarkan.forEach((r) => {
+        const st = r.statusSiasatan || "Baru Diterima";
+        if (st === "Baru Diterima") baru++;
+        else if (st === "Dalam Siasatan") siasatan++;
+        else if (st === "Pemeriksaan / Lawatan Tapak" || st === "Panggilan Siasatan / Rundingan") tindakan++;
+        else if (st === "Selesai" || st === "Ditutup / Tiada Tindakan Lanjut") selesai++;
+      });
+
+      const elBaru = document.getElementById("statAduanBaru");
+      const elSiasatan = document.getElementById("statDalamSiasatan");
+      const elTindakan = document.getElementById("statTindakanSusulan");
+      const elSelesai = document.getElementById("statSelesai");
+
+      if (elBaru) elBaru.textContent = baru;
+      if (elSiasatan) elSiasatan.textContent = siasatan;
+      if (elTindakan) elTindakan.textContent = tindakan;
+      if (elSelesai) elSelesai.textContent = selesai;
+    }
+
+    function renderPengurusanAduan() {
+      kemaskiniStatistikPengurusan();
+      const tbody = document.getElementById("tbodyPengurusanAduan");
+      if (!tbody) return;
+
+      const kataKunci = (document.getElementById("cariPengurusanAduan")?.value || "").trim().toLowerCase();
+      const tapisStatus = document.getElementById("tapisStatusPengurusan")?.value || "";
+
+      const senaraiDitapis = senaraiAduanDidaftarkan
+        .map((rekod, indexAsal) => ({ rekod, indexAsal }))
+        .filter(({ rekod }) => {
+          const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
+          const padanStatus = !tapisStatus || statusSemasa === tapisStatus;
+          const padanCarian =
+            !kataKunci ||
+            (rekod.noRujukan && rekod.noRujukan.toLowerCase().includes(kataKunci)) ||
+            (rekod.namaPengadu && rekod.namaPengadu.toLowerCase().includes(kataKunci)) ||
+            (rekod.namaMajikan && rekod.namaMajikan.toLowerCase().includes(kataKunci));
+          return padanStatus && padanCarian;
+        });
+
+      if (senaraiDitapis.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Tiada rekod aduan yang sepadan ditemui.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = senaraiDitapis
+        .map(({ rekod, indexAsal }) => {
+          const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
+          const kelasStatus = dapatkanKelasBadgeStatus(statusSemasa);
+          const tarikhTindakanPaparan = rekod.tarikhTindakan
+            ? formatTarikhMY(rekod.tarikhTindakan)
+            : rekod.tarikhDaftar.split(" ")[0];
+          const catatanPaparan = rekod.catatanKes || "-";
+
+          return `
+            <tr>
+              <td style="font-weight: 700; color: #2563eb;">
+                ${rekod.noRujukan}
+                <div style="font-size: 11px; font-weight: 500; color: #64748b; margin-top: 3px;">${rekod.tarikhDaftar.split(" ")[0]}</div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #1e293b;">${rekod.namaPengadu}</div>
+                <div style="font-size: 12px; color: #475569; margin-top: 2px;">🏢 ${rekod.namaMajikan}</div>
+                <span class="badge-jenis">${rekod.jenisPengadu}</span>
+              </td>
+              <td>
+                <span class="badge-status ${kelasStatus}">${statusSemasa}</span>
+              </td>
+              <td style="font-weight: 600; color: #334155;">${tarikhTindakanPaparan}</td>
+              <td style="font-size: 12.5px; color: #334155; line-height: 1.4;">${catatanPaparan}</td>
+              <td style="text-align: center; white-space: nowrap;">
+                <button type="button" class="btn-sm-warning" onclick="bukaModalSiasatan(${indexAsal})" title="Kemaskini Siasatan" style="margin-right: 4px;">📝 Tindakan</button>
+                <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${indexAsal})" title="Papar Borang">📄</button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function bukaModalSiasatan(index) {
+      const rekod = senaraiAduanDidaftarkan[index];
+      if (!rekod) return;
+
+      document.getElementById("indexSiasatanSemasa").value = index;
+      document.getElementById("infoSiasatanNoRujukan").textContent = rekod.noRujukan;
+      document.getElementById("infoSiasatanPengadu").textContent = rekod.namaPengadu;
+      document.getElementById("infoSiasatanMajikan").textContent = rekod.namaMajikan;
+
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+      document.getElementById("inputStatusSiasatan").value = rekod.statusSiasatan || "Baru Diterima";
+      document.getElementById("inputTarikhTindakan").value = rekod.tarikhTindakan || todayIso;
+      document.getElementById("inputCatatanKes").value = "";
+
+      const wrapSejarah = document.getElementById("bahagianSejarahTindakan");
+      const listSejarah = document.getElementById("senaraiSejarahTindakan");
+      const sejarah = rekod.sejarahTindakan || [];
+
+      if (sejarah.length > 0) {
+        wrapSejarah.style.display = "block";
+        listSejarah.innerHTML = sejarah
+          .map(
+            (log) => `
+            <div class="log-sejarah-item">
+              <div style="display: flex; justify-content: space-between; font-weight: 700; color: #1e293b; margin-bottom: 2px;">
+                <span>${log.status}</span>
+                <span style="color: #64748b; font-weight: 600;">${formatTarikhMY(log.tarikh)}</span>
+              </div>
+              <div style="color: #334155;">${log.catatan}</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Pegawai: ${log.pegawai || "-"}</div>
+            </div>
+          `
+          )
+          .join("");
+      } else {
+        wrapSejarah.style.display = "none";
+      }
+
+      document.getElementById("modalKemaskiniSiasatan").style.display = "flex";
+    }
+
+    function tutupModalSiasatan() {
+      document.getElementById("modalKemaskiniSiasatan").style.display = "none";
+    }
+
+    function simpanKemaskiniSiasatan() {
+      const idx = parseInt(document.getElementById("indexSiasatanSemasa").value, 10);
+      const rekod = senaraiAduanDidaftarkan[idx];
+      if (!rekod) return;
+
+      const statusBaru = document.getElementById("inputStatusSiasatan").value;
+      const tarikhTindakan = document.getElementById("inputTarikhTindakan").value;
+      const catatanKes = document.getElementById("inputCatatanKes").value.trim();
+
+      if (!tarikhTindakan || !catatanKes) {
+        alert("Sila masukkan Tarikh Tindakan dan Catatan Kes sebelum menyimpan.");
+        return;
+      }
+
+      const namaPegawai = (
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() ||
+        "MOHAMAD HAFIZ BIN ABU BAKAR"
+      ).toUpperCase();
+
+      rekod.statusSiasatan = statusBaru;
+      rekod.tarikhTindakan = tarikhTindakan;
+      rekod.catatanKes = catatanKes;
+
+      if (!Array.isArray(rekod.sejarahTindakan)) {
+        rekod.sejarahTindakan = [];
+      }
+
+      rekod.sejarahTindakan.unshift({
+        tarikh: tarikhTindakan,
+        status: statusBaru,
+        catatan: catatanKes,
+        pegawai: namaPegawai
+      });
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+
+      tutupModalSiasatan();
+      renderPengurusanAduan();
+      renderSenaraiAduan();
+
+      alert(`Status siasatan bagi ${rekod.noRujukan} berjaya dikemaskini kepada "${statusBaru}".`);
+    }
+
+    // =========================================================================
     // PENGURUSAN JADUAL SENARAI ADUAN (PAPAR, KEMASKINI & HAPUS)
     // =========================================================================
     function renderSenaraiAduan() {
@@ -2871,28 +3387,31 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!tbody) return;
 
       if (senaraiAduanDidaftarkan.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">Tiada aduan didaftarkan setakat ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Tiada aduan didaftarkan setakat ini.</td></tr>';
         return;
       }
 
       tbody.innerHTML = senaraiAduanDidaftarkan
-        .map(
-          (rekod, idx) => `
-          <tr>
-            <td style="font-weight: 700; color: #2563eb;">${rekod.noRujukan}</td>
-            <td>
-              <div style="font-weight: 600;">${rekod.namaPengadu}</div>
-              <span class="badge-jenis">${rekod.jenisPengadu}</span>
-            </td>
-            <td style="font-weight: 500;">${rekod.namaMajikan}</td>
-            <td>${rekod.tarikhDaftar}</td>
-            <td style="text-align: center; white-space: nowrap;">
-              <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${idx})" style="margin-right: 6px;">📄 Papar</button>
-              <button type="button" class="btn-sm-del" onclick="hapusRekodAduan(${idx})">🗑️ Hapus</button>
-            </td>
-          </tr>
-        `
-        )
+        .map((rekod, idx) => {
+          const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
+          const kelasStatus = dapatkanKelasBadgeStatus(statusSemasa);
+          return `
+            <tr>
+              <td style="font-weight: 700; color: #2563eb;">${rekod.noRujukan}</td>
+              <td>
+                <div style="font-weight: 600;">${rekod.namaPengadu}</div>
+                <span class="badge-jenis">${rekod.jenisPengadu}</span>
+              </td>
+              <td style="font-weight: 500;">${rekod.namaMajikan}</td>
+              <td><span class="badge-status ${kelasStatus}">${statusSemasa}</span></td>
+              <td>${rekod.tarikhDaftar}</td>
+              <td style="text-align: center; white-space: nowrap;">
+                <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${idx})" style="margin-right: 6px;">📄 Papar</button>
+                <button type="button" class="btn-sm-del" onclick="hapusRekodAduan(${idx})">🗑️ Hapus</button>
+              </td>
+            </tr>
+          `;
+        })
         .join("");
     }
 
@@ -3075,6 +3594,7 @@ Portal rasmi : jtksm.mohr.gov.my
         senaraiAduanDidaftarkan.splice(index, 1);
         localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
         renderSenaraiAduan();
+        renderPengurusanAduan();
       }
     }
 
@@ -3164,6 +3684,7 @@ Portal rasmi : jtksm.mohr.gov.my
       ];
       const tarikhTelekerja = `${now.getDate()} ${bulanMY[now.getMonth()]} ${now.getFullYear()}`;
       const tarikhRingkas = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+      const tarikhIsoSemasa = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
       let jam = now.getHours();
       const minit = String(now.getMinutes()).padStart(2, "0");
       const ampmPenuh = jam >= 12 ? "Petang" : "Pagi";
@@ -3337,17 +3858,28 @@ Portal rasmi : jtksm.mohr.gov.my
       };
 
       const tahunSemasa = now.getFullYear();
-      const noRujukanFinal =
-        indexEditRekod >= 0 && senaraiAduanDidaftarkan[indexEditRekod]
-          ? senaraiAduanDidaftarkan[indexEditRekod].noRujukan
-          : janaNoRujukanUnik("TKJ", tahunSemasa);
+      const rekodSediaAda = indexEditRekod >= 0 ? senaraiAduanDidaftarkan[indexEditRekod] : null;
+      const noRujukanFinal = rekodSediaAda
+        ? rekodSediaAda.noRujukan
+        : janaNoRujukanUnik("TKJ", tahunSemasa);
 
       drafAduanSemasa = {
         noRujukan: noRujukanFinal,
         namaPengadu: namaP.toUpperCase() || "(TIADA NAMA)",
         jenisPengadu: "Aduan Telekerja",
         namaMajikan: namaM || "(TIADA NAMA MAJIKAN)",
-        tarikhDaftar: `${tarikhRingkas} (${masaRingkas})`,
+        tarikhDaftar: rekodSediaAda ? rekodSediaAda.tarikhDaftar : `${tarikhRingkas} (${masaRingkas})`,
+        statusSiasatan: rekodSediaAda?.statusSiasatan || "Baru Diterima",
+        tarikhTindakan: rekodSediaAda?.tarikhTindakan || tarikhIsoSemasa,
+        catatanKes: rekodSediaAda?.catatanKes || "Aduan Telekerja baru didaftarkan.",
+        sejarahTindakan: rekodSediaAda?.sejarahTindakan || [
+          {
+            tarikh: tarikhIsoSemasa,
+            status: "Baru Diterima",
+            catatan: "Aduan melalui Telekerja didaftarkan oleh pegawai bertugas.",
+            pegawai: namaPegawai.toUpperCase()
+          }
+        ],
         htmlBorang: htmlBorang,
         dataMentah: dataBorangMentah
       };
@@ -3406,6 +3938,7 @@ Portal rasmi : jtksm.mohr.gov.my
         "bandarKerja",
         "sektorLainMajikan",
         "jenisPerniagaan",
+        "inputJenisAduanLain",
         "tkNamaPengadu",
         "tkAlamatPengadu1",
         "tkAlamatPengadu2",
