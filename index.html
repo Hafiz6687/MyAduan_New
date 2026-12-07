@@ -3981,23 +3981,28 @@ Portal rasmi : jtksm.mohr.gov.my
               <div><strong>No. Tel. (H/P):</strong> 💬 <span style="color: #2563eb; font-weight: 600;">${hpPengadu}</span></div>
               <div><strong>Emel:</strong> ✉️ ${emelPengadu}</div>
             </div>
+          </div>
+        </div>
 
-            <div style="margin-top: 18px;">
-              <div style="font-size: 13.5px; font-weight: 700; color: #2563eb; margin-bottom: 6px;">Maklumat Tuntutan</div>
-              <table class="aduan-table" style="margin-top: 4px;">
-                <thead>
-                  <tr>
-                    <th style="width: 55px; text-align: center;">Bil.</th>
-                    <th style="width: 32%;">Jenis Aduan</th>
-                    <th>Keterangan Aduan</th>
-                    <th style="width: 95px; text-align: center;">Tindakan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${tuntutanRowsHTML}
-                </tbody>
-              </table>
-            </div>
+        <!-- 2B. MAKLUMAT TUNTUTAN (CARD BERASINGAN) -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Maklumat Tuntutan</div>
+          </div>
+          <div class="laporan-section-body">
+            <table class="aduan-table" style="margin-top: 0;">
+              <thead>
+                <tr>
+                  <th style="width: 55px; text-align: center;">Bil.</th>
+                  <th style="width: 32%;">Jenis Aduan</th>
+                  <th>Keterangan Aduan</th>
+                  <th style="width: 95px; text-align: center;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tuntutanRowsHTML}
+              </tbody>
+            </table>
           </div>
         </div>
 
