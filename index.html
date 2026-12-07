@@ -4230,24 +4230,83 @@ Portal rasmi : jtksm.mohr.gov.my
         <div class="laporan-section-card">
           <div class="laporan-section-header">
             <div class="laporan-section-title">Maklumat Majikan</div>
-            <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Kemaskini</button>
           </div>
           <div class="laporan-section-body">
             <div class="info-grid-2">
               <div>
                 <div class="kes-meta-lbl">Nama Majikan</div>
-                <div class="kes-meta-val">${rekod.namaMajikan}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('namaMajikan', this);"
+                  oninput="simpanInlineMaklumatMajikan('namaMajikan', this);"
+                  title="Klik untuk edit Nama Majikan"
+                >${rekod.namaMajikan || "-"}</div>
                 <div style="margin-top: 8px; line-height: 1.7;">
-                  <div><strong>No. Tel.:</strong> 📞 <span style="color: #2563eb; font-weight: 600;">${telMajikan}</span></div>
-                  <div><strong>No. Tel. (H/P):</strong> 💬 ${hpMajikan}</div>
-                  <div><strong>Emel:</strong> ✉️ ${emelMajikan}</div>
+                  <div>
+                    <strong>No. Tel.:</strong> 📞
+                    <span
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="color: #2563eb; font-weight: 600; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('telMajikan', this);"
+                      oninput="simpanInlineMaklumatMajikan('telMajikan', this);"
+                      title="Klik untuk edit No. Tel."
+                    >${telMajikan}</span>
+                  </div>
+                  <div>
+                    <strong>No. Tel. (H/P):</strong> 💬
+                    <span
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('hpMajikan', this);"
+                      oninput="simpanInlineMaklumatMajikan('hpMajikan', this);"
+                      title="Klik untuk edit No. Tel. (H/P)"
+                    >${hpMajikan}</span>
+                  </div>
+                  <div>
+                    <strong>Emel:</strong> ✉️
+                    <span
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('emelMajikan', this);"
+                      oninput="simpanInlineMaklumatMajikan('emelMajikan', this);"
+                      title="Klik untuk edit Emel"
+                    >${emelMajikan}</span>
+                  </div>
                 </div>
               </div>
               <div>
                 <div class="kes-meta-lbl">Alamat Majikan</div>
-                <div class="kes-meta-val">${alamatMajikanHTML}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('alamatMajikan', this);"
+                  oninput="simpanInlineMaklumatMajikan('alamatMajikan', this);"
+                  title="Klik untuk edit Alamat Majikan"
+                >${rekod.customAlamatMajikanHTML !== undefined ? rekod.customAlamatMajikanHTML : alamatMajikanHTML}</div>
                 <div class="kes-meta-lbl">No. Pendaftaran</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${noPendMajikan}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('noPendMajikan', this);"
+                  oninput="simpanInlineMaklumatMajikan('noPendMajikan', this);"
+                  title="Klik untuk edit No. Pendaftaran"
+                >${noPendMajikan}</div>
               </div>
             </div>
           </div>
@@ -4349,6 +4408,38 @@ Portal rasmi : jtksm.mohr.gov.my
       } else if (field === "emelPengadu") {
         if (isTelekerja) d.tkEmelPengadu = val === "-" ? "" : val;
         else d.emelPengadu = val === "-" ? "" : val;
+      }
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      renderPengurusanAduan();
+      renderSenaraiAduan();
+    }
+
+    function simpanInlineMaklumatMajikan(field, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      if (!rekod.dataMentah) rekod.dataMentah = {};
+
+      const d = rekod.dataMentah;
+      const isTelekerja = d.modBorang === "TELEKERJA";
+      const val = el.textContent.trim();
+
+      if (field === "namaMajikan") {
+        rekod.namaMajikan = val || "(TIADA NAMA MAJIKAN)";
+        if (isTelekerja) d.tkNamaMajikan = val;
+        else d.namaMajikan = val;
+      } else if (field === "telMajikan") {
+        if (!isTelekerja) d.telMajikan = val === "-" ? "" : val;
+      } else if (field === "hpMajikan") {
+        if (isTelekerja) d.tkTelMajikan = val === "-" ? "" : val;
+        else d.hpMajikan = val === "-" ? "" : val;
+      } else if (field === "emelMajikan") {
+        if (isTelekerja) d.tkEmelMajikan = val === "-" ? "" : val;
+        else d.emelMajikan = val === "-" ? "" : val;
+      } else if (field === "alamatMajikan") {
+        rekod.customAlamatMajikanHTML = el.innerHTML;
+      } else if (field === "noPendMajikan") {
+        if (!isTelekerja) d.noPendMajikan = val === "-" ? "" : val;
       }
 
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
