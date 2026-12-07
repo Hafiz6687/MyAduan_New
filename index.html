@@ -745,6 +745,181 @@
         min-height: auto !important;
       }
     }
+    /* =======================================================================
+       GAYA PAPARAN TERPERINCI LAPORAN ADUAN
+       ======================================================================= */
+    .laporan-section-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-top: 18px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .laporan-section-header {
+      background: #f8fafc;
+      padding: 13px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    .laporan-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .laporan-section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: #2563eb;
+      border-radius: 3px;
+    }
+
+    .laporan-section-body {
+      padding: 18px;
+    }
+
+    .kes-meta-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .kes-meta-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .kes-meta-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kes-meta-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .kes-meta-lbl {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .kes-meta-val {
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .info-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .info-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .info-grid-3,
+      .info-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-strip {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .tindakan-grid-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .tindakan-grid-buttons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .tindakan-grid-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-tindakan-pengurusan {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-tindakan-pengurusan:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .btn-tindakan-pengurusan.highlight-green {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .btn-tindakan-pengurusan.highlight-green:hover {
+      background: #d1fae5;
+      border-color: #10b981;
+    }
   </style>
 </head>
 <body>
@@ -1928,6 +2103,88 @@ Portal rasmi : jtksm.mohr.gov.my
     </div>
     <div class="preview-scroll-area">
       <div id="previewKandunganBorangAduan"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KEMASKINI MAKLUMAT KES (LAPORAN) -->
+  <div class="modal-backdrop" id="modalEditMaklumatKes">
+    <div class="modal-dialog">
+      <div class="modal-header">✏️ Kemaskini Maklumat Pengesahan & Siasatan Kes</div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pegawai Penyiasat</label>
+        <input type="text" id="editKesPegawaiPenyiasat" class="form-control" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Tarikh Siasatan</label>
+        <input type="date" id="editKesTarikhSiasatan" class="form-control" style="max-width: 220px;" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Disahkan Oleh</label>
+        <input type="text" id="editKesDisahkanOleh" class="form-control" placeholder="Contoh: Mohd Faizal bin Mohammad" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Jawatan Pengesah</label>
+        <input type="text" id="editKesJawatanPengesah" class="form-control" placeholder="Contoh: Ketua Pejabat Tenaga Kerja Kluang" />
+      </div>
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Tarikh Pengesahan</label>
+        <input type="date" id="editKesTarikhPengesahan" class="form-control" style="max-width: 220px;" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalEditMaklumatKes').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanEditMaklumatKes()">✔ Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH PIHAK DITEMUDUGA -->
+  <div class="modal-backdrop" id="modalTambahTemuduga">
+    <div class="modal-dialog">
+      <div class="modal-header">+ Tambah Maklumat Pihak Ditemuduga</div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Nama Penuh <span class="req">*</span></label>
+        <input type="text" id="tdNama" class="form-control" placeholder="Nama individu ditemuduga" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">No. MyKad / Pasport</label>
+        <input type="text" id="tdNoId" class="form-control" placeholder="Contoh: 850101-01-1234" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Jawatan / Peranan <span class="req">*</span></label>
+        <input type="text" id="tdJawatan" class="form-control" placeholder="Contoh: Pengurus Sumber Manusia / Saksi / Pengadu" />
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">No. Telefon</label>
+        <input type="text" id="tdTelefon" class="form-control" placeholder="Contoh: 012-3456789" />
+      </div>
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Tarikh Temuduga <span class="req">*</span></label>
+        <input type="date" id="tdTarikh" class="form-control" style="max-width: 220px;" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalTambahTemuduga').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanPihakDitemuduga()">✔ Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REKOD TINDAKAN PENGURUSAN -->
+  <div class="modal-backdrop" id="modalTindakanPengurusan">
+    <div class="modal-dialog">
+      <div class="modal-header" id="tajukModalTindakanPengurusan">Rekod Tindakan Pengurusan</div>
+      <input type="hidden" id="jenisTindakanPengurusanDipilih" />
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Tarikh Tindakan / Dokumen <span class="req">*</span></label>
+        <input type="date" id="tpTarikh" class="form-control" style="max-width: 220px;" />
+      </div>
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Lanjut / Catatan Tindakan <span class="req">*</span></label>
+        <textarea id="tpButiran" rows="4" class="form-control" placeholder="Nyatakan butiran tindakan, rujukan notis/saman, atau arahan lanjut..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalTindakanPengurusan').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanTindakanPengurusan()">✔ Rekod & Jana</button>
+      </div>
     </div>
   </div>
 
@@ -3417,6 +3674,181 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!rekod) return;
 
       indexLaporanSemasa = index;
+      const d = rekod.dataMentah || {};
+      const isTelekerja = d.modBorang === "TELEKERJA";
+      const namaPegawaiSemasa =
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR";
+
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+      // Inisialisasi metadata kes jika belum wujud
+      if (!rekod.metaKes) {
+        rekod.metaKes = {
+          didaftarkanOleh: namaPegawaiSemasa,
+          tarikhPendaftaran: rekod.tarikhDaftar ? rekod.tarikhDaftar.split(" ")[0] : formatTarikhMY(todayIso),
+          pegawaiPenyiasat: namaPegawaiSemasa,
+          tarikhSiasatan: rekod.tarikhTindakan || todayIso,
+          disahkanOleh: "Mohd Faizal bin Mohammad",
+          tarikhPengesahan: rekod.tarikhTindakan || todayIso,
+          jawatanPengesah: "Ketua Pejabat Tenaga Kerja Kluang"
+        };
+      }
+      if (!Array.isArray(rekod.pihakDitemuduga)) {
+        rekod.pihakDitemuduga = [];
+      }
+
+      const mk = rekod.metaKes;
+      const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
+      const kelasStatus = dapatkanKelasBadgeStatus(statusSemasa);
+
+      // Susun maklumat pengadu
+      const noIdPengadu = isTelekerja ? d.tkNoKpPengadu || "-" : d.noPendPengadu || "-";
+      const bilPengaduTeks = isTelekerja
+        ? "1 Orang"
+        : d.jenisPengadu && d.jenisPengadu.includes("Berkumpulan")
+        ? `${d.bilanganPengadu || 2} Orang`
+        : "1 Orang";
+
+      const alamatPengaduHTML = isTelekerja
+        ? [
+            d.tkAlamatPengadu1,
+            d.tkAlamatPengadu2,
+            d.tkAlamatPengadu3,
+            [d.tkPoskodPengadu, d.tkBandarPengadu].filter(Boolean).join(" "),
+            d.tkNegeriPengadu
+          ]
+            .filter(Boolean)
+            .join("<br>") || "-"
+        : [
+            d.alamatPengadu1,
+            d.alamatPengadu2,
+            d.alamatPengadu3,
+            [d.poskodPengadu, d.bandarPengadu].filter(Boolean).join(" "),
+            d.negeriPengadu
+          ]
+            .filter(Boolean)
+            .join("<br>") || "-";
+
+      const alamatMajikanHTML = isTelekerja
+        ? [
+            d.tkAlamatKerja1,
+            d.tkAlamatKerja2,
+            d.tkAlamatKerja3,
+            [d.tkPoskodKerja, d.tkBandarKerja].filter(Boolean).join(" "),
+            d.tkNegeriKerja
+          ]
+            .filter(Boolean)
+            .join("<br>") || "-"
+        : [
+            d.alamatMajikan1,
+            d.alamatMajikan2,
+            d.alamatMajikan3,
+            [d.poskodMajikan, d.bandarMajikan].filter(Boolean).join(" "),
+            d.negeriMajikan
+          ]
+            .filter(Boolean)
+            .join("<br>") || "-";
+
+      let alamatTempatKerjaHTML = alamatMajikanHTML;
+      if (!isTelekerja && d.cbAlamatKerjaBerbeza) {
+        alamatTempatKerjaHTML =
+          [
+            d.namaTempatKerja,
+            d.alamatKerja1,
+            d.alamatKerja2,
+            d.alamatKerja3,
+            [d.poskodKerja, d.bandarKerja].filter(Boolean).join(" "),
+            d.negeriKerja
+          ]
+            .filter(Boolean)
+            .join("<br>") || alamatMajikanHTML;
+      }
+
+      const telPengadu = isTelekerja ? "-" : d.telPengadu || "-";
+      const hpPengadu = isTelekerja ? d.tkTelPengadu || "-" : d.hpPengadu || "-";
+      const emelPengadu = isTelekerja ? d.tkEmelPengadu || "-" : d.emelPengadu || "-";
+
+      const telMajikan = isTelekerja ? "-" : d.telMajikan || "-";
+      const hpMajikan = isTelekerja ? d.tkTelMajikan || "-" : d.hpMajikan || "-";
+      const emelMajikan = isTelekerja ? d.tkEmelMajikan || "-" : d.emelMajikan || "-";
+      const noPendMajikan = isTelekerja ? "-" : d.noPendMajikan || "-";
+
+      // Jadual Maklumat Tuntutan
+      let tuntutanRowsHTML = "";
+      if (isTelekerja) {
+        tuntutanRowsHTML = `
+          <tr>
+            <td style="text-align: center;">1</td>
+            <td style="font-weight: 600;">Aduan Melalui Telekerja</td>
+            <td>${(d.tkButiranAduan || "-").replace(/\n/g, "<br>")}</td>
+            <td style="text-align: center;">
+              <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Edit</button>
+            </td>
+          </tr>
+        `;
+      } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
+        tuntutanRowsHTML = d.senaraiAduan
+          .map(
+            (item, i) => `
+            <tr>
+              <td style="text-align: center;">${i + 1}</td>
+              <td style="font-weight: 600; color: #1e293b;">${item.jenis}</td>
+              <td>${item.keterangan}</td>
+              <td style="text-align: center;">
+                <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Edit</button>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+      } else {
+        tuntutanRowsHTML = '<tr><td colspan="4" class="empty-row">Tiada maklumat tuntutan direkodkan.</td></tr>';
+      }
+
+      // Jadual Maklumat Pihak Ditemuduga
+      const temudugaRowsHTML =
+        rekod.pihakDitemuduga.length > 0
+          ? rekod.pihakDitemuduga
+              .map(
+                (p, i) => `
+                <tr>
+                  <td style="text-align: center;">${i + 1}</td>
+                  <td style="font-weight: 600;">${p.nama}</td>
+                  <td>${p.noId || "-"}</td>
+                  <td>${p.jawatan}</td>
+                  <td>${p.telefon || "-"}</td>
+                  <td>${formatTarikhMY(p.tarikh)}</td>
+                  <td style="text-align: center;">
+                    <button type="button" class="btn-sm-del" onclick="hapusPihakDitemuduga(${i})" title="Hapus">🗑️</button>
+                  </td>
+                </tr>
+              `
+              )
+              .join("")
+          : '<tr><td colspan="7" class="empty-row">Tiada rekod pihak ditemuduga. Klik "+ Maklumat" untuk menambah.</td></tr>';
+
+      // Jadual Sejarah Tindakan (susunan terkini di atas seperti rujukan)
+      const sejarahList = Array.isArray(rekod.sejarahTindakan) ? rekod.sejarahTindakan : [];
+      const sejarahRowsHTML =
+        sejarahList.length > 0
+          ? sejarahList
+              .map(
+                (log, i) => `
+                <tr>
+                  <td style="text-align: center;">${sejarahList.length - i}</td>
+                  <td style="font-weight: 600; white-space: nowrap;">${formatTarikhMY(log.tarikh)}</td>
+                  <td><span style="color: #2563eb; font-weight: 700;">${log.status}</span></td>
+                  <td>${log.catatan} <span style="font-size: 11.5px; color: #64748b;">(Pegawai: ${log.pegawai || "-"})</span></td>
+                  <td style="text-align: center; white-space: nowrap;">
+                    <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})" style="margin-right: 4px;">📄 Jana</button>
+                    <button type="button" class="btn-sm-del" onclick="hapusLogSejarahLaporan(${i})" title="Hapus">🗑️</button>
+                  </td>
+                </tr>
+              `
+              )
+              .join("")
+          : '<tr><td colspan="5" class="empty-row">Tiada sejarah tindakan direkodkan.</td></tr>';
 
       previewTitle.textContent = "LAPORAN ADUAN";
       previewDetail.textContent = `No. Rujukan: ${rekod.noRujukan} | Pengadu: ${rekod.namaPengadu}`;
@@ -3427,18 +3859,328 @@ Portal rasmi : jtksm.mohr.gov.my
 
       document.getElementById("tajukLaporanKes").textContent = `Laporan Aduan (${rekod.noRujukan})`;
       document.getElementById("kandunganLaporanKes").innerHTML = `
+        <!-- RINGKASAN ATAS SEDIA ADA -->
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; font-size: 13.5px; line-height: 1.6;">
           <div><strong>No. Rujukan:</strong> <span style="color: #2563eb; font-weight: 700;">${rekod.noRujukan}</span></div>
           <div><strong>Nama Pengadu:</strong> ${rekod.namaPengadu}</div>
           <div><strong>Nama Majikan:</strong> ${rekod.namaMajikan}</div>
-          <div><strong>Status Semasa:</strong> ${rekod.statusSiasatan || "Baru Diterima"}</div>
+          <div><strong>Status Semasa:</strong> <span class="badge-status ${kelasStatus}">${statusSemasa}</span></div>
         </div>
-        <div style="margin-top: 16px; color: #64748b; font-size: 13px; font-style: italic;">
-          *Ruangan laporan sedia untuk dikonfigurasikan mengikut arahan seterusnya.
+
+        <!-- 1. MAKLUMAT KES -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">
+              <span>Maklumat Kes (${rekod.noRujukan})</span>
+              <span class="badge-status ${kelasStatus}">${statusSemasa.toUpperCase()}</span>
+            </div>
+            <button type="button" class="btn-sm-edit" onclick="bukaModalEditMaklumatKes()">✏️ Kemaskini</button>
+          </div>
+          <div class="laporan-section-body">
+            <div class="kes-meta-grid-4">
+              <div class="kes-meta-box">
+                <div class="kes-meta-lbl">Didaftarkan oleh</div>
+                <div class="kes-meta-val">${mk.didaftarkanOleh}</div>
+                <div class="kes-meta-lbl">Tarikh Pendaftaran</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${mk.tarikhPendaftaran}</div>
+              </div>
+              <div class="kes-meta-box">
+                <div class="kes-meta-lbl">Pegawai Penyiasat</div>
+                <div class="kes-meta-val">${mk.pegawaiPenyiasat}</div>
+                <div class="kes-meta-lbl">Tarikh Siasatan</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${formatTarikhMY(mk.tarikhSiasatan)}</div>
+              </div>
+              <div class="kes-meta-box">
+                <div class="kes-meta-lbl">Disahkan oleh</div>
+                <div class="kes-meta-val">${mk.disahkanOleh || "-"}</div>
+                <div class="kes-meta-lbl">Tarikh Pengesahan</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${formatTarikhMY(mk.tarikhPengesahan) || "-"}</div>
+              </div>
+              <div class="kes-meta-box">
+                <div class="kes-meta-lbl">Jawatan</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${mk.jawatanPengesah || "-"}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MAKLUMAT PENGADU & TUNTUTAN -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Maklumat Pengadu</div>
+            <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Kemaskini</button>
+          </div>
+          <div class="laporan-section-body">
+            <div class="info-grid-3">
+              <div>
+                <div class="kes-meta-lbl">Nama Pengadu</div>
+                <div class="kes-meta-val">${rekod.namaPengadu}</div>
+                <div class="kes-meta-lbl">No. MyKad / Pasport</div>
+                <div class="kes-meta-val">${noIdPengadu}</div>
+                <div class="kes-meta-lbl">Bilangan pengadu (Termasuk ketua)</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${bilPengaduTeks}</div>
+              </div>
+              <div>
+                <div class="kes-meta-lbl">Alamat Pengadu</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${alamatPengaduHTML}</div>
+              </div>
+              <div>
+                <div class="kes-meta-lbl">Alamat tempat pekerjaan</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${alamatTempatKerjaHTML}</div>
+              </div>
+            </div>
+
+            <div class="contact-strip">
+              <div><strong>No. Tel.:</strong> 📞 ${telPengadu}</div>
+              <div><strong>No. Tel. (H/P):</strong> 💬 <span style="color: #2563eb; font-weight: 600;">${hpPengadu}</span></div>
+              <div><strong>Emel:</strong> ✉️ ${emelPengadu}</div>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <div style="font-size: 13.5px; font-weight: 700; color: #2563eb; margin-bottom: 6px;">Maklumat Tuntutan</div>
+              <table class="aduan-table" style="margin-top: 4px;">
+                <thead>
+                  <tr>
+                    <th style="width: 55px; text-align: center;">Bil.</th>
+                    <th style="width: 32%;">Jenis Aduan</th>
+                    <th>Keterangan Aduan</th>
+                    <th style="width: 95px; text-align: center;">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${tuntutanRowsHTML}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MAKLUMAT PIHAK DITEMUDUGA -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Maklumat Pihak Ditemuduga</div>
+            <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="bukaModalTambahTemuduga()">+ Maklumat</button>
+          </div>
+          <div class="laporan-section-body">
+            <table class="aduan-table" style="margin-top: 0;">
+              <thead>
+                <tr>
+                  <th style="width: 55px; text-align: center;">Bil.</th>
+                  <th>Nama</th>
+                  <th style="width: 18%;">No. KP / Pasport</th>
+                  <th style="width: 22%;">Jawatan / Peranan</th>
+                  <th style="width: 15%;">No. Tel</th>
+                  <th style="width: 13%;">Tarikh</th>
+                  <th style="width: 75px; text-align: center;">Hapus</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${temudugaRowsHTML}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. MAKLUMAT MAJIKAN -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Maklumat Majikan</div>
+            <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Kemaskini</button>
+          </div>
+          <div class="laporan-section-body">
+            <div class="info-grid-2">
+              <div>
+                <div class="kes-meta-lbl">Nama Majikan</div>
+                <div class="kes-meta-val">${rekod.namaMajikan}</div>
+                <div style="margin-top: 8px; line-height: 1.7;">
+                  <div><strong>No. Tel.:</strong> 📞 <span style="color: #2563eb; font-weight: 600;">${telMajikan}</span></div>
+                  <div><strong>No. Tel. (H/P):</strong> 💬 ${hpMajikan}</div>
+                  <div><strong>Emel:</strong> ✉️ ${emelMajikan}</div>
+                </div>
+              </div>
+              <div>
+                <div class="kes-meta-lbl">Alamat Majikan</div>
+                <div class="kes-meta-val">${alamatMajikanHTML}</div>
+                <div class="kes-meta-lbl">No. Pendaftaran</div>
+                <div class="kes-meta-val" style="margin-bottom: 0;">${noPendMajikan}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SEJARAH TINDAKAN -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Sejarah Tindakan</div>
+          </div>
+          <div class="laporan-section-body">
+            <table class="aduan-table" style="margin-top: 0;">
+              <thead>
+                <tr>
+                  <th style="width: 55px; text-align: center;">Bil.</th>
+                  <th style="width: 14%;">Tarikh Rekod</th>
+                  <th style="width: 24%;">Jenis Tindakan</th>
+                  <th>Butiran Lanjut</th>
+                  <th style="width: 120px; text-align: center;">Jana Dokumen</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sejarahRowsHTML}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. PILIHAN TINDAKAN PENGURUSAN -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Pilihan Tindakan Pengurusan</div>
+          </div>
+          <div class="laporan-section-body">
+            <div class="tindakan-grid-buttons">
+              <button type="button" class="btn-tindakan-pengurusan" onclick="bukaModalTindakanPengurusan('PMK Aduan')">
+                📋 PMK Aduan
+              </button>
+              <button type="button" class="btn-tindakan-pengurusan" onclick="bukaModalTindakanPengurusan('Saman (Borang F)')">
+                📄 Saman (Borang F)
+              </button>
+              <button type="button" class="btn-tindakan-pengurusan" onclick="bukaModalTindakanPengurusan('Notis Pematuhan')">
+                ⚠️ Notis Pematuhan
+              </button>
+              <button type="button" class="btn-tindakan-pengurusan" onclick="bukaModalTindakanPengurusan('Makluman Hasil Siasatan')">
+                📨 Makluman Hasil Siasatan
+              </button>
+              <button type="button" class="btn-tindakan-pengurusan highlight-green" onclick="bukaModalTindakanPengurusan('Notis (Lain-lain)')">
+                📝 Notis (Lain-lain)
+              </button>
+            </div>
+          </div>
         </div>
       `;
 
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function bukaModalEditMaklumatKes() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !rekod.metaKes) return;
+      document.getElementById("editKesPegawaiPenyiasat").value = rekod.metaKes.pegawaiPenyiasat || "";
+      document.getElementById("editKesTarikhSiasatan").value = rekod.metaKes.tarikhSiasatan || "";
+      document.getElementById("editKesDisahkanOleh").value = rekod.metaKes.disahkanOleh || "";
+      document.getElementById("editKesJawatanPengesah").value = rekod.metaKes.jawatanPengesah || "";
+      document.getElementById("editKesTarikhPengesahan").value = rekod.metaKes.tarikhPengesahan || "";
+      document.getElementById("modalEditMaklumatKes").style.display = "flex";
+    }
+
+    function simpanEditMaklumatKes() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      rekod.metaKes.pegawaiPenyiasat = document.getElementById("editKesPegawaiPenyiasat").value.trim();
+      rekod.metaKes.tarikhSiasatan = document.getElementById("editKesTarikhSiasatan").value;
+      rekod.metaKes.disahkanOleh = document.getElementById("editKesDisahkanOleh").value.trim();
+      rekod.metaKes.jawatanPengesah = document.getElementById("editKesJawatanPengesah").value.trim();
+      rekod.metaKes.tarikhPengesahan = document.getElementById("editKesTarikhPengesahan").value;
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalEditMaklumatKes").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function bukaModalTambahTemuduga() {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      document.getElementById("tdNama").value = "";
+      document.getElementById("tdNoId").value = "";
+      document.getElementById("tdJawatan").value = "";
+      document.getElementById("tdTelefon").value = "";
+      document.getElementById("tdTarikh").value = todayIso;
+      document.getElementById("modalTambahTemuduga").style.display = "flex";
+    }
+
+    function simpanPihakDitemuduga() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      const nama = document.getElementById("tdNama").value.trim().toUpperCase();
+      const noId = document.getElementById("tdNoId").value.trim().toUpperCase();
+      const jawatan = document.getElementById("tdJawatan").value.trim();
+      const telefon = document.getElementById("tdTelefon").value.trim();
+      const tarikh = document.getElementById("tdTarikh").value;
+
+      if (!nama || !jawatan || !tarikh) {
+        alert("Sila lengkapkan Nama Penuh, Jawatan/Peranan, dan Tarikh Temuduga.");
+        return;
+      }
+
+      if (!Array.isArray(rekod.pihakDitemuduga)) rekod.pihakDitemuduga = [];
+      rekod.pihakDitemuduga.push({ nama, noId, jawatan, telefon, tarikh });
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalTambahTemuduga").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function hapusPihakDitemuduga(idxItem) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !Array.isArray(rekod.pihakDitemuduga)) return;
+      if (confirm("Padam maklumat pihak ditemuduga ini?")) {
+        rekod.pihakDitemuduga.splice(idxItem, 1);
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        bukaPaparanLaporan(indexLaporanSemasa);
+      }
+    }
+
+    function bukaModalTindakanPengurusan(jenisTindakan) {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      document.getElementById("jenisTindakanPengurusanDipilih").value = jenisTindakan;
+      document.getElementById("tajukModalTindakanPengurusan").textContent = `Tindakan: ${jenisTindakan}`;
+      document.getElementById("tpTarikh").value = todayIso;
+      document.getElementById("tpButiran").value = `Dokumen ${jenisTindakan} dijana dan direkodkan.`;
+      document.getElementById("modalTindakanPengurusan").style.display = "flex";
+    }
+
+    function simpanTindakanPengurusan() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+
+      const jenis = document.getElementById("jenisTindakanPengurusanDipilih").value;
+      const tarikh = document.getElementById("tpTarikh").value;
+      const butiran = document.getElementById("tpButiran").value.trim();
+
+      if (!tarikh || !butiran) {
+        alert("Sila lengkapkan Tarikh Tindakan dan Butiran Lanjut.");
+        return;
+      }
+
+      const namaPegawai = (
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() ||
+        "MOHAMAD HAFIZ BIN ABU BAKAR"
+      ).toUpperCase();
+
+      if (!Array.isArray(rekod.sejarahTindakan)) rekod.sejarahTindakan = [];
+      rekod.sejarahTindakan.unshift({
+        tarikh: tarikh,
+        status: jenis,
+        catatan: butiran,
+        pegawai: namaPegawai
+      });
+
+      rekod.tarikhTindakan = tarikh;
+      rekod.catatanKes = `${jenis}: ${butiran}`;
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalTindakanPengurusan").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function hapusLogSejarahLaporan(idxLog) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !Array.isArray(rekod.sejarahTindakan)) return;
+      if (confirm("Padam rekod sejarah tindakan ini?")) {
+        rekod.sejarahTindakan.splice(idxLog, 1);
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        bukaPaparanLaporan(indexLaporanSemasa);
+      }
     }
 
     function kembaliKePengurusanAduan() {
