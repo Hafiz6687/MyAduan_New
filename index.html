@@ -3863,25 +3863,88 @@ Portal rasmi : jtksm.mohr.gov.my
             <div class="kes-meta-grid-4">
               <div class="kes-meta-box">
                 <div class="kes-meta-lbl">Pegawai Penyiasat</div>
-                <div class="kes-meta-val">${mk.pegawaiPenyiasat}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('pegawaiPenyiasat', this);"
+                  oninput="simpanInlineMetaKes('pegawaiPenyiasat', this);"
+                  title="Klik untuk edit Pegawai Penyiasat"
+                >${mk.pegawaiPenyiasat || "-"}</div>
                 <div class="kes-meta-lbl">Tarikh Siasatan</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${formatTarikhMY(mk.tarikhSiasatan)}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('tarikhSiasatan', this);"
+                  oninput="simpanInlineMetaKes('tarikhSiasatan', this);"
+                  title="Klik untuk edit Tarikh Siasatan"
+                >${formatTarikhMY(mk.tarikhSiasatan) || "-"}</div>
               </div>
               <div class="kes-meta-box">
                 <div class="kes-meta-lbl">Didaftarkan oleh</div>
-                <div class="kes-meta-val">${mk.didaftarkanOleh}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('didaftarkanOleh', this);"
+                  oninput="simpanInlineMetaKes('didaftarkanOleh', this);"
+                  title="Klik untuk edit Didaftarkan oleh"
+                >${mk.didaftarkanOleh || "-"}</div>
                 <div class="kes-meta-lbl">Tarikh Pendaftaran</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${mk.tarikhPendaftaran}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('tarikhPendaftaran', this);"
+                  oninput="simpanInlineMetaKes('tarikhPendaftaran', this);"
+                  title="Klik untuk edit Tarikh Pendaftaran"
+                >${mk.tarikhPendaftaran || "-"}</div>
               </div>
               <div class="kes-meta-box">
                 <div class="kes-meta-lbl">Disahkan oleh</div>
-                <div class="kes-meta-val">${mk.disahkanOleh || "-"}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('disahkanOleh', this);"
+                  oninput="simpanInlineMetaKes('disahkanOleh', this);"
+                  title="Klik untuk edit Disahkan oleh"
+                >${mk.disahkanOleh || "-"}</div>
                 <div class="kes-meta-lbl">Tarikh Pengesahan</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${formatTarikhMY(mk.tarikhPengesahan) || "-"}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('tarikhPengesahan', this);"
+                  oninput="simpanInlineMetaKes('tarikhPengesahan', this);"
+                  title="Klik untuk edit Tarikh Pengesahan"
+                >${formatTarikhMY(mk.tarikhPengesahan) || "-"}</div>
               </div>
               <div class="kes-meta-box">
                 <div class="kes-meta-lbl">Jawatan</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${mk.jawatanPengesah || "-"}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMetaKes('jawatanPengesah', this);"
+                  oninput="simpanInlineMetaKes('jawatanPengesah', this);"
+                  title="Klik untuk edit Jawatan"
+                >${mk.jawatanPengesah || "-"}</div>
               </div>
             </div>
           </div>
@@ -4042,6 +4105,14 @@ Portal rasmi : jtksm.mohr.gov.my
       `;
 
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function simpanInlineMetaKes(field, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !rekod.metaKes) return;
+      const val = el.textContent.trim();
+      rekod.metaKes[field] = val;
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
     }
 
     function bukaModalEditMaklumatKes() {
