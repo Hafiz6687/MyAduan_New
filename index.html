@@ -3696,7 +3696,9 @@ Portal rasmi : jtksm.mohr.gov.my
 
       // Susun maklumat pengadu
       const noIdPengadu = isTelekerja ? d.tkNoKpPengadu || "-" : d.noPendPengadu || "-";
-      const bilPengaduTeks = isTelekerja
+      const bilPengaduTeks = rekod.customBilPengaduTeks !== undefined
+        ? rekod.customBilPengaduTeks
+        : isTelekerja
         ? "1 Orang"
         : d.jenisPengadu && d.jenisPengadu.includes("Berkumpulan")
         ? `${d.bilanganPengadu || 2} Orang`
@@ -3950,36 +3952,117 @@ Portal rasmi : jtksm.mohr.gov.my
           </div>
         </div>
 
-        <!-- 2. MAKLUMAT PENGADU & TUNTUTAN -->
+        <!-- 2. MAKLUMAT PENGADU -->
         <div class="laporan-section-card">
           <div class="laporan-section-header">
             <div class="laporan-section-title">Maklumat Pengadu</div>
-            <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Kemaskini</button>
           </div>
           <div class="laporan-section-body">
             <div class="info-grid-3">
               <div>
                 <div class="kes-meta-lbl">Nama Pengadu</div>
-                <div class="kes-meta-val">${rekod.namaPengadu}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('namaPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('namaPengadu', this);"
+                  title="Klik untuk edit Nama Pengadu"
+                >${rekod.namaPengadu || "-"}</div>
+
                 <div class="kes-meta-lbl">No. MyKad / Pasport</div>
-                <div class="kes-meta-val">${noIdPengadu}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('noIdPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('noIdPengadu', this);"
+                  title="Klik untuk edit No. MyKad / Pasport"
+                >${noIdPengadu}</div>
+
                 <div class="kes-meta-lbl">Bilangan pengadu (Termasuk ketua)</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${bilPengaduTeks}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('bilPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('bilPengadu', this);"
+                  title="Klik untuk edit Bilangan Pengadu"
+                >${bilPengaduTeks}</div>
               </div>
+
               <div>
                 <div class="kes-meta-lbl">Alamat Pengadu</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${alamatPengaduHTML}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('alamatPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('alamatPengadu', this);"
+                  title="Klik untuk edit Alamat Pengadu"
+                >${rekod.customAlamatPengaduHTML !== undefined ? rekod.customAlamatPengaduHTML : alamatPengaduHTML}</div>
               </div>
+
               <div>
                 <div class="kes-meta-lbl">Alamat tempat pekerjaan</div>
-                <div class="kes-meta-val" style="margin-bottom: 0;">${alamatTempatKerjaHTML}</div>
+                <div
+                  class="kes-meta-val"
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="margin-bottom: 0; outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('alamatTempatKerja', this);"
+                  oninput="simpanInlineMaklumatPengadu('alamatTempatKerja', this);"
+                  title="Klik untuk edit Alamat Tempat Pekerjaan"
+                >${rekod.customAlamatTempatKerjaHTML !== undefined ? rekod.customAlamatTempatKerjaHTML : alamatTempatKerjaHTML}</div>
               </div>
             </div>
 
             <div class="contact-strip">
-              <div><strong>No. Tel.:</strong> 📞 ${telPengadu}</div>
-              <div><strong>No. Tel. (H/P):</strong> 💬 <span style="color: #2563eb; font-weight: 600;">${hpPengadu}</span></div>
-              <div><strong>Emel:</strong> ✉️ ${emelPengadu}</div>
+              <div>
+                <strong>No. Tel.:</strong> 📞
+                <span
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('telPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('telPengadu', this);"
+                  title="Klik untuk edit No. Tel."
+                >${telPengadu}</span>
+              </div>
+              <div>
+                <strong>No. Tel. (H/P):</strong> 💬
+                <span
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="color: #2563eb; font-weight: 600; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('hpPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('hpPengadu', this);"
+                  title="Klik untuk edit No. Tel. (H/P)"
+                >${hpPengadu}</span>
+              </div>
+              <div>
+                <strong>Emel:</strong> ✉️
+                <span
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatPengadu('emelPengadu', this);"
+                  oninput="simpanInlineMaklumatPengadu('emelPengadu', this);"
+                  title="Klik untuk edit Emel"
+                >${emelPengadu}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -4118,6 +4201,48 @@ Portal rasmi : jtksm.mohr.gov.my
       const val = el.textContent.trim();
       rekod.metaKes[field] = val;
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+    }
+
+    function simpanInlineMaklumatPengadu(field, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      if (!rekod.dataMentah) rekod.dataMentah = {};
+
+      const d = rekod.dataMentah;
+      const isTelekerja = d.modBorang === "TELEKERJA";
+      const val = el.textContent.trim();
+
+      if (field === "namaPengadu") {
+        rekod.namaPengadu = val || "(TIADA NAMA)";
+        if (isTelekerja) d.tkNamaPengadu = val;
+        else d.namaPengadu = val;
+        previewDetail.textContent = `No. Rujukan: ${rekod.noRujukan} | Pengadu: ${rekod.namaPengadu}`;
+      } else if (field === "noIdPengadu") {
+        if (isTelekerja) d.tkNoKpPengadu = val === "-" ? "" : val;
+        else d.noPendPengadu = val === "-" ? "" : val;
+      } else if (field === "bilPengadu") {
+        rekod.customBilPengaduTeks = val;
+        const angka = parseInt(val.replace(/\D/g, ""), 10);
+        if (!isNaN(angka) && angka >= 1 && !isTelekerja) {
+          d.bilanganPengadu = angka;
+        }
+      } else if (field === "alamatPengadu") {
+        rekod.customAlamatPengaduHTML = el.innerHTML;
+      } else if (field === "alamatTempatKerja") {
+        rekod.customAlamatTempatKerjaHTML = el.innerHTML;
+      } else if (field === "telPengadu") {
+        if (!isTelekerja) d.telPengadu = val === "-" ? "" : val;
+      } else if (field === "hpPengadu") {
+        if (isTelekerja) d.tkTelPengadu = val === "-" ? "" : val;
+        else d.hpPengadu = val === "-" ? "" : val;
+      } else if (field === "emelPengadu") {
+        if (isTelekerja) d.tkEmelPengadu = val === "-" ? "" : val;
+        else d.emelPengadu = val === "-" ? "" : val;
+      }
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      renderPengurusanAduan();
+      renderSenaraiAduan();
     }
 
     function bukaModalEditMaklumatKes() {
