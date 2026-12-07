@@ -2188,6 +2188,14 @@ Portal rasmi : jtksm.mohr.gov.my
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px;">
         <strong>Jenis Aduan:</strong> <span id="tajukTuntutanUlasan" style="color: #1e293b;"></span>
       </div>
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Status Aduan</label>
+        <select id="inputStatusUlasanTuntutan" class="form-control">
+          <option value="">-Sila Pilih-</option>
+          <option value="Perlanggaran dikesan.">Perlanggaran dikesan.</option>
+          <option value="Tiada perlanggaran dikesan.">Tiada perlanggaran dikesan.</option>
+        </select>
+      </div>
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <label style="font-size: 13px; font-weight: 600; margin: 0;">Ulasan</label>
@@ -3810,21 +3818,34 @@ Portal rasmi : jtksm.mohr.gov.my
 
       // Jadual Maklumat Tuntutan (Inline Edit & Butang Ulasan)
       let tuntutanRowsHTML = "";
-      const binaPaparanUlasanHTML = (ulasanData) => {
+      const binaPaparanUlasanHTML = (ulasanData, statusAduan) => {
         const senarai = Array.isArray(ulasanData)
           ? ulasanData.filter((u) => u && u.trim() !== "")
           : typeof ulasanData === "string" && ulasanData.trim() !== ""
           ? [ulasanData.trim()]
           : [];
-        if (senarai.length === 0) return "";
+        const adaStatus = statusAduan && statusAduan.trim() !== "";
+        if (!adaStatus && senarai.length === 0) return "";
+
+        const isLanggar = statusAduan === "Perlanggaran dikesan.";
+        const warnaBg = isLanggar ? "#fee2e2" : "#d1fae5";
+        const warnaTeks = isLanggar ? "#991b1b" : "#065f46";
+        const badgeStatusHTML = adaStatus
+          ? `<div style="margin-bottom: ${senarai.length > 0 ? "5px" : "0"};"><span style="display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: ${warnaBg}; color: ${warnaTeks};">${statusAduan}</span></div>`
+          : "";
+
+        let teksUlasanHTML = "";
         if (senarai.length === 1) {
-          return `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155; white-space: pre-line;"><strong>Ulasan:</strong> ${senarai[0]}</div>`;
+          teksUlasanHTML = `<div style="white-space: pre-line;"><strong>Ulasan:</strong> ${senarai[0]}</div>`;
+        } else if (senarai.length > 1) {
+          teksUlasanHTML = `<div><strong>Ulasan:</strong><ol style="margin: 4px 0 0 18px; padding: 0;">${senarai.map((u) => `<li style="margin-bottom: 2px; white-space: pre-line;">${u}</li>`).join("")}</ol></div>`;
         }
-        return `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155;"><strong>Ulasan:</strong><ol style="margin: 4px 0 0 18px; padding: 0;">${senarai.map((u) => `<li style="margin-bottom: 2px; white-space: pre-line;">${u}</li>`).join("")}</ol></div>`;
+
+        return `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155;">${badgeStatusHTML}${teksUlasanHTML}</div>`;
       };
 
       if (isTelekerja) {
-        const ulasanTkHTML = binaPaparanUlasanHTML(d.tkUlasanTuntutan);
+        const ulasanTkHTML = binaPaparanUlasanHTML(d.tkUlasanTuntutan, d.tkStatusUlasanTuntutan);
         tuntutanRowsHTML = `
           <tr>
             <td style="text-align: center;">1</td>
@@ -3850,7 +3871,7 @@ Portal rasmi : jtksm.mohr.gov.my
         tuntutanRowsHTML = d.senaraiAduan
           .map(
             (item, i) => {
-              const ulasanItemHTML = binaPaparanUlasanHTML(item.ulasan);
+              const ulasanItemHTML = binaPaparanUlasanHTML(item.ulasan, item.statusAduan);
               return `
               <tr>
                 <td style="text-align: center;">${i + 1}</td>
@@ -4410,6 +4431,7 @@ Portal rasmi : jtksm.mohr.gov.my
       const isTelekerja = d.modBorang === "TELEKERJA";
 
       document.getElementById("indexTuntutanUlasan").value = idxItem;
+      const selStatus = document.getElementById("inputStatusUlasanTuntutan");
       const container = document.getElementById("senaraiMedanUlasanTuntutan");
       container.innerHTML = "";
 
@@ -4417,6 +4439,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
       if (isTelekerja) {
         document.getElementById("tajukTuntutanUlasan").textContent = "Aduan Melalui Telekerja";
+        selStatus.value = d.tkStatusUlasanTuntutan || "";
         if (Array.isArray(d.tkUlasanTuntutan)) {
           dataSediaAda = d.tkUlasanTuntutan;
         } else if (typeof d.tkUlasanTuntutan === "string" && d.tkUlasanTuntutan.trim() !== "") {
@@ -4424,6 +4447,7 @@ Portal rasmi : jtksm.mohr.gov.my
         }
       } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan[idxItem]) {
         document.getElementById("tajukTuntutanUlasan").textContent = d.senaraiAduan[idxItem].jenis;
+        selStatus.value = d.senaraiAduan[idxItem].statusAduan || "";
         const rawUlasan = d.senaraiAduan[idxItem].ulasan;
         if (Array.isArray(rawUlasan)) {
           dataSediaAda = rawUlasan;
@@ -4448,6 +4472,7 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!rekod.dataMentah) rekod.dataMentah = {};
 
       const idxItem = parseInt(document.getElementById("indexTuntutanUlasan").value, 10);
+      const statusAduanDipilih = document.getElementById("inputStatusUlasanTuntutan").value;
       const senaraiUlasanBaru = Array.from(document.querySelectorAll("#senaraiMedanUlasanTuntutan .input-ulasan-dinamik"))
         .map((ta) => ta.value.trim())
         .filter((val) => val !== "");
@@ -4456,8 +4481,10 @@ Portal rasmi : jtksm.mohr.gov.my
       const isTelekerja = d.modBorang === "TELEKERJA";
 
       if (isTelekerja) {
+        d.tkStatusUlasanTuntutan = statusAduanDipilih;
         d.tkUlasanTuntutan = senaraiUlasanBaru;
       } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan[idxItem]) {
+        d.senaraiAduan[idxItem].statusAduan = statusAduanDipilih;
         d.senaraiAduan[idxItem].ulasan = senaraiUlasanBaru;
       }
 
