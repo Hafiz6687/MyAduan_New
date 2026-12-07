@@ -3768,16 +3768,23 @@ Portal rasmi : jtksm.mohr.gov.my
       const emelMajikan = isTelekerja ? d.tkEmelMajikan || "-" : d.emelMajikan || "-";
       const noPendMajikan = isTelekerja ? "-" : d.noPendMajikan || "-";
 
-      // Jadual Maklumat Tuntutan
+      // Jadual Maklumat Tuntutan (Inline Edit & Auto-Simpan)
       let tuntutanRowsHTML = "";
       if (isTelekerja) {
         tuntutanRowsHTML = `
           <tr>
             <td style="text-align: center;">1</td>
             <td style="font-weight: 600;">Aduan Melalui Telekerja</td>
-            <td>${(d.tkButiranAduan || "-").replace(/\n/g, "<br>")}</td>
-            <td style="text-align: center;">
-              <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Edit</button>
+            <td>
+              <div
+                contenteditable="true"
+                spellcheck="false"
+                style="outline: none; padding: 4px 6px; margin: -4px -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineTuntutan(0, 'keterangan', this);"
+                oninput="simpanInlineTuntutan(0, 'keterangan', this);"
+                title="Klik untuk edit Butiran Aduan"
+              >${(d.tkButiranAduan || "-").replace(/\n/g, "<br>")}</div>
             </td>
           </tr>
         `;
@@ -3787,17 +3794,34 @@ Portal rasmi : jtksm.mohr.gov.my
             (item, i) => `
             <tr>
               <td style="text-align: center;">${i + 1}</td>
-              <td style="font-weight: 600; color: #1e293b;">${item.jenis}</td>
-              <td>${item.keterangan}</td>
-              <td style="text-align: center;">
-                <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${index})">✏️ Edit</button>
+              <td style="font-weight: 600; color: #1e293b;">
+                <div
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 4px 6px; margin: -4px -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineTuntutan(${i}, 'jenis', this);"
+                  oninput="simpanInlineTuntutan(${i}, 'jenis', this);"
+                  title="Klik untuk edit Jenis Aduan"
+                >${item.jenis}</div>
+              </td>
+              <td>
+                <div
+                  contenteditable="true"
+                  spellcheck="false"
+                  style="outline: none; padding: 4px 6px; margin: -4px -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineTuntutan(${i}, 'keterangan', this);"
+                  oninput="simpanInlineTuntutan(${i}, 'keterangan', this);"
+                  title="Klik untuk edit Keterangan Aduan"
+                >${item.keterangan}</div>
               </td>
             </tr>
           `
           )
           .join("");
       } else {
-        tuntutanRowsHTML = '<tr><td colspan="4" class="empty-row">Tiada maklumat tuntutan direkodkan.</td></tr>';
+        tuntutanRowsHTML = '<tr><td colspan="3" class="empty-row">Tiada maklumat tuntutan direkodkan.</td></tr>';
       }
 
       // Jadual Maklumat Pihak Ditemuduga
@@ -4077,9 +4101,8 @@ Portal rasmi : jtksm.mohr.gov.my
               <thead>
                 <tr>
                   <th style="width: 55px; text-align: center;">Bil.</th>
-                  <th style="width: 32%;">Jenis Aduan</th>
+                  <th style="width: 34%;">Jenis Aduan</th>
                   <th>Keterangan Aduan</th>
-                  <th style="width: 95px; text-align: center;">Tindakan</th>
                 </tr>
               </thead>
               <tbody>
@@ -4243,6 +4266,23 @@ Portal rasmi : jtksm.mohr.gov.my
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
       renderPengurusanAduan();
       renderSenaraiAduan();
+    }
+
+    function simpanInlineTuntutan(idxItem, field, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      if (!rekod.dataMentah) rekod.dataMentah = {};
+
+      const d = rekod.dataMentah;
+      const isTelekerja = d.modBorang === "TELEKERJA";
+
+      if (isTelekerja) {
+        d.tkButiranAduan = el.innerText.trim();
+      } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan[idxItem]) {
+        d.senaraiAduan[idxItem][field] = el.textContent.trim();
+      }
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
     }
 
     function bukaModalEditMaklumatKes() {
