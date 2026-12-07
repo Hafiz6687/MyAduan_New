@@ -4401,84 +4401,87 @@ Portal rasmi : jtksm.mohr.gov.my
                 </div>
               </div>
 
-              <!-- LAJUR 4: JUMLAH PEKERJA -->
-              <div>
-                <div class="kes-meta-lbl" style="margin-bottom: 6px;">Jumlah Pekerja</div>
-                <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
-                  <thead>
-                    <tr style="background: #f1f5f9; color: #475569; font-weight: 700;">
-                      <th style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: left;">Jantina</th>
-                      <th style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; cursor: help;" title="Pekerja Tempatan">PT</th>
-                      <th style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; cursor: help;" title="Pekerja Asing">PA</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Lelaki</td>
-                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Tempatan">
-                        <span
-                          contenteditable="true"
-                          spellcheck="false"
-                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
-                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaLelakiPT', this);"
-                          oninput="simpanInlineMaklumatMajikan('pekerjaLelakiPT', this);"
-                          title="Pekerja Tempatan (Klik untuk edit)"
-                        >${d.pekerjaLelakiPT !== undefined ? d.pekerjaLelakiPT : 10}</span>
-                      </td>
-                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Asing">
-                        <span
-                          contenteditable="true"
-                          spellcheck="false"
-                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
-                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaLelakiPA', this);"
-                          oninput="simpanInlineMaklumatMajikan('pekerjaLelakiPA', this);"
-                          title="Pekerja Asing (Klik untuk edit)"
-                        >${d.pekerjaLelakiPA !== undefined ? d.pekerjaLelakiPA : 10}</span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Perempuan</td>
-                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Tempatan">
-                        <span
-                          contenteditable="true"
-                          spellcheck="false"
-                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
-                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaPerempuanPT', this);"
-                          oninput="simpanInlineMaklumatMajikan('pekerjaPerempuanPT', this);"
-                          title="Pekerja Tempatan (Klik untuk edit)"
-                        >${d.pekerjaPerempuanPT !== undefined ? d.pekerjaPerempuanPT : 10}</span>
-                      </td>
-                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Asing">
-                        <span
-                          contenteditable="true"
-                          spellcheck="false"
-                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
-                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaPerempuanPA', this);"
-                          oninput="simpanInlineMaklumatMajikan('pekerjaPerempuanPA', this);"
-                          title="Pekerja Asing (Klik untuk edit)"
-                        >${d.pekerjaPerempuanPA !== undefined ? d.pekerjaPerempuanPA : 10}</span>
-                      </td>
-                    </tr>
-                    <tr style="background: #eff6ff; color: #1e40af; font-weight: 800;">
-                      <td style="padding: 5px 8px;">Jumlah</td>
-                      <td id="jumlahPekerjaPT" style="padding: 5px 8px; text-align: center;" title="Jumlah Pekerja Tempatan">${(parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0) + (parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0)}</td>
-                      <td id="jumlahPekerjaPA" style="padding: 5px 8px; text-align: center;" title="Jumlah Pekerja Asing">${(parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0) + (parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0)}</td>
-                    </tr>
-                    <tr style="background: #dbeafe; color: #1e3a8a; font-weight: 800;">
-                      <td style="padding: 5px 8px;">Jumlah Keseluruhan</td>
-                      <td colspan="2" id="jumlahKeseluruhanPekerja" style="padding: 5px 8px; text-align: center;">${
-                        (parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0) +
-                        (parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0) +
-                        (parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0) +
-                        (parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0)
-                      } Orang</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <!-- LAJUR 4: JUMLAH PEKERJA (ATAS) & JUMLAH KESELURUHAN SEBARIS PEMILIKAN / EKUITI (BAWAH) -->
+              <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="kes-meta-lbl" style="margin-bottom: 6px;">Jumlah Pekerja</div>
+                  <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+                    <thead>
+                      <tr style="background: #f1f5f9; color: #475569; font-weight: 700;">
+                        <th style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: left;">Jantina</th>
+                        <th style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; cursor: help;" title="Pekerja Tempatan">PT</th>
+                        <th style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; cursor: help;" title="Pekerja Asing">PA</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Lelaki</td>
+                        <td style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Tempatan">
+                          <span
+                            contenteditable="true"
+                            spellcheck="false"
+                            style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaLelakiPT', this);"
+                            oninput="simpanInlineMaklumatMajikan('pekerjaLelakiPT', this);"
+                            title="Pekerja Tempatan (Klik untuk edit)"
+                          >${d.pekerjaLelakiPT !== undefined ? d.pekerjaLelakiPT : 10}</span>
+                        </td>
+                        <td style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Asing">
+                          <span
+                            contenteditable="true"
+                            spellcheck="false"
+                            style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaLelakiPA', this);"
+                            oninput="simpanInlineMaklumatMajikan('pekerjaLelakiPA', this);"
+                            title="Pekerja Asing (Klik untuk edit)"
+                          >${d.pekerjaLelakiPA !== undefined ? d.pekerjaLelakiPA : 10}</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Perempuan</td>
+                        <td style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Tempatan">
+                          <span
+                            contenteditable="true"
+                            spellcheck="false"
+                            style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaPerempuanPT', this);"
+                            oninput="simpanInlineMaklumatMajikan('pekerjaPerempuanPT', this);"
+                            title="Pekerja Tempatan (Klik untuk edit)"
+                          >${d.pekerjaPerempuanPT !== undefined ? d.pekerjaPerempuanPT : 10}</span>
+                        </td>
+                        <td style="padding: 4px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Asing">
+                          <span
+                            contenteditable="true"
+                            spellcheck="false"
+                            style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaPerempuanPA', this);"
+                            oninput="simpanInlineMaklumatMajikan('pekerjaPerempuanPA', this);"
+                            title="Pekerja Asing (Klik untuk edit)"
+                          >${d.pekerjaPerempuanPA !== undefined ? d.pekerjaPerempuanPA : 10}</span>
+                        </td>
+                      </tr>
+                      <tr style="background: #eff6ff; color: #1e40af; font-weight: 800;">
+                        <td style="padding: 4px 8px;">Jumlah</td>
+                        <td id="jumlahPekerjaPT" style="padding: 4px 8px; text-align: center;" title="Jumlah Pekerja Tempatan">${(parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0) + (parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0)}</td>
+                        <td id="jumlahPekerjaPA" style="padding: 4px 8px; text-align: center;" title="Jumlah Pekerja Asing">${(parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0) + (parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+                  <div class="kes-meta-lbl">Jumlah Keseluruhan:</div>
+                  <div id="jumlahKeseluruhanPekerja" class="kes-meta-val" style="margin-bottom: 0; color: #1e40af;">${
+                    (parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0) +
+                    (parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0) +
+                    (parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0) +
+                    (parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0)
+                  } Orang</div>
+                </div>
               </div>
             </div>
           </div>
