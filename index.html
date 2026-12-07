@@ -5188,10 +5188,35 @@ Portal rasmi : jtksm.mohr.gov.my
       const jawatanPengesah = mk.jawatanPengesah || "Ketua Pejabat Tenaga Kerja Kluang";
       const tarikhPengesahanPenuh = mk.tarikhPengesahan ? formatTarikhPenuhMY(mk.tarikhPengesahan) : "";
 
+      // Ekstrak nama Pejabat Tenaga Kerja daripada sidebar
+      const elInfoPejabat = document.getElementById("infoPejabatSidebar");
+      const barisPertamaPejabat = elInfoPejabat
+        ? (elInfoPejabat.innerText.split("\n")[0] || "").trim()
+        : "PEJABAT TENAGA KERJA KLUANG";
+      const namaPtkBersih = barisPertamaPejabat.replace(/^PEJABAT\s+TENAGA\s+KERJA\s*/i, "").trim();
+      const pejabatTenagaKerja = namaPtkBersih ? toTitleCaseNama(namaPtkBersih) : "Kluang";
+      const noRujukanLaporan = rekod.noRujukan || "-";
+
       const htmlLaporanWord = `
-        <div id="dokumenLaporanSiasatanWord" class="kertas-borang-aduan" style="padding: 1.8cm 2cm; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
-          <!-- TAJUK UTAMA -->
-          <div style="text-align: center; font-weight: bold; font-size: 11.5pt; text-transform: uppercase; margin-bottom: 18px; line-height: 1.4;">
+        <div id="dokumenLaporanSiasatanWord" class="kertas-borang-aduan" style="padding: 1.5cm 2cm 1.8cm 2cm; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
+          <!-- JADUAL HEADER KIRI ATAS (TARIKH SIASATAN, PEJABAT TENAGA KERJA, NO. RUJUKAN ADUAN) -->
+          <table style="border-collapse: collapse; font-size: 9.5pt; margin-bottom: 18px; min-width: 270px;">
+            <tr>
+              <td style="border: 1px solid #000000; padding: 3px 8px; width: 145px;">Tarikh Siasatan</td>
+              <td style="border: 1px solid #000000; padding: 3px 8px;">: ${tarikhSiasatanPenuh}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000000; padding: 3px 8px;">Pejabat Tenaga Kerja</td>
+              <td style="border: 1px solid #000000; padding: 3px 8px;">: ${pejabatTenagaKerja}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000000; padding: 3px 8px;">No. Rujukan Aduan</td>
+              <td style="border: 1px solid #000000; padding: 3px 8px;">: ${noRujukanLaporan}</td>
+            </tr>
+          </table>
+
+          <!-- TAJUK UTAMA & GARIS MELINTANG PENUH MARJIN KIRI KE KANAN -->
+          <div style="text-align: center; font-weight: bold; font-size: 11.5pt; text-transform: uppercase; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 1.5px solid #000000; width: 100%; line-height: 1.4;">
             LAPORAN SIASATAN YANG TELAH DIJALANKAN KE ATAS ADUAN TERHADAP<br />
             ${namaMajikan}
           </div>
