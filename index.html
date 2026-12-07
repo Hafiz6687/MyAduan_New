@@ -1718,6 +1718,10 @@ Portal rasmi : jtksm.mohr.gov.my
           ? `Remark: ${remark} | Action: ${action}`
           : `Action: ${action}`;
 
+        // Batalkan sebarang mod kemaskini terdahulu apabila bertukar menu di sidebar
+        indexEditRekod = -1;
+        drafAduanSemasa = null;
+
         const formAduanTelekerja = document.getElementById("form-aduan-telekerja");
         formAduanLangsung.style.display = "none";
         if (formAduanTelekerja) formAduanTelekerja.style.display = "none";
@@ -2720,11 +2724,10 @@ Portal rasmi : jtksm.mohr.gov.my
       };
 
       const tahunSemasa = now.getFullYear();
-      const turutan = String(senaraiAduanDidaftarkan.length + 1).padStart(4, "0");
       const noRujukanFinal =
         indexEditRekod >= 0 && senaraiAduanDidaftarkan[indexEditRekod]
           ? senaraiAduanDidaftarkan[indexEditRekod].noRujukan
-          : `ADU/${tahunSemasa}/${turutan}`;
+          : janaNoRujukanUnik("ADU", tahunSemasa);
 
       drafAduanSemasa = {
         noRujukan: noRujukanFinal,
@@ -3305,11 +3308,10 @@ Portal rasmi : jtksm.mohr.gov.my
       };
 
       const tahunSemasa = now.getFullYear();
-      const turutan = String(senaraiAduanDidaftarkan.length + 1).padStart(4, "0");
       const noRujukanFinal =
         indexEditRekod >= 0 && senaraiAduanDidaftarkan[indexEditRekod]
           ? senaraiAduanDidaftarkan[indexEditRekod].noRujukan
-          : `TKJ/${tahunSemasa}/${turutan}`;
+          : janaNoRujukanUnik("TKJ", tahunSemasa);
 
       drafAduanSemasa = {
         noRujukan: noRujukanFinal,
@@ -3329,6 +3331,20 @@ Portal rasmi : jtksm.mohr.gov.my
       document.getElementById("previewKandunganBorangAduan").innerHTML = htmlBorang;
       document.getElementById("printAreaBorangAduan").innerHTML = htmlBorang;
       document.getElementById("modalPreviewBorangAduan").style.display = "flex";
+    }
+
+    function janaNoRujukanUnik(prefix, tahun) {
+      let maxTurutan = 0;
+      senaraiAduanDidaftarkan.forEach((item) => {
+        if (item.noRujukan) {
+          const bahagian = item.noRujukan.split("/");
+          const num = parseInt(bahagian[bahagian.length - 1], 10);
+          if (!isNaN(num) && num > maxTurutan) {
+            maxTurutan = num;
+          }
+        }
+      });
+      return `${prefix}/${tahun}/${String(maxTurutan + 1).padStart(4, "0")}`;
     }
 
     // =========================================================================
