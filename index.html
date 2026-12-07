@@ -1955,14 +1955,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
     <!-- PAPARAN LAPORAN ADUAN (DIBUKA DARI BUTTON LAPORAN DALAM PENGURUSAN ADUAN) -->
     <div id="view-laporan-aduan" style="display: none;">
-      <div class="form-card" style="margin-bottom: 0;">
-        <div class="form-card-header">
-          <span id="tajukLaporanKes">Laporan Siasatan Aduan</span>
-        </div>
-        <div class="form-card-body" id="kandunganLaporanKes">
-          <!-- Kandungan laporan akan ditambah mengikut arahan seterusnya -->
-        </div>
-      </div>
+      <div id="kandunganLaporanKes"></div>
     </div>
 
     <!-- PAPARAN SENARAI ADUAN -->
@@ -3856,18 +3849,9 @@ Portal rasmi : jtksm.mohr.gov.my
       const viewLaporan = document.getElementById("view-laporan-aduan");
       viewLaporan.style.display = "block";
 
-      document.getElementById("tajukLaporanKes").textContent = `Laporan Aduan (${rekod.noRujukan})`;
       document.getElementById("kandunganLaporanKes").innerHTML = `
-        <!-- RINGKASAN ATAS SEDIA ADA -->
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; font-size: 13.5px; line-height: 1.6;">
-          <div><strong>No. Rujukan:</strong> <span style="color: #2563eb; font-weight: 700;">${rekod.noRujukan}</span></div>
-          <div><strong>Nama Pengadu:</strong> ${rekod.namaPengadu}</div>
-          <div><strong>Nama Majikan:</strong> ${rekod.namaMajikan}</div>
-          <div><strong>Status Semasa:</strong> <span class="badge-status ${kelasStatus}">${statusSemasa}</span></div>
-        </div>
-
         <!-- 1. MAKLUMAT KES -->
-        <div class="laporan-section-card">
+        <div class="laporan-section-card" style="margin-top: 0;">
           <div class="laporan-section-header">
             <div class="laporan-section-title">
               <span>Maklumat Kes (${rekod.noRujukan})</span>
