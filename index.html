@@ -2088,7 +2088,8 @@ Portal rasmi : jtksm.mohr.gov.my
       <div class="preview-toolbar-actions">
         <button type="button" id="btnPreviewKemaskini" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
         <button type="button" id="btnPreviewKemaskiniRekod" class="btn-cancel" style="display: none;" onclick="kemaskiniRekodDariSenarai()">✏️ Kemaskini</button>
-        <button type="button" class="btn-primary" onclick="cetakBorangAduan()">🖨️ Cetak Borang Aduan</button>
+        <button type="button" id="btnPreviewMuatTurunWord" class="btn-success" style="display: none; background-color: #0284c7;" onclick="muatTurunWordLaporanSiasatan()">📥 Muat Turun Word</button>
+        <button type="button" id="btnPreviewCetak" class="btn-primary" onclick="cetakBorangAduan()">🖨️ Cetak Borang Aduan</button>
         <button type="button" id="btnPreviewSelesai" class="btn-success" onclick="selesaiDaftarAduan()">✅ Selesai</button>
         <button type="button" id="btnPreviewTutup" class="btn-cancel" style="display: none;" onclick="tutupPreviewBorangAduan()">✖ Tutup</button>
       </div>
@@ -4532,6 +4533,9 @@ Portal rasmi : jtksm.mohr.gov.my
               <button type="button" class="btn-tindakan-pengurusan highlight-green" onclick="bukaModalTindakanPengurusan('Notis (Lain-lain)')">
                 📝 Notis (Lain-lain)
               </button>
+              <button type="button" class="btn-tindakan-pengurusan" style="background: #eff6ff; border-color: #93c5fd; color: #1e40af;" onclick="janaPreviewLaporanSiasatan()">
+                📑 Jana Laporan Siasatan
+              </button>
             </div>
           </div>
         </div>
@@ -4935,6 +4939,484 @@ Portal rasmi : jtksm.mohr.gov.my
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function formatTarikhPenuhMY(inputTarikh) {
+      const bulanMY = [
+        "Januari", "Februari", "Mac", "April", "Mei", "Jun",
+        "Julai", "Ogos", "September", "Oktober", "November", "Disember"
+      ];
+      if (!inputTarikh || inputTarikh === "-") {
+        const now = new Date();
+        return `${now.getDate()} ${bulanMY[now.getMonth()]} ${now.getFullYear()}`;
+      }
+      if (inputTarikh.includes("-")) {
+        const [yyyy, mm, dd] = inputTarikh.split("-");
+        const idxBulan = parseInt(mm, 10) - 1;
+        return `${parseInt(dd, 10)} ${bulanMY[idxBulan] || mm} ${yyyy}`;
+      }
+      if (inputTarikh.includes("/")) {
+        const [dd, mm, yyyy] = inputTarikh.split("/");
+        const idxBulan = parseInt(mm, 10) - 1;
+        return `${parseInt(dd, 10)} ${bulanMY[idxBulan] || mm} ${yyyy}`;
+      }
+      return inputTarikh;
+    }
+
+    function toTitleCaseNama(str) {
+      if (!str || str === "-") return "-";
+      return str
+        .toLowerCase()
+        .replace(/\b([a-z])/g, (m, c) => c.toUpperCase())
+        .replace(/\bBin\b/g, "bin")
+        .replace(/\bBinti\b/g, "binti");
+    }
+
+    function janaPreviewLaporanSiasatan() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+
+      const d = rekod.dataMentah || {};
+      const mk = rekod.metaKes || {};
+      const isTelekerja = d.modBorang === "TELEKERJA";
+
+      const namaMajikan = (rekod.namaMajikan || "-").toUpperCase();
+      const noPendMajikan = isTelekerja ? "-" : d.noPendMajikan || "-";
+      const sektorTeks = d.sektorMajikan
+        ? d.sektorMajikan === "Lain-lain" && d.sektorLainMajikan
+          ? d.sektorLainMajikan
+          : d.sektorMajikan
+        : "-";
+      const aktivitiTeks = d.jenisPerniagaan || "-";
+      const gabunganSektorAktiviti =
+        sektorTeks !== "-" && aktivitiTeks !== "-"
+          ? `${sektorTeks} (${aktivitiTeks})`
+          : sektorTeks !== "-"
+          ? sektorTeks
+          : aktivitiTeks;
+
+      // Alamat Berdaftar Majikan
+      const alamatBerdaftarHTML =
+        rekod.customAlamatMajikanHTML !== undefined
+          ? rekod.customAlamatMajikanHTML
+          : isTelekerja
+          ? [
+              d.tkAlamatKerja1,
+              d.tkAlamatKerja2,
+              d.tkAlamatKerja3,
+              [d.tkPoskodKerja, d.tkBandarKerja].filter(Boolean).join(" "),
+              d.tkNegeriKerja
+            ]
+              .filter(Boolean)
+              .join("<br>") || "-"
+          : [
+              d.alamatMajikan1,
+              d.alamatMajikan2,
+              d.alamatMajikan3,
+              [d.poskodMajikan, d.bandarMajikan].filter(Boolean).join(" "),
+              d.negeriMajikan
+            ]
+              .filter(Boolean)
+              .join("<br>") || "-";
+
+      // Alamat Tempat Pekerjaan
+      let alamatTempatKerjaHTML = alamatBerdaftarHTML;
+      if (rekod.customAlamatTempatKerjaHTML !== undefined) {
+        alamatTempatKerjaHTML = rekod.customAlamatTempatKerjaHTML;
+      } else if (!isTelekerja && d.cbAlamatKerjaBerbeza) {
+        alamatTempatKerjaHTML =
+          [
+            d.namaTempatKerja,
+            d.alamatKerja1,
+            d.alamatKerja2,
+            d.alamatKerja3,
+            [d.poskodKerja, d.bandarKerja].filter(Boolean).join(" "),
+            d.negeriKerja
+          ]
+            .filter(Boolean)
+            .join("<br>") || alamatBerdaftarHTML;
+      }
+
+      // Maklumat Pemilik / Syarikat
+      const pemilikNama = (d.pemilikPengarah || d.namaPemilikMajikan || d.namaPengurus || "-").toUpperCase();
+      const pemilikTel = d.telPemilik !== undefined ? d.telPemilik : d.telMajikan || d.hpMajikan || "-";
+      const pemilikEmel = d.emelPemilik || d.emelMajikan || "";
+      const pemilikanEkuiti = d.pemilikanEkuiti !== undefined ? d.pemilikanEkuiti : "100% Malaysia";
+
+      // Orang-orang yang ditemuduga
+      const senaraiTemuduga = Array.isArray(rekod.pihakDitemuduga) ? rekod.pihakDitemuduga : [];
+      const barisTemudugaHTML =
+        senaraiTemuduga.length > 0
+          ? senaraiTemuduga
+              .map(
+                (p) => `
+                <tr>
+                  <td style="border: 1px solid #000; padding: 5px 8px;">${(p.nama || "-").toUpperCase()}</td>
+                  <td style="border: 1px solid #000; padding: 5px 8px;">${(p.jawatan || "-").toUpperCase()}</td>
+                </tr>
+              `
+              )
+              .join("")
+          : `
+              <tr>
+                <td style="border: 1px solid #000; padding: 5px 8px;">${pemilikNama}</td>
+                <td style="border: 1px solid #000; padding: 5px 8px;">PEMILIK / WAKIL MAJIKAN</td>
+              </tr>
+            `;
+
+      // Jumlah Pekerja
+      const lPT = parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0;
+      const lPA = parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0;
+      const pPT = parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0;
+      const pPA = parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0;
+
+      // Aduan-aduan yang diterima & Kesimpulan automatik
+      let senaraiTuntutanLaporan = [];
+      if (isTelekerja) {
+        senaraiTuntutanLaporan = [
+          {
+            jenis: "Aduan Melalui Telekerja",
+            keterangan: d.tkButiranAduan || "-",
+            ulasan: Array.isArray(d.tkUlasanTuntutan)
+              ? d.tkUlasanTuntutan
+              : d.tkUlasanTuntutan
+              ? [d.tkUlasanTuntutan]
+              : [],
+            statusAduan: d.tkStatusUlasanTuntutan || ""
+          }
+        ];
+      } else if (Array.isArray(d.senaraiAduan)) {
+        senaraiTuntutanLaporan = d.senaraiAduan;
+      }
+
+      const nomborLanggar = [];
+      const nomborTiadaLanggar = [];
+
+      const aduanSectionHTML =
+        senaraiTuntutanLaporan.length > 0
+          ? senaraiTuntutanLaporan
+              .map((item, idx) => {
+                const kodUtama = `2.${idx + 1}`;
+                const ulasanList = Array.isArray(item.ulasan)
+                  ? item.ulasan.filter((u) => u && u.trim() !== "")
+                  : typeof item.ulasan === "string" && item.ulasan.trim() !== ""
+                  ? [item.ulasan.trim()]
+                  : [];
+
+                if (item.statusAduan === "Perlanggaran dikesan.") {
+                  nomborLanggar.push(kodUtama);
+                } else if (item.statusAduan === "Tiada perlanggaran dikesan.") {
+                  nomborTiadaLanggar.push(kodUtama);
+                }
+
+                let subIdx = 1;
+                let subRowsHTML = "";
+
+                if (item.keterangan && item.keterangan.trim() !== "") {
+                  subRowsHTML += `
+                    <tr>
+                      <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.${subIdx++}</td>
+                      <td style="vertical-align: top; padding: 3px 4px; text-align: justify;">${item.keterangan}</td>
+                    </tr>
+                  `;
+                }
+
+                ulasanList.forEach((u) => {
+                  subRowsHTML += `
+                    <tr>
+                      <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.${subIdx++}</td>
+                      <td style="vertical-align: top; padding: 3px 4px; text-align: justify; white-space: pre-line;">${u}</td>
+                    </tr>
+                  `;
+                });
+
+                if (item.statusAduan && item.statusAduan.trim() !== "") {
+                  subRowsHTML += `
+                    <tr>
+                      <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.${subIdx++}</td>
+                      <td style="vertical-align: top; padding: 3px 4px;"><strong>Status aduan: ${item.statusAduan}</strong></td>
+                    </tr>
+                  `;
+                }
+
+                return `
+                  <div style="margin-bottom: 12px;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+                      <tr>
+                        <td style="width: 38px; font-weight: bold; vertical-align: top; padding: 3px 4px;">${kodUtama}</td>
+                        <td style="font-weight: bold; vertical-align: top; padding: 3px 4px;">${item.jenis}</td>
+                      </tr>
+                    </table>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-left: 38px; width: calc(100% - 38px);">
+                      ${subRowsHTML}
+                    </table>
+                  </div>
+                `;
+              })
+              .join("")
+          : `<p style="margin-left: 38px;">Tiada butiran aduan direkodkan.</p>`;
+
+      // Bina ayat kesimpulan automatik
+      let kesimpulanHTML = "";
+      let bilKesimpulan = 1;
+      if (nomborLanggar.length > 0) {
+        kesimpulanHTML += `
+          <tr>
+            <td style="width: 38px; vertical-align: top; padding: 3px 4px;">5.${bilKesimpulan++}</td>
+            <td style="vertical-align: top; padding: 3px 4px;">Pelanggaran dikesan ke atas aduan ${nomborLanggar.join(", ")}.</td>
+          </tr>
+        `;
+      }
+      if (nomborTiadaLanggar.length > 0) {
+        kesimpulanHTML += `
+          <tr>
+            <td style="width: 38px; vertical-align: top; padding: 3px 4px;">5.${bilKesimpulan++}</td>
+            <td style="vertical-align: top; padding: 3px 4px;">Tiada pelanggaran dikesan ke atas aduan ${nomborTiadaLanggar.join(", ")}.</td>
+          </tr>
+        `;
+      }
+      if (!kesimpulanHTML) {
+        kesimpulanHTML = `
+          <tr>
+            <td style="width: 38px; vertical-align: top; padding: 3px 4px;">5.1</td>
+            <td style="vertical-align: top; padding: 3px 4px;">Siasatan telah dijalankan ke atas aduan yang diterima.</td>
+          </tr>
+        `;
+      }
+
+      const namaPegawaiPenyiasat = toTitleCaseNama(mk.pegawaiPenyiasat || "Mohamad Hafiz bin Abu Bakar");
+      const tarikhSiasatanPenuh = formatTarikhPenuhMY(mk.tarikhSiasatan);
+      const namaPengesah = mk.disahkanOleh || "Mohd Faizal bin Mohammad";
+      const jawatanPengesah = mk.jawatanPengesah || "Ketua Pejabat Tenaga Kerja Kluang";
+      const tarikhPengesahanPenuh = mk.tarikhPengesahan ? formatTarikhPenuhMY(mk.tarikhPengesahan) : "";
+
+      const htmlLaporanWord = `
+        <div id="dokumenLaporanSiasatanWord" class="kertas-borang-aduan" style="padding: 1.8cm 2cm; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
+          <!-- TAJUK UTAMA -->
+          <div style="text-align: center; font-weight: bold; font-size: 11.5pt; text-transform: uppercase; margin-bottom: 18px; line-height: 1.4;">
+            LAPORAN SIASATAN YANG TELAH DIJALANKAN KE ATAS ADUAN TERHADAP<br />
+            ${namaMajikan}
+          </div>
+
+          <!-- 1.0 LATAR BELAKANG SYARIKAT -->
+          <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 8px;">1.0 &nbsp;&nbsp; LATAR BELAKANG SYARIKAT</div>
+          <div style="margin-left: 34px; margin-bottom: 12px; text-align: justify;">
+            Aduan difailkan ke atas <strong>${namaMajikan}</strong> (${noPendMajikan}) yang menjalankan <strong>${gabunganSektorAktiviti}</strong>.
+          </div>
+
+          <div style="margin-left: 34px; margin-bottom: 6px;">Nama dan alamat syarikat:</div>
+          <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
+            <tr>
+              <th style="border: 1px solid #000; padding: 6px 8px; width: 50%; text-align: left; background: #f8fafc;">Alamat Tempat Pekerjaan</th>
+              <th style="border: 1px solid #000; padding: 6px 8px; width: 50%; text-align: left; background: #f8fafc;">Alamat Berdaftar</th>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-transform: uppercase;">
+                <strong>${namaMajikan}</strong><br />
+                ${alamatTempatKerjaHTML}
+              </td>
+              <td style="border: 1px solid #000; padding: 6px 8px; vertical-align: top; text-transform: uppercase;">
+                <strong>${namaMajikan}</strong><br />
+                ${alamatBerdaftarHTML}
+              </td>
+            </tr>
+          </table>
+
+          <div style="margin-left: 34px; margin-bottom: 6px;">Maklumat Pemilik/Syarikat <strong>${namaMajikan}</strong>:</div>
+          <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px; width: 42%;">Nama Pemilik/Pengarah Urusan</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; width: 4%; text-align: center;">:</td>
+              <td style="border: 1px solid #000; padding: 5px 8px;">${pemilikNama}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px;">No. Telefon</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">:</td>
+              <td style="border: 1px solid #000; padding: 5px 8px;">${pemilikTel}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px;">Emel</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">:</td>
+              <td style="border: 1px solid #000; padding: 5px 8px;">${pemilikEmel === "-" ? "" : pemilikEmel}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px;">Pemilikan/Ekuiti</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">:</td>
+              <td style="border: 1px solid #000; padding: 5px 8px;">${pemilikanEkuiti}</td>
+            </tr>
+          </table>
+
+          <div style="margin-left: 34px; margin-bottom: 6px;">Orang-orang yang ditemuduga:</div>
+          <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
+            <tr>
+              <th style="border: 1px solid #000; padding: 5px 8px; width: 55%; text-align: left; background: #f8fafc;">Nama</th>
+              <th style="border: 1px solid #000; padding: 5px 8px; width: 45%; text-align: left; background: #f8fafc;">Jawatan</th>
+            </tr>
+            ${barisTemudugaHTML}
+          </table>
+
+          <div style="margin-left: 34px; margin-bottom: 6px;">Jumlah pekerja:</div>
+          <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 18px; font-size: 10pt;">
+            <tr>
+              <th style="border: 1px solid #000; padding: 5px 8px; text-align: left; background: #f8fafc;"></th>
+              <th style="border: 1px solid #000; padding: 5px 8px; text-align: center; background: #f8fafc;">Pekerja Tempatan</th>
+              <th style="border: 1px solid #000; padding: 5px 8px; text-align: center; background: #f8fafc;">Pekerja Asing</th>
+              <th style="border: 1px solid #000; padding: 5px 8px; text-align: center; background: #f8fafc;">Jumlah</th>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px;">Lelaki</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${lPT}</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${lPA}</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${lPT + lPA}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px;">Perempuan</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${pPT}</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${pPA}</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${pPT + pPA}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #000; padding: 5px 8px; font-weight: bold;">Jumlah</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${lPT + pPT}</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${lPA + pPA}</td>
+              <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${lPT + lPA + pPT + pPA}</td>
+            </tr>
+          </table>
+
+          <!-- 2.0 ADUAN-ADUAN YANG DITERIMA -->
+          <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 8px;">2.0 &nbsp;&nbsp; ADUAN-ADUAN YANG DITERIMA</div>
+          ${aduanSectionHTML}
+
+          <!-- 3.0 KESALAHAN-KESALAHAN LAIN YANG DIKESAN -->
+          <div style="font-weight: bold; font-size: 10.5pt; margin-top: 14px; margin-bottom: 6px;">3.0 &nbsp;&nbsp; KESALAHAN-KESALAHAN LAIN YANG DIKESAN</div>
+          <div contenteditable="true" spellcheck="false" style="outline: none; padding: 4px; border-radius: 4px; margin-bottom: 14px;" title="Klik untuk edit bahagian ini">
+            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 38px; vertical-align: top; padding: 3px 4px;">3.1</td>
+                <td style="vertical-align: top; padding: 3px 4px;">-Tiada- (Klik di sini untuk menaip sekiranya terdapat kesalahan lain yang dikesan).</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- 4.0 CADANGAN -->
+          <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 6px;">4.0 &nbsp;&nbsp; CADANGAN</div>
+          <div contenteditable="true" spellcheck="false" style="outline: none; padding: 4px; border-radius: 4px; margin-bottom: 14px;" title="Klik untuk edit bahagian ini">
+            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 38px; vertical-align: top; padding: 3px 4px;">4.1</td>
+                <td style="vertical-align: top; padding: 3px 4px;">Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.</td>
+              </tr>
+              <tr>
+                <td style="width: 38px; vertical-align: top; padding: 3px 4px;">4.2</td>
+                <td style="vertical-align: top; padding: 3px 4px;">Pemantauan lanjut ke atas pematuhan majikan (jika berkaitan).</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- 5.0 KESIMPULAN -->
+          <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 6px;">5.0 &nbsp;&nbsp; KESIMPULAN</div>
+          <div contenteditable="true" spellcheck="false" style="outline: none; padding: 4px; border-radius: 4px; margin-bottom: 24px;" title="Klik untuk edit bahagian ini">
+            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+              ${kesimpulanHTML}
+            </table>
+          </div>
+
+          <!-- TANDATANGAN PEGAWAI PENYIASAT & ULASAN KETUA PEJABAT -->
+          <div style="page-break-inside: avoid; break-inside: avoid; margin-top: 24px;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 24px;">
+              <tr>
+                <td style="width: 34%; padding: 6px 4px;">Tandatangan</td>
+                <td style="width: 4%; padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px;">........................................................................</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 4px;">Nama Pegawai Penyiasat</td>
+                <td style="padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px; font-weight: bold;">${namaPegawaiPenyiasat}</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 4px;">Jawatan</td>
+                <td style="padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px;" contenteditable="true" spellcheck="false" title="Klik untuk edit jawatan">Penolong Pengarah Tenaga Kerja</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 4px;">Tarikh</td>
+                <td style="padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px;">${tarikhSiasatanPenuh}</td>
+              </tr>
+            </table>
+
+            <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 8px; text-transform: uppercase;">ULASAN KETUA PEJABAT</div>
+            <div contenteditable="true" spellcheck="false" style="min-height: 48px; border-bottom: 1px dashed #94a3b8; margin-bottom: 18px; padding: 4px; outline: none;" title="Klik untuk menaip ulasan Ketua Pejabat">&nbsp;</div>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 34%; padding: 6px 4px;">Tandatangan</td>
+                <td style="width: 4%; padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px;">........................................................................</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 4px;">Nama Ketua Pejabat</td>
+                <td style="padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px; font-weight: bold;">${namaPengesah}</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 4px;">Jawatan</td>
+                <td style="padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px;">${jawatanPengesah}</td>
+              </tr>
+              <tr>
+                <td style="padding: 6px 4px;">Tarikh</td>
+                <td style="padding: 6px 4px;">:</td>
+                <td style="padding: 6px 4px;">${tarikhPengesahanPenuh}</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnPreviewKemaskini").style.display = "none";
+      document.getElementById("btnPreviewKemaskiniRekod").style.display = "none";
+      document.getElementById("btnPreviewSelesai").style.display = "none";
+      document.getElementById("btnPreviewTutup").style.display = "inline-block";
+
+      const btnWord = document.getElementById("btnPreviewMuatTurunWord");
+      const btnCetak = document.getElementById("btnPreviewCetak");
+      if (btnWord) btnWord.style.display = "inline-block";
+      if (btnCetak) btnCetak.textContent = "🖨️ Cetak Laporan";
+
+      document.getElementById("previewKandunganBorangAduan").innerHTML = htmlLaporanWord;
+      document.getElementById("printAreaBorangAduan").innerHTML = htmlLaporanWord;
+      document.getElementById("modalPreviewBorangAduan").style.display = "flex";
+    }
+
+    function muatTurunWordLaporanSiasatan() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      const elKandungan = document.getElementById("previewKandunganBorangAduan");
+      if (!elKandungan) return;
+
+      const namaFail = rekod
+        ? `Laporan_Siasatan_${rekod.noRujukan.replace(/\//g, "_")}.doc`
+        : "Laporan_Siasatan.doc";
+
+      const htmlWord = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Laporan Siasatan</title></head>
+        <body style="font-family: Arial, sans-serif; font-size: 10.5pt;">
+          ${elKandungan.innerHTML}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", htmlWord], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = namaFail;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
     // =========================================================================
     // PENGURUSAN JADUAL SENARAI ADUAN (PAPAR, KEMASKINI & HAPUS)
     // =========================================================================
@@ -4976,6 +5458,11 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!rekod) return;
 
       indexPaparanSemasa = index;
+
+      const btnWord = document.getElementById("btnPreviewMuatTurunWord");
+      const btnCetak = document.getElementById("btnPreviewCetak");
+      if (btnWord) btnWord.style.display = "none";
+      if (btnCetak) btnCetak.textContent = "🖨️ Cetak Borang Aduan";
 
       document.getElementById("btnPreviewKemaskini").style.display = "none";
       document.getElementById("btnPreviewKemaskiniRekod").style.display = "inline-block";
