@@ -2210,6 +2210,41 @@ Portal rasmi : jtksm.mohr.gov.my
     </div>
   </div>
 
+  <!-- MODAL JENIS PERNIAGAAN MAJIKAN (LAPORAN) -->
+  <div class="modal-backdrop" id="modalJenisPerniagaan">
+    <div class="modal-dialog">
+      <div class="modal-header">🏢 Maklumat Jenis Perniagaan Majikan</div>
+      <div style="margin-bottom: 14px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Sektor <span class="req">*</span></label>
+        <select id="inputLaporanSektor" class="form-control" onchange="kawalLaporanSektorLain()">
+          <option value="">-Sila Pilih-</option>
+          <option value="Perkhidmatan">Perkhidmatan</option>
+          <option value="Pembuatan">Pembuatan</option>
+          <option value="Pembinaan">Pembinaan</option>
+          <option value="Perladangan">Perladangan</option>
+          <option value="Lain-lain">Lain-lain</option>
+        </select>
+        <div id="ruanganLaporanSektorLain" style="display: none; margin-top: 10px;">
+          <input type="text" id="inputLaporanSektorLain" class="form-control" placeholder="Nyatakan nama sektor lain" />
+          <div class="helper-text">*Sila nyatakan sektor lain</div>
+        </div>
+      </div>
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Aktiviti Perniagaan <span class="req">*</span></label>
+        <textarea
+          id="inputLaporanAktivitiPerniagaan"
+          rows="3"
+          class="form-control"
+          placeholder="Nyatakan aktiviti perniagaan majikan / syarikat..."
+        ></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalJenisPerniagaan').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanJenisPerniagaanLaporan()">✔ Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const buttons = document.querySelectorAll(".menu-btn");
     const previewTitle = document.getElementById("preview-title");
@@ -4232,6 +4267,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div class="laporan-section-title">Maklumat Majikan</div>
           </div>
           <div class="laporan-section-body">
+            <!-- BARIS 1: NAMA & KONTAK (KIRI) | ALAMAT MAJIKAN (KANAN) -->
             <div class="info-grid-2">
               <div>
                 <div class="kes-meta-lbl">Nama Majikan</div>
@@ -4290,12 +4326,31 @@ Portal rasmi : jtksm.mohr.gov.my
                   class="kes-meta-val"
                   contenteditable="true"
                   spellcheck="false"
-                  style="outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                  style="margin-bottom: 0; outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
                   onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
                   onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('alamatMajikan', this);"
                   oninput="simpanInlineMaklumatMajikan('alamatMajikan', this);"
                   title="Klik untuk edit Alamat Majikan"
                 >${rekod.customAlamatMajikanHTML !== undefined ? rekod.customAlamatMajikanHTML : alamatMajikanHTML}</div>
+              </div>
+            </div>
+
+            <!-- BARIS 2 (SELARI): BUTTON JENIS PERNIAGAAN (LAJUR 1) | NO. PENDAFTARAN (LAJUR 2) -->
+            <div class="info-grid-2" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0; align-items: start;">
+              <div>
+                <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 12.5px;" onclick="bukaModalJenisPerniagaan()">
+                  🏢 Jenis Perniagaan
+                </button>
+                ${
+                  (d.sektorMajikan || d.jenisPerniagaan)
+                    ? `<div style="margin-top: 8px; font-size: 12.5px; color: #334155; line-height: 1.5;">
+                        ${d.sektorMajikan ? `<div><strong>Sektor:</strong> ${d.sektorMajikan === "Lain-lain" && d.sektorLainMajikan ? d.sektorLainMajikan : d.sektorMajikan}</div>` : ""}
+                        ${d.jenisPerniagaan ? `<div><strong>Aktiviti Perniagaan:</strong> ${d.jenisPerniagaan}</div>` : ""}
+                       </div>`
+                    : ""
+                }
+              </div>
+              <div>
                 <div class="kes-meta-lbl">No. Pendaftaran</div>
                 <div
                   class="kes-meta-val"
@@ -4445,6 +4500,68 @@ Portal rasmi : jtksm.mohr.gov.my
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
       renderPengurusanAduan();
       renderSenaraiAduan();
+    }
+
+    function kawalLaporanSektorLain() {
+      const sek = document.getElementById("inputLaporanSektor").value;
+      const boxLain = document.getElementById("ruanganLaporanSektorLain");
+      if (sek === "Lain-lain") {
+        boxLain.style.display = "block";
+      } else {
+        boxLain.style.display = "none";
+        document.getElementById("inputLaporanSektorLain").value = "";
+      }
+    }
+
+    function bukaModalJenisPerniagaan() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      if (!rekod.dataMentah) rekod.dataMentah = {};
+
+      const d = rekod.dataMentah;
+      const selSektor = document.getElementById("inputLaporanSektor");
+      const inpSektorLain = document.getElementById("inputLaporanSektorLain");
+      const inpAktiviti = document.getElementById("inputLaporanAktivitiPerniagaan");
+
+      selSektor.value = d.sektorMajikan || "";
+      kawalLaporanSektorLain();
+      inpSektorLain.value = d.sektorLainMajikan || "";
+      inpAktiviti.value = d.jenisPerniagaan || "";
+
+      document.getElementById("modalJenisPerniagaan").style.display = "flex";
+    }
+
+    function simpanJenisPerniagaanLaporan() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      if (!rekod.dataMentah) rekod.dataMentah = {};
+
+      const sektor = document.getElementById("inputLaporanSektor").value;
+      const sektorLain = document.getElementById("inputLaporanSektorLain").value.trim();
+      const aktiviti = document.getElementById("inputLaporanAktivitiPerniagaan").value.trim();
+
+      if (!sektor) {
+        alert("Sila pilih Sektor.");
+        return;
+      }
+      if (sektor === "Lain-lain" && !sektorLain) {
+        alert("Sila nyatakan nama sektor lain.");
+        document.getElementById("inputLaporanSektorLain").focus();
+        return;
+      }
+      if (!aktiviti) {
+        alert("Sila masukkan Aktiviti Perniagaan.");
+        document.getElementById("inputLaporanAktivitiPerniagaan").focus();
+        return;
+      }
+
+      rekod.dataMentah.sektorMajikan = sektor;
+      rekod.dataMentah.sektorLainMajikan = sektor === "Lain-lain" ? sektorLain : "";
+      rekod.dataMentah.jenisPerniagaan = aktiviti;
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalJenisPerniagaan").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
     }
 
     function simpanInlineTuntutan(idxItem, field, el) {
