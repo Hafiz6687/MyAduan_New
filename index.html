@@ -356,6 +356,21 @@
       background-color: #d97706;
     }
 
+    .btn-sm-report {
+      background-color: #10b981;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm-report:hover {
+      background-color: #059669;
+    }
+
     .btn-sm-del {
       background-color: #ef4444;
       color: #fff;
@@ -1747,10 +1762,10 @@ Portal rasmi : jtksm.mohr.gov.my
               <tr>
                 <th style="width: 14%;">No. Rujukan</th>
                 <th style="width: 20%;">Pengadu & Majikan</th>
-                <th style="width: 17%;">Status Siasatan</th>
-                <th style="width: 13%;">Tarikh Tindakan</th>
-                <th style="width: 22%;">Catatan Kes Terkini</th>
-                <th style="width: 14%; text-align: center;">Tindakan</th>
+                <th style="width: 16%;">Status Siasatan</th>
+                <th style="width: 12%;">Tarikh Tindakan</th>
+                <th style="width: 20%;">Catatan Kes Terkini</th>
+                <th style="width: 18%; text-align: center;">Tindakan</th>
               </tr>
             </thead>
             <tbody id="tbodyPengurusanAduan">
@@ -1759,6 +1774,19 @@ Portal rasmi : jtksm.mohr.gov.my
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAPARAN LAPORAN ADUAN (DIBUKA DARI BUTTON LAPORAN DALAM PENGURUSAN ADUAN) -->
+    <div id="view-laporan-aduan" style="display: none;">
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header" style="justify-content: space-between; flex-wrap: wrap;">
+          <span id="tajukLaporanKes">Laporan Siasatan Aduan</span>
+          <button type="button" class="btn-cancel" onclick="kembaliKePengurusanAduan()">← Kembali ke Pengurusan Aduan</button>
+        </div>
+        <div class="form-card-body" id="kandunganLaporanKes">
+          <!-- Kandungan laporan akan ditambah mengikut arahan seterusnya -->
         </div>
       </div>
     </div>
@@ -1914,6 +1942,7 @@ Portal rasmi : jtksm.mohr.gov.my
     let drafAduanSemasa = null;
     let indexEditRekod = -1;
     let indexPaparanSemasa = -1;
+    let indexLaporanSemasa = -1;
 
     document.addEventListener("DOMContentLoaded", () => {
       muatkanNamaPegawaiSidebar();
@@ -1998,14 +2027,17 @@ Portal rasmi : jtksm.mohr.gov.my
 
         // Batalkan sebarang mod kemaskini terdahulu apabila bertukar menu di sidebar
         indexEditRekod = -1;
+        indexLaporanSemasa = -1;
         drafAduanSemasa = null;
 
         const formAduanTelekerja = document.getElementById("form-aduan-telekerja");
         const viewPengurusanAduan = document.getElementById("view-pengurusan-aduan");
+        const viewLaporanAduan = document.getElementById("view-laporan-aduan");
 
         formAduanLangsung.style.display = "none";
         if (formAduanTelekerja) formAduanTelekerja.style.display = "none";
         if (viewPengurusanAduan) viewPengurusanAduan.style.display = "none";
+        if (viewLaporanAduan) viewLaporanAduan.style.display = "none";
         viewSenaraiAduan.style.display = "none";
 
         if (action === "pendaftaran-aduan-lansung") {
@@ -3281,6 +3313,7 @@ Portal rasmi : jtksm.mohr.gov.my
               <td style="font-size: 12.5px; color: #334155; line-height: 1.4;">${catatanPaparan}</td>
               <td style="text-align: center; white-space: nowrap;">
                 <button type="button" class="btn-sm-warning" onclick="bukaModalSiasatan(${indexAsal})" title="Kemaskini Siasatan" style="margin-right: 4px;">📝 Tindakan</button>
+                <button type="button" class="btn-sm-report" onclick="bukaPaparanLaporan(${indexAsal})" title="Laporan Kes" style="margin-right: 4px;">📊 Laporan</button>
                 <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${indexAsal})" title="Papar Borang">📄</button>
               </td>
             </tr>
@@ -3379,6 +3412,46 @@ Portal rasmi : jtksm.mohr.gov.my
       alert(`Status siasatan bagi ${rekod.noRujukan} berjaya dikemaskini kepada "${statusBaru}".`);
     }
 
+    function bukaPaparanLaporan(index) {
+      const rekod = senaraiAduanDidaftarkan[index];
+      if (!rekod) return;
+
+      indexLaporanSemasa = index;
+
+      previewTitle.textContent = "LAPORAN ADUAN";
+      previewDetail.textContent = `No. Rujukan: ${rekod.noRujukan} | Pengadu: ${rekod.namaPengadu}`;
+
+      document.getElementById("view-pengurusan-aduan").style.display = "none";
+      const viewLaporan = document.getElementById("view-laporan-aduan");
+      viewLaporan.style.display = "block";
+
+      document.getElementById("tajukLaporanKes").textContent = `Laporan Aduan (${rekod.noRujukan})`;
+      document.getElementById("kandunganLaporanKes").innerHTML = `
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; font-size: 13.5px; line-height: 1.6;">
+          <div><strong>No. Rujukan:</strong> <span style="color: #2563eb; font-weight: 700;">${rekod.noRujukan}</span></div>
+          <div><strong>Nama Pengadu:</strong> ${rekod.namaPengadu}</div>
+          <div><strong>Nama Majikan:</strong> ${rekod.namaMajikan}</div>
+          <div><strong>Status Semasa:</strong> ${rekod.statusSiasatan || "Baru Diterima"}</div>
+        </div>
+        <div style="margin-top: 16px; color: #64748b; font-size: 13px; font-style: italic;">
+          *Ruangan laporan sedia untuk dikonfigurasikan mengikut arahan seterusnya.
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function kembaliKePengurusanAduan() {
+      indexLaporanSemasa = -1;
+      previewTitle.textContent = "PENGURUSAN ADUAN";
+      previewDetail.textContent = "Action: pengurusan-aduan";
+
+      document.getElementById("view-laporan-aduan").style.display = "none";
+      document.getElementById("view-pengurusan-aduan").style.display = "block";
+      renderPengurusanAduan();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     // =========================================================================
     // PENGURUSAN JADUAL SENARAI ADUAN (PAPAR, KEMASKINI & HAPUS)
     // =========================================================================
@@ -3444,7 +3517,9 @@ Portal rasmi : jtksm.mohr.gov.my
       indexEditRekod = indexPaparanSemasa;
 
       const viewPengurusanAduan = document.getElementById("view-pengurusan-aduan");
+      const viewLaporanAduan = document.getElementById("view-laporan-aduan");
       if (viewPengurusanAduan) viewPengurusanAduan.style.display = "none";
+      if (viewLaporanAduan) viewLaporanAduan.style.display = "none";
 
       if (d.modBorang === "TELEKERJA") {
         document.getElementById("modalPreviewBorangAduan").style.display = "none";
