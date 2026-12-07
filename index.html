@@ -2183,19 +2183,17 @@ Portal rasmi : jtksm.mohr.gov.my
   <!-- MODAL ULASAN TUNTUTAN -->
   <div class="modal-backdrop" id="modalUlasanTuntutan">
     <div class="modal-dialog">
-      <div class="modal-header">💬 Ulasan Pegawai Bagi Tuntutan</div>
+      <div class="modal-header">💬 Ulasan Pegawai</div>
       <input type="hidden" id="indexTuntutanUlasan" value="-1" />
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px;">
         <strong>Jenis Aduan:</strong> <span id="tajukTuntutanUlasan" style="color: #1e293b;"></span>
       </div>
       <div>
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Ulasan / Dapatan Siasatan Tuntutan</label>
-        <textarea
-          id="inputTeksUlasanTuntutan"
-          rows="4"
-          class="form-control"
-          placeholder="Masukkan ulasan pegawai atau dapatan siasatan bagi tuntutan ini..."
-        ></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <label style="font-size: 13px; font-weight: 600; margin: 0;">Ulasan</label>
+          <button type="button" class="btn-primary" style="padding: 5px 11px; font-size: 12px;" onclick="tambahMedanUlasanTuntutan()">+ Ulasan</button>
+        </div>
+        <div id="senaraiMedanUlasanTuntutan" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-cancel" onclick="document.getElementById('modalUlasanTuntutan').style.display='none'">Batal</button>
@@ -3812,8 +3810,21 @@ Portal rasmi : jtksm.mohr.gov.my
 
       // Jadual Maklumat Tuntutan (Inline Edit & Butang Ulasan)
       let tuntutanRowsHTML = "";
+      const binaPaparanUlasanHTML = (ulasanData) => {
+        const senarai = Array.isArray(ulasanData)
+          ? ulasanData.filter((u) => u && u.trim() !== "")
+          : typeof ulasanData === "string" && ulasanData.trim() !== ""
+          ? [ulasanData.trim()]
+          : [];
+        if (senarai.length === 0) return "";
+        if (senarai.length === 1) {
+          return `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155; white-space: pre-line;"><strong>Ulasan:</strong> ${senarai[0]}</div>`;
+        }
+        return `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155;"><strong>Ulasan:</strong><ol style="margin: 4px 0 0 18px; padding: 0;">${senarai.map((u) => `<li style="margin-bottom: 2px; white-space: pre-line;">${u}</li>`).join("")}</ol></div>`;
+      };
+
       if (isTelekerja) {
-        const adaUlasanTk = d.tkUlasanTuntutan && d.tkUlasanTuntutan.trim() !== "";
+        const ulasanTkHTML = binaPaparanUlasanHTML(d.tkUlasanTuntutan);
         tuntutanRowsHTML = `
           <tr>
             <td style="text-align: center;">1</td>
@@ -3828,7 +3839,7 @@ Portal rasmi : jtksm.mohr.gov.my
                 oninput="simpanInlineTuntutan(0, 'keterangan', this);"
                 title="Klik untuk edit Butiran Aduan"
               >${(d.tkButiranAduan || "-").replace(/\n/g, "<br>")}</div>
-              ${adaUlasanTk ? `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155;"><strong>Ulasan:</strong> ${d.tkUlasanTuntutan}</div>` : ""}
+              ${ulasanTkHTML}
             </td>
             <td style="text-align: center;">
               <button type="button" class="btn-sm-edit" onclick="bukaModalUlasanTuntutan(0)">💬 Ulasan</button>
@@ -3839,7 +3850,7 @@ Portal rasmi : jtksm.mohr.gov.my
         tuntutanRowsHTML = d.senaraiAduan
           .map(
             (item, i) => {
-              const adaUlasan = item.ulasan && item.ulasan.trim() !== "";
+              const ulasanItemHTML = binaPaparanUlasanHTML(item.ulasan);
               return `
               <tr>
                 <td style="text-align: center;">${i + 1}</td>
@@ -3864,7 +3875,7 @@ Portal rasmi : jtksm.mohr.gov.my
                     oninput="simpanInlineTuntutan(${i}, 'keterangan', this);"
                     title="Klik untuk edit Keterangan Aduan"
                   >${item.keterangan}</div>
-                  ${adaUlasan ? `<div style="margin-top: 8px; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #2563eb; font-size: 12.5px; color: #334155;"><strong>Ulasan:</strong> ${item.ulasan}</div>` : ""}
+                  ${ulasanItemHTML}
                 </td>
                 <td style="text-align: center;">
                   <button type="button" class="btn-sm-edit" onclick="bukaModalUlasanTuntutan(${i})">💬 Ulasan</button>
@@ -4341,6 +4352,55 @@ Portal rasmi : jtksm.mohr.gov.my
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
     }
 
+    function autoResizeTextareaUlasan(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.max(38, el.scrollHeight) + "px";
+    }
+
+    function tambahMedanUlasanTuntutan(nilaiAwal = "", bolehPadam = true) {
+      const container = document.getElementById("senaraiMedanUlasanTuntutan");
+      if (!container) return;
+
+      const row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.gap = "8px";
+      row.style.alignItems = "flex-start";
+
+      const ta = document.createElement("textarea");
+      ta.rows = 1;
+      ta.className = "form-control input-ulasan-dinamik";
+      ta.placeholder = "Masukkan ulasan...";
+      ta.value = nilaiAwal;
+      ta.style.minHeight = "38px";
+      ta.style.height = "38px";
+      ta.style.resize = "none";
+      ta.style.overflow = "hidden";
+      ta.style.lineHeight = "1.4";
+      ta.addEventListener("input", function () {
+        autoResizeTextareaUlasan(this);
+      });
+
+      row.appendChild(ta);
+
+      if (bolehPadam) {
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "btn-sm-del";
+        btnDel.style.padding = "9px 10px";
+        btnDel.title = "Hapus ulasan ini";
+        btnDel.textContent = "🗑️";
+        btnDel.onclick = function () {
+          row.remove();
+        };
+        row.appendChild(btnDel);
+      }
+
+      container.appendChild(row);
+      autoResizeTextareaUlasan(ta);
+      if (!nilaiAwal) ta.focus();
+    }
+
     function bukaModalUlasanTuntutan(idxItem) {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
@@ -4350,16 +4410,36 @@ Portal rasmi : jtksm.mohr.gov.my
       const isTelekerja = d.modBorang === "TELEKERJA";
 
       document.getElementById("indexTuntutanUlasan").value = idxItem;
+      const container = document.getElementById("senaraiMedanUlasanTuntutan");
+      container.innerHTML = "";
+
+      let dataSediaAda = [];
 
       if (isTelekerja) {
         document.getElementById("tajukTuntutanUlasan").textContent = "Aduan Melalui Telekerja";
-        document.getElementById("inputTeksUlasanTuntutan").value = d.tkUlasanTuntutan || "";
+        if (Array.isArray(d.tkUlasanTuntutan)) {
+          dataSediaAda = d.tkUlasanTuntutan;
+        } else if (typeof d.tkUlasanTuntutan === "string" && d.tkUlasanTuntutan.trim() !== "") {
+          dataSediaAda = [d.tkUlasanTuntutan];
+        }
       } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan[idxItem]) {
         document.getElementById("tajukTuntutanUlasan").textContent = d.senaraiAduan[idxItem].jenis;
-        document.getElementById("inputTeksUlasanTuntutan").value = d.senaraiAduan[idxItem].ulasan || "";
+        const rawUlasan = d.senaraiAduan[idxItem].ulasan;
+        if (Array.isArray(rawUlasan)) {
+          dataSediaAda = rawUlasan;
+        } else if (typeof rawUlasan === "string" && rawUlasan.trim() !== "") {
+          dataSediaAda = [rawUlasan];
+        }
+      }
+
+      if (dataSediaAda.length > 0) {
+        dataSediaAda.forEach((teks, i) => tambahMedanUlasanTuntutan(teks, i > 0));
+      } else {
+        tambahMedanUlasanTuntutan("", false);
       }
 
       document.getElementById("modalUlasanTuntutan").style.display = "flex";
+      container.querySelectorAll("textarea").forEach((ta) => autoResizeTextareaUlasan(ta));
     }
 
     function simpanUlasanTuntutan() {
@@ -4368,14 +4448,17 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!rekod.dataMentah) rekod.dataMentah = {};
 
       const idxItem = parseInt(document.getElementById("indexTuntutanUlasan").value, 10);
-      const teksUlasan = document.getElementById("inputTeksUlasanTuntutan").value.trim();
+      const senaraiUlasanBaru = Array.from(document.querySelectorAll("#senaraiMedanUlasanTuntutan .input-ulasan-dinamik"))
+        .map((ta) => ta.value.trim())
+        .filter((val) => val !== "");
+
       const d = rekod.dataMentah;
       const isTelekerja = d.modBorang === "TELEKERJA";
 
       if (isTelekerja) {
-        d.tkUlasanTuntutan = teksUlasan;
+        d.tkUlasanTuntutan = senaraiUlasanBaru;
       } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan[idxItem]) {
-        d.senaraiAduan[idxItem].ulasan = teksUlasan;
+        d.senaraiAduan[idxItem].ulasan = senaraiUlasanBaru;
       }
 
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
