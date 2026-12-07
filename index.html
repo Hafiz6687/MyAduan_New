@@ -2852,6 +2852,20 @@ Portal rasmi : jtksm.mohr.gov.my
 
       const tajukJenisFinal = jenisPilihan === "Lain-lain" ? jenisLain : jenisPilihan;
 
+      // Jika modal dibuka dari paparan Laporan Aduan
+      if (indexLaporanSemasa >= 0 && document.getElementById("view-laporan-aduan").style.display === "block") {
+        const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+        if (rekod) {
+          if (!rekod.dataMentah) rekod.dataMentah = {};
+          if (!Array.isArray(rekod.dataMentah.senaraiAduan)) rekod.dataMentah.senaraiAduan = [];
+          rekod.dataMentah.senaraiAduan.push({ jenis: tajukJenisFinal, keterangan });
+          localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+          tutupModalAduan();
+          bukaPaparanLaporan(indexLaporanSemasa);
+          return;
+        }
+      }
+
       if (idx >= 0) {
         senaraiAduan[idx] = { jenis: tajukJenisFinal, keterangan };
       } else {
@@ -2860,6 +2874,10 @@ Portal rasmi : jtksm.mohr.gov.my
 
       renderJadualAduan();
       tutupModalAduan();
+    }
+
+    function bukaModalAduanDariLaporan() {
+      bukaModalAduan(-1);
     }
 
     function hapusJenisAduan(index) {
@@ -4131,6 +4149,7 @@ Portal rasmi : jtksm.mohr.gov.my
         <div class="laporan-section-card">
           <div class="laporan-section-header">
             <div class="laporan-section-title">Maklumat Tuntutan</div>
+            ${!isTelekerja ? `<button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="bukaModalAduanDariLaporan()">+ Jenis Aduan</button>` : ""}
           </div>
           <div class="laporan-section-body">
             <table class="aduan-table" style="margin-top: 0;">
