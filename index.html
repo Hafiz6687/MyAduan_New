@@ -2189,19 +2189,19 @@ Portal rasmi : jtksm.mohr.gov.my
         <strong>Jenis Aduan:</strong> <span id="tajukTuntutanUlasan" style="color: #1e293b;"></span>
       </div>
       <div style="margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <label style="font-size: 13px; font-weight: 600; margin: 0;">Ulasan</label>
+          <button type="button" class="btn-primary" style="padding: 5px 11px; font-size: 12px;" onclick="tambahMedanUlasanTuntutan()">+ Ulasan</button>
+        </div>
+        <div id="senaraiMedanUlasanTuntutan" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+      <div>
         <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Status Aduan</label>
         <select id="inputStatusUlasanTuntutan" class="form-control">
           <option value="">-Sila Pilih-</option>
           <option value="Perlanggaran dikesan.">Perlanggaran dikesan.</option>
           <option value="Tiada perlanggaran dikesan.">Tiada perlanggaran dikesan.</option>
         </select>
-      </div>
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <label style="font-size: 13px; font-weight: 600; margin: 0;">Ulasan</label>
-          <button type="button" class="btn-primary" style="padding: 5px 11px; font-size: 12px;" onclick="tambahMedanUlasanTuntutan()">+ Ulasan</button>
-        </div>
-        <div id="senaraiMedanUlasanTuntutan" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-cancel" onclick="document.getElementById('modalUlasanTuntutan').style.display='none'">Batal</button>
