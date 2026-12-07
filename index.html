@@ -1552,6 +1552,18 @@ Portal rasmi : jtksm.mohr.gov.my
       </div>
     </div>
 
+    <!-- PAPARAN PENGURUSAN ADUAN -->
+    <div id="view-pengurusan-aduan" style="display: none;">
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header">Pengurusan Aduan</div>
+        <div class="form-card-body">
+          <p style="font-size: 13.5px; color: #475569;">
+            Modul pengurusan dan tindakan susulan aduan sedang dalam pembangunan. Sila gunakan menu <strong>Senarai Aduan</strong> untuk menyemak atau mencetak rekod sedia ada.
+          </p>
+        </div>
+      </div>
+    </div>
+
     <!-- PAPARAN SENARAI ADUAN -->
     <div id="view-senarai-aduan" style="display: none;">
       <div class="form-card" style="margin-bottom: 0;">
@@ -1723,14 +1735,19 @@ Portal rasmi : jtksm.mohr.gov.my
         drafAduanSemasa = null;
 
         const formAduanTelekerja = document.getElementById("form-aduan-telekerja");
+        const viewPengurusanAduan = document.getElementById("view-pengurusan-aduan");
+
         formAduanLangsung.style.display = "none";
         if (formAduanTelekerja) formAduanTelekerja.style.display = "none";
+        if (viewPengurusanAduan) viewPengurusanAduan.style.display = "none";
         viewSenaraiAduan.style.display = "none";
 
         if (action === "pendaftaran-aduan-lansung") {
           formAduanLangsung.style.display = "block";
         } else if (action === "pendaftaran-aduan-telekerja") {
           if (formAduanTelekerja) formAduanTelekerja.style.display = "block";
+        } else if (action === "pengurusan-aduan") {
+          if (viewPengurusanAduan) viewPengurusanAduan.style.display = "block";
         } else if (action === "senarai-aduan") {
           viewSenaraiAduan.style.display = "block";
           renderSenaraiAduan();
@@ -2582,7 +2599,7 @@ Portal rasmi : jtksm.mohr.gov.my
               <td style="border: none; border-bottom: 1px solid #000000;">${emelM || "&nbsp;"}</td>
             </tr>
             <tr>
-              <td style="border: none; padding-left: 2px;"><strong>(6) Jenis Perusahaan:</strong></td>
+              <td style="border: none; padding-left: 2px;"><strong>(7) Jenis Perusahaan:</strong></td>
               <td colspan="3" style="border: none; border-bottom: 1px solid #000000;">${jenisPerusahaanCetak || "&nbsp;"}</td>
             </tr>
           </table>
@@ -2779,7 +2796,13 @@ Portal rasmi : jtksm.mohr.gov.my
         ? "Remark: TELEKERJA | Action: pendaftaran-aduan-telekerja"
         : "Remark: ADUAN LANSUNG | Action: pendaftaran-aduan-lansung";
       document.getElementById("modalPreviewBorangAduan").style.display = "none";
-      resetBorangAduanLangsung();
+
+      if (isTelekerja) {
+        resetBorangTelekerja();
+      } else {
+        resetBorangAduanLangsung();
+      }
+
       renderSenaraiAduan();
 
       alert(
@@ -2824,19 +2847,20 @@ Portal rasmi : jtksm.mohr.gov.my
       kawalSektorMajikan();
       toggleAlamatTempatKerja();
       renderJadualAduan();
+    }
 
+    function resetBorangTelekerja() {
       const containerTk = document.getElementById("form-aduan-telekerja");
-      if (containerTk) {
-        containerTk.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach((inp) => {
-          inp.value = "";
-          inp.dataset.manualOverride = "false";
-        });
-        containerTk.querySelectorAll("select").forEach((sel) => {
-          sel.selectedIndex = 0;
-        });
-        document.getElementById("tkJenisIdPengadu").value = "MyKad";
-        kawalIdTelekerja();
-      }
+      if (!containerTk) return;
+      containerTk.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach((inp) => {
+        inp.value = "";
+        inp.dataset.manualOverride = "false";
+      });
+      containerTk.querySelectorAll("select").forEach((sel) => {
+        sel.selectedIndex = 0;
+      });
+      document.getElementById("tkJenisIdPengadu").value = "MyKad";
+      kawalIdTelekerja();
     }
 
     // =========================================================================
@@ -2899,6 +2923,9 @@ Portal rasmi : jtksm.mohr.gov.my
 
       const d = rekod.dataMentah;
       indexEditRekod = indexPaparanSemasa;
+
+      const viewPengurusanAduan = document.getElementById("view-pengurusan-aduan");
+      if (viewPengurusanAduan) viewPengurusanAduan.style.display = "none";
 
       if (d.modBorang === "TELEKERJA") {
         document.getElementById("modalPreviewBorangAduan").style.display = "none";
