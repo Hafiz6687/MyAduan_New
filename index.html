@@ -2599,57 +2599,61 @@ Portal rasmi : jtksm.mohr.gov.my
             <div style="margin-top: 14px;"><strong>Catatan:</strong> ${catatanAduanCetak}</div>
           </div>
 
-          <!-- PENGAKUAN -->
-          <table class="ba-table" style="table-layout: fixed; border-collapse: collapse; margin-bottom: 10px;">
-            <colgroup>
-              <col style="width: 42%;" />
-              <col style="width: 58%;" />
-            </colgroup>
-            <tr>
-              <td colspan="2" style="border: none; padding-left: 2px; padding-bottom: 8px;">
-                <strong>PENGAKUAN :</strong><br />
-                Saya mengaku dengan sesungguhnya bahawa semua maklumat yang diberikan di atas adalah benar.
-              </td>
-            </tr>
-            <tr>
-              <td style="border: none; padding-left: 2px; vertical-align: bottom; line-height: 1.5;">
-                <strong>Tarikh:</strong> ${tarikhSemasa}<br />
-                <strong>Masa:</strong> ${masaSemasa}
-              </td>
-              <td style="border: none; vertical-align: bottom; padding-top: 26px; text-align: center;">
-                <div style="border-top: 1px solid #000000; padding-top: 4px; width: 92%; margin: 0 auto; text-align: center;">
-                  <strong>Tandatangan :</strong> ${namaP || "&nbsp;"}
-                </div>
-              </td>
-            </tr>
-          </table>
+          <!-- WRAP TERSENDIRI 1: BAHAGIAN PENGAKUAN -->
+          <div style="page-break-inside: avoid; break-inside: avoid; margin-bottom: 12px;">
+            <table class="ba-table" style="table-layout: fixed; border-collapse: collapse; margin-bottom: 0;">
+              <colgroup>
+                <col style="width: 42%;" />
+                <col style="width: 58%;" />
+              </colgroup>
+              <tr>
+                <td colspan="2" style="border: none; padding-left: 2px; padding-bottom: 8px;">
+                  <strong>PENGAKUAN :</strong><br />
+                  Saya mengaku dengan sesungguhnya bahawa semua maklumat yang diberikan di atas adalah benar.
+                </td>
+              </tr>
+              <tr>
+                <td style="border: none; padding-left: 2px; vertical-align: bottom; line-height: 1.5;">
+                  <strong>Tarikh:</strong> ${tarikhSemasa}<br />
+                  <strong>Masa:</strong> ${masaSemasa}
+                </td>
+                <td style="border: none; vertical-align: bottom; padding-top: 26px; text-align: center;">
+                  <div style="border-top: 1px solid #000000; padding-top: 4px; width: 92%; margin: 0 auto; text-align: center;">
+                    <strong>Tandatangan :</strong> ${namaP || "&nbsp;"}
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
 
-          <!-- ULASAN PEGAWAI -->
-          <table class="ba-table" style="margin-bottom: 6px;">
-            <tr>
-              <td class="ba-sec-title">UNTUK KEGUNAAN PEJABAT TENAGA KERJA – ULASAN PEGAWAI BERTUGAS</td>
-            </tr>
-          </table>
+          <!-- WRAP TERSENDIRI 2: BAHAGIAN ULASAN PEGAWAI BERTUGAS -->
+          <div style="page-break-inside: avoid; break-inside: avoid;">
+            <table class="ba-table" style="margin-bottom: 6px;">
+              <tr>
+                <td class="ba-sec-title">UNTUK KEGUNAAN PEJABAT TENAGA KERJA – ULASAN PEGAWAI BERTUGAS</td>
+              </tr>
+            </table>
 
-          <div style="padding: 2px 2px 10px 2px; min-height: 28px; white-space: pre-line;">${document.getElementById("ulasanPegawai").value.trim() || "&nbsp;"}</div>
+            <div style="padding: 2px 2px 10px 2px; min-height: 28px; white-space: pre-line;">${document.getElementById("ulasanPegawai").value.trim() || "&nbsp;"}</div>
 
-          <table class="ba-table" style="table-layout: fixed; border-collapse: collapse;">
-            <colgroup>
-              <col style="width: 42%;" />
-              <col style="width: 58%;" />
-            </colgroup>
-            <tr>
-              <td style="border: none; padding-left: 2px; vertical-align: bottom; line-height: 1.5;">
-                <strong>Tarikh:</strong> ${tarikhSemasa}<br />
-                <strong>Masa:</strong> ${masaSemasa}
-              </td>
-              <td style="border: none; vertical-align: bottom; padding-top: 26px; text-align: center;">
-                <div style="border-top: 1px solid #000000; padding-top: 4px; width: 92%; margin: 0 auto; text-align: center;">
-                  <strong>Nama Pegawai:</strong> ${(document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR").toUpperCase()}
-                </div>
-              </td>
-            </tr>
-          </table>
+            <table class="ba-table" style="table-layout: fixed; border-collapse: collapse;">
+              <colgroup>
+                <col style="width: 42%;" />
+                <col style="width: 58%;" />
+              </colgroup>
+              <tr>
+                <td style="border: none; padding-left: 2px; vertical-align: bottom; line-height: 1.5;">
+                  <strong>Tarikh:</strong> ${tarikhSemasa}<br />
+                  <strong>Masa:</strong> ${masaSemasa}
+                </td>
+                <td style="border: none; vertical-align: bottom; padding-top: 26px; text-align: center;">
+                  <div style="border-top: 1px solid #000000; padding-top: 4px; width: 92%; margin: 0 auto; text-align: center;">
+                    <strong>Nama Pegawai:</strong> ${(document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR").toUpperCase()}
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </div>
         </div>
       `;
 
