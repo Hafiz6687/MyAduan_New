@@ -4226,14 +4226,15 @@ Portal rasmi : jtksm.mohr.gov.my
           </div>
         </div>
 
-        <!-- 4. MAKLUMAT MAJIKAN -->
+        <!-- 4. MAKLUMAT MAJIKAN (3 LAJUR x 2 BARIS) -->
         <div class="laporan-section-card">
           <div class="laporan-section-header">
             <div class="laporan-section-title">Maklumat Majikan</div>
           </div>
           <div class="laporan-section-body">
-            <!-- BARIS 1: NAMA & KONTAK (KIRI) | ALAMAT MAJIKAN (KANAN) -->
-            <div class="info-grid-2">
+            <!-- BARIS 1: NAMA & KONTAK (LAJUR 1) | ALAMAT MAJIKAN (LAJUR 2) | PEMILIK / PENGARAH URUSAN (LAJUR 3) -->
+            <div class="info-grid-3">
+              <!-- LAJUR 1 -->
               <div>
                 <div class="kes-meta-lbl">Nama Majikan</div>
                 <div
@@ -4285,6 +4286,8 @@ Portal rasmi : jtksm.mohr.gov.my
                   </div>
                 </div>
               </div>
+
+              <!-- LAJUR 2 -->
               <div>
                 <div class="kes-meta-lbl">Alamat Majikan</div>
                 <div
@@ -4298,10 +4301,64 @@ Portal rasmi : jtksm.mohr.gov.my
                   title="Klik untuk edit Alamat Majikan"
                 >${rekod.customAlamatMajikanHTML !== undefined ? rekod.customAlamatMajikanHTML : alamatMajikanHTML}</div>
               </div>
+
+              <!-- LAJUR 3: SEBARIS DENGAN ALAMAT MAJIKAN -->
+              <div style="line-height: 1.7;">
+                <div>
+                  <div class="kes-meta-lbl">Nama Pemilik / Pengarah Urusan</div>
+                  <div
+                    class="kes-meta-val"
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pemilikPengarah', this);"
+                    oninput="simpanInlineMaklumatMajikan('pemilikPengarah', this);"
+                    title="Klik untuk edit Nama Pemilik / Pengarah Urusan"
+                  >${d.pemilikPengarah || d.namaPemilikMajikan || d.namaPengurus || "NOR HIDAYAH BINTI HAMDAN"}</div>
+                </div>
+                <div>
+                  <strong>No. Telefon:</strong>
+                  <span
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('telPemilik', this);"
+                    oninput="simpanInlineMaklumatMajikan('telPemilik', this);"
+                    title="Klik untuk edit No. Telefon"
+                  >${d.telPemilik !== undefined ? d.telPemilik : "011-33548349"}</span>
+                </div>
+                <div>
+                  <strong>Emel:</strong>
+                  <span
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('emelPemilik', this);"
+                    oninput="simpanInlineMaklumatMajikan('emelPemilik', this);"
+                    title="Klik untuk edit Emel"
+                  >${d.emelPemilik || "-"}</span>
+                </div>
+                <div>
+                  <strong>Pemilikan / Ekuiti:</strong>
+                  <span
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pemilikanEkuiti', this);"
+                    oninput="simpanInlineMaklumatMajikan('pemilikanEkuiti', this);"
+                    title="Klik untuk edit Pemilikan / Ekuiti"
+                  >${d.pemilikanEkuiti !== undefined ? d.pemilikanEkuiti : "100% Malaysia"}</span>
+                </div>
+              </div>
             </div>
 
-            <!-- BARIS 2 (SELARI): SEKTOR & AKTIVITI PERNIAGAAN (LAJUR 1) | NO. PENDAFTARAN (LAJUR 2) -->
-            <div class="info-grid-2" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0; align-items: start;">
+            <!-- BARIS 2: SEKTOR & AKTIVITI (LAJUR 1) | NO. PENDAFTARAN (LAJUR 2) | JUMLAH PEKERJA (LAJUR 3) -->
+            <div class="info-grid-3" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0; align-items: start;">
+              <!-- LAJUR 1 -->
               <div style="line-height: 1.7;">
                 <div>
                   <strong>Sektor:</strong>
@@ -4328,6 +4385,8 @@ Portal rasmi : jtksm.mohr.gov.my
                   >${d.jenisPerniagaan || "-"}</span>
                 </div>
               </div>
+
+              <!-- LAJUR 2 -->
               <div>
                 <div class="kes-meta-lbl">No. Pendaftaran</div>
                 <div
@@ -4340,6 +4399,86 @@ Portal rasmi : jtksm.mohr.gov.my
                   oninput="simpanInlineMaklumatMajikan('noPendMajikan', this);"
                   title="Klik untuk edit No. Pendaftaran"
                 >${noPendMajikan}</div>
+              </div>
+
+              <!-- LAJUR 3: SEBARIS DENGAN NO. PENDAFTARAN -->
+              <div>
+                <div class="kes-meta-lbl" style="margin-bottom: 6px;">Jumlah Pekerja</div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+                  <thead>
+                    <tr style="background: #f1f5f9; color: #475569; font-weight: 700;">
+                      <th style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: left;">Jantina</th>
+                      <th style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; cursor: help;" title="Pekerja Tempatan">PT</th>
+                      <th style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; cursor: help;" title="Pekerja Asing">PA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Lelaki</td>
+                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Tempatan">
+                        <span
+                          contenteditable="true"
+                          spellcheck="false"
+                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaLelakiPT', this);"
+                          oninput="simpanInlineMaklumatMajikan('pekerjaLelakiPT', this);"
+                          title="Pekerja Tempatan (Klik untuk edit)"
+                        >${d.pekerjaLelakiPT !== undefined ? d.pekerjaLelakiPT : 10}</span>
+                      </td>
+                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Asing">
+                        <span
+                          contenteditable="true"
+                          spellcheck="false"
+                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaLelakiPA', this);"
+                          oninput="simpanInlineMaklumatMajikan('pekerjaLelakiPA', this);"
+                          title="Pekerja Asing (Klik untuk edit)"
+                        >${d.pekerjaLelakiPA !== undefined ? d.pekerjaLelakiPA : 10}</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">Perempuan</td>
+                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Tempatan">
+                        <span
+                          contenteditable="true"
+                          spellcheck="false"
+                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaPerempuanPT', this);"
+                          oninput="simpanInlineMaklumatMajikan('pekerjaPerempuanPT', this);"
+                          title="Pekerja Tempatan (Klik untuk edit)"
+                        >${d.pekerjaPerempuanPT !== undefined ? d.pekerjaPerempuanPT : 10}</span>
+                      </td>
+                      <td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0; text-align: center;" title="Pekerja Asing">
+                        <span
+                          contenteditable="true"
+                          spellcheck="false"
+                          style="display: inline-block; min-width: 28px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 5px; border-radius: 4px; cursor: text;"
+                          onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                          onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pekerjaPerempuanPA', this);"
+                          oninput="simpanInlineMaklumatMajikan('pekerjaPerempuanPA', this);"
+                          title="Pekerja Asing (Klik untuk edit)"
+                        >${d.pekerjaPerempuanPA !== undefined ? d.pekerjaPerempuanPA : 10}</span>
+                      </td>
+                    </tr>
+                    <tr style="background: #eff6ff; color: #1e40af; font-weight: 800;">
+                      <td style="padding: 5px 8px;">Jumlah</td>
+                      <td id="jumlahPekerjaPT" style="padding: 5px 8px; text-align: center;" title="Jumlah Pekerja Tempatan">${(parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0) + (parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0)}</td>
+                      <td id="jumlahPekerjaPA" style="padding: 5px 8px; text-align: center;" title="Jumlah Pekerja Asing">${(parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0) + (parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0)}</td>
+                    </tr>
+                    <tr style="background: #dbeafe; color: #1e3a8a; font-weight: 800;">
+                      <td style="padding: 5px 8px;">Jumlah Keseluruhan</td>
+                      <td colspan="2" id="jumlahKeseluruhanPekerja" style="padding: 5px 8px; text-align: center;">${
+                        (parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0) +
+                        (parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0) +
+                        (parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0) +
+                        (parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0)
+                      } Orang</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -4488,6 +4627,34 @@ Portal rasmi : jtksm.mohr.gov.my
         }
       } else if (field === "jenisPerniagaan") {
         d.jenisPerniagaan = val === "-" ? "" : val;
+      } else if (field === "pemilikPengarah") {
+        d.pemilikPengarah = val;
+      } else if (field === "telPemilik") {
+        d.telPemilik = val;
+      } else if (field === "emelPemilik") {
+        d.emelPemilik = val === "-" ? "" : val;
+      } else if (field === "pemilikanEkuiti") {
+        d.pemilikanEkuiti = val;
+      } else if (
+        field === "pekerjaLelakiPT" ||
+        field === "pekerjaLelakiPA" ||
+        field === "pekerjaPerempuanPT" ||
+        field === "pekerjaPerempuanPA"
+      ) {
+        const nombor = parseInt(val.replace(/\D/g, ""), 10);
+        d[field] = isNaN(nombor) ? 0 : nombor;
+
+        const lPT = parseInt(d.pekerjaLelakiPT ?? 10, 10) || 0;
+        const lPA = parseInt(d.pekerjaLelakiPA ?? 10, 10) || 0;
+        const pPT = parseInt(d.pekerjaPerempuanPT ?? 10, 10) || 0;
+        const pPA = parseInt(d.pekerjaPerempuanPA ?? 10, 10) || 0;
+
+        const elJmlPT = document.getElementById("jumlahPekerjaPT");
+        const elJmlPA = document.getElementById("jumlahPekerjaPA");
+        const elJmlSemua = document.getElementById("jumlahKeseluruhanPekerja");
+        if (elJmlPT) elJmlPT.textContent = lPT + pPT;
+        if (elJmlPA) elJmlPA.textContent = lPA + pPA;
+        if (elJmlSemua) elJmlSemua.textContent = `${lPT + lPA + pPT + pPA} Orang`;
       }
 
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
