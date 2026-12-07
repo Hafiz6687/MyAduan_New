@@ -4226,86 +4226,130 @@ Portal rasmi : jtksm.mohr.gov.my
           </div>
         </div>
 
-        <!-- 4. MAKLUMAT MAJIKAN (3 LAJUR x 2 BARIS) -->
+        <!-- 4. MAKLUMAT MAJIKAN (4 LAJUR) -->
         <div class="laporan-section-card">
           <div class="laporan-section-header">
             <div class="laporan-section-title">Maklumat Majikan</div>
           </div>
           <div class="laporan-section-body">
-            <!-- BARIS 1: NAMA & KONTAK (LAJUR 1) | ALAMAT MAJIKAN (LAJUR 2) | PEMILIK / PENGARAH URUSAN (LAJUR 3) -->
-            <div class="info-grid-3">
-              <!-- LAJUR 1 -->
-              <div>
-                <div class="kes-meta-lbl">Nama Majikan</div>
-                <div
-                  class="kes-meta-val"
-                  contenteditable="true"
-                  spellcheck="false"
-                  style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('namaMajikan', this);"
-                  oninput="simpanInlineMaklumatMajikan('namaMajikan', this);"
-                  title="Klik untuk edit Nama Majikan"
-                >${rekod.namaMajikan || "-"}</div>
-                <div style="margin-top: 8px; line-height: 1.7;">
+            <div class="kes-meta-grid-4" style="gap: 18px; font-size: 13px; line-height: 1.55;">
+              <!-- LAJUR 1: NAMA, KONTAK & SEKTOR / AKTIVITI -->
+              <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="kes-meta-lbl">Nama Majikan</div>
+                  <div
+                    class="kes-meta-val"
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('namaMajikan', this);"
+                    oninput="simpanInlineMaklumatMajikan('namaMajikan', this);"
+                    title="Klik untuk edit Nama Majikan"
+                  >${rekod.namaMajikan || "-"}</div>
+                  <div style="margin-top: 6px; line-height: 1.7;">
+                    <div>
+                      <strong>No. Tel.:</strong> 📞
+                      <span
+                        contenteditable="true"
+                        spellcheck="false"
+                        style="color: #2563eb; font-weight: 600; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                        onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                        onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('telMajikan', this);"
+                        oninput="simpanInlineMaklumatMajikan('telMajikan', this);"
+                        title="Klik untuk edit No. Tel."
+                      >${telMajikan}</span>
+                    </div>
+                    <div>
+                      <strong>No. Tel. (H/P):</strong> 💬
+                      <span
+                        contenteditable="true"
+                        spellcheck="false"
+                        style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                        onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                        onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('hpMajikan', this);"
+                        oninput="simpanInlineMaklumatMajikan('hpMajikan', this);"
+                        title="Klik untuk edit No. Tel. (H/P)"
+                      >${hpMajikan}</span>
+                    </div>
+                    <div>
+                      <strong>Emel:</strong> ✉️
+                      <span
+                        contenteditable="true"
+                        spellcheck="false"
+                        style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                        onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                        onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('emelMajikan', this);"
+                        oninput="simpanInlineMaklumatMajikan('emelMajikan', this);"
+                        title="Klik untuk edit Emel"
+                      >${emelMajikan}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0; line-height: 1.7;">
                   <div>
-                    <strong>No. Tel.:</strong> 📞
+                    <strong>Sektor:</strong>
                     <span
                       contenteditable="true"
                       spellcheck="false"
-                      style="color: #2563eb; font-weight: 600; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
                       onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('telMajikan', this);"
-                      oninput="simpanInlineMaklumatMajikan('telMajikan', this);"
-                      title="Klik untuk edit No. Tel."
-                    >${telMajikan}</span>
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('sektorMajikan', this);"
+                      oninput="simpanInlineMaklumatMajikan('sektorMajikan', this);"
+                      title="Klik untuk edit Sektor"
+                    >${d.sektorMajikan ? (d.sektorMajikan === "Lain-lain" && d.sektorLainMajikan ? d.sektorLainMajikan : d.sektorMajikan) : "-"}</span>
                   </div>
                   <div>
-                    <strong>No. Tel. (H/P):</strong> 💬
+                    <strong>Aktiviti Perniagaan:</strong>
                     <span
                       contenteditable="true"
                       spellcheck="false"
-                      style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
                       onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('hpMajikan', this);"
-                      oninput="simpanInlineMaklumatMajikan('hpMajikan', this);"
-                      title="Klik untuk edit No. Tel. (H/P)"
-                    >${hpMajikan}</span>
-                  </div>
-                  <div>
-                    <strong>Emel:</strong> ✉️
-                    <span
-                      contenteditable="true"
-                      spellcheck="false"
-                      style="outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('emelMajikan', this);"
-                      oninput="simpanInlineMaklumatMajikan('emelMajikan', this);"
-                      title="Klik untuk edit Emel"
-                    >${emelMajikan}</span>
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('jenisPerniagaan', this);"
+                      oninput="simpanInlineMaklumatMajikan('jenisPerniagaan', this);"
+                      title="Klik untuk edit Aktiviti Perniagaan"
+                    >${d.jenisPerniagaan || "-"}</span>
                   </div>
                 </div>
               </div>
 
-              <!-- LAJUR 2 -->
-              <div>
-                <div class="kes-meta-lbl">Alamat Majikan</div>
-                <div
-                  class="kes-meta-val"
-                  contenteditable="true"
-                  spellcheck="false"
-                  style="margin-bottom: 0; outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('alamatMajikan', this);"
-                  oninput="simpanInlineMaklumatMajikan('alamatMajikan', this);"
-                  title="Klik untuk edit Alamat Majikan"
-                >${rekod.customAlamatMajikanHTML !== undefined ? rekod.customAlamatMajikanHTML : alamatMajikanHTML}</div>
+              <!-- LAJUR 2: ALAMAT MAJIKAN & NO. PENDAFTARAN -->
+              <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="kes-meta-lbl">Alamat Majikan</div>
+                  <div
+                    class="kes-meta-val"
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="margin-bottom: 0; outline: none; padding: 4px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('alamatMajikan', this);"
+                    oninput="simpanInlineMaklumatMajikan('alamatMajikan', this);"
+                    title="Klik untuk edit Alamat Majikan"
+                  >${rekod.customAlamatMajikanHTML !== undefined ? rekod.customAlamatMajikanHTML : alamatMajikanHTML}</div>
+                </div>
+
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+                  <div class="kes-meta-lbl">No. Pendaftaran</div>
+                  <div
+                    class="kes-meta-val"
+                    contenteditable="true"
+                    spellcheck="false"
+                    style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('noPendMajikan', this);"
+                    oninput="simpanInlineMaklumatMajikan('noPendMajikan', this);"
+                    title="Klik untuk edit No. Pendaftaran"
+                  >${noPendMajikan}</div>
+                </div>
               </div>
 
-              <!-- LAJUR 3: SEBARIS DENGAN ALAMAT MAJIKAN -->
-              <div style="line-height: 1.7;">
-                <div>
-                  <div class="kes-meta-lbl">Nama Pemilik / Pengarah Urusan</div>
+              <!-- LAJUR 3: PEMILIK/PENGARAH/WAKIL (ATAS) & PEMILIKAN/EKUITI (BAWAH SEBARIS NO. PENDAFTARAN) -->
+              <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="line-height: 1.7;">
+                  <div class="kes-meta-lbl">Nama Pemilik / Pengarah / Wakil</div>
                   <div
                     class="kes-meta-val"
                     contenteditable="true"
@@ -4314,94 +4358,50 @@ Portal rasmi : jtksm.mohr.gov.my
                     onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
                     onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pemilikPengarah', this);"
                     oninput="simpanInlineMaklumatMajikan('pemilikPengarah', this);"
-                    title="Klik untuk edit Nama Pemilik / Pengarah Urusan"
+                    title="Klik untuk edit Nama Pemilik / Pengarah / Wakil"
                   >${d.pemilikPengarah || d.namaPemilikMajikan || d.namaPengurus || "NOR HIDAYAH BINTI HAMDAN"}</div>
+                  <div style="margin-top: 6px;">
+                    <strong>No. Tel:</strong>
+                    <span
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('telPemilik', this);"
+                      oninput="simpanInlineMaklumatMajikan('telPemilik', this);"
+                      title="Klik untuk edit No. Tel"
+                    >${d.telPemilik !== undefined ? d.telPemilik : "011-33548349"}</span>
+                  </div>
+                  <div>
+                    <strong>Emel:</strong>
+                    <span
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('emelPemilik', this);"
+                      oninput="simpanInlineMaklumatMajikan('emelPemilik', this);"
+                      title="Klik untuk edit Emel"
+                    >${d.emelPemilik || "-"}</span>
+                  </div>
                 </div>
-                <div>
-                  <strong>No. Telefon:</strong>
-                  <span
+
+                <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0;">
+                  <div class="kes-meta-lbl">Pemilikan / Ekuiti:</div>
+                  <div
+                    class="kes-meta-val"
                     contenteditable="true"
                     spellcheck="false"
-                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('telPemilik', this);"
-                    oninput="simpanInlineMaklumatMajikan('telPemilik', this);"
-                    title="Klik untuk edit No. Telefon"
-                  >${d.telPemilik !== undefined ? d.telPemilik : "011-33548349"}</span>
-                </div>
-                <div>
-                  <strong>Emel:</strong>
-                  <span
-                    contenteditable="true"
-                    spellcheck="false"
-                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('emelPemilik', this);"
-                    oninput="simpanInlineMaklumatMajikan('emelPemilik', this);"
-                    title="Klik untuk edit Emel"
-                  >${d.emelPemilik || "-"}</span>
-                </div>
-                <div>
-                  <strong>Pemilikan / Ekuiti:</strong>
-                  <span
-                    contenteditable="true"
-                    spellcheck="false"
-                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+                    style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
                     onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
                     onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('pemilikanEkuiti', this);"
                     oninput="simpanInlineMaklumatMajikan('pemilikanEkuiti', this);"
                     title="Klik untuk edit Pemilikan / Ekuiti"
-                  >${d.pemilikanEkuiti !== undefined ? d.pemilikanEkuiti : "100% Malaysia"}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- BARIS 2: SEKTOR & AKTIVITI (LAJUR 1) | NO. PENDAFTARAN (LAJUR 2) | JUMLAH PEKERJA (LAJUR 3) -->
-            <div class="info-grid-3" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e2e8f0; align-items: start;">
-              <!-- LAJUR 1 -->
-              <div style="line-height: 1.7;">
-                <div>
-                  <strong>Sektor:</strong>
-                  <span
-                    contenteditable="true"
-                    spellcheck="false"
-                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('sektorMajikan', this);"
-                    oninput="simpanInlineMaklumatMajikan('sektorMajikan', this);"
-                    title="Klik untuk edit Sektor"
-                  >${d.sektorMajikan ? (d.sektorMajikan === "Lain-lain" && d.sektorLainMajikan ? d.sektorLainMajikan : d.sektorMajikan) : "-"}</span>
-                </div>
-                <div>
-                  <strong>Aktiviti Perniagaan:</strong>
-                  <span
-                    contenteditable="true"
-                    spellcheck="false"
-                    style="font-weight: 700; color: #1e293b; outline: none; padding: 2px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                    onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                    onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('jenisPerniagaan', this);"
-                    oninput="simpanInlineMaklumatMajikan('jenisPerniagaan', this);"
-                    title="Klik untuk edit Aktiviti Perniagaan"
-                  >${d.jenisPerniagaan || "-"}</span>
+                  >${d.pemilikanEkuiti !== undefined ? d.pemilikanEkuiti : "100% Malaysia"}</div>
                 </div>
               </div>
 
-              <!-- LAJUR 2 -->
-              <div>
-                <div class="kes-meta-lbl">No. Pendaftaran</div>
-                <div
-                  class="kes-meta-val"
-                  contenteditable="true"
-                  spellcheck="false"
-                  style="margin-bottom: 0; outline: none; padding: 3px 6px; margin-left: -6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
-                  onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                  onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineMaklumatMajikan('noPendMajikan', this);"
-                  oninput="simpanInlineMaklumatMajikan('noPendMajikan', this);"
-                  title="Klik untuk edit No. Pendaftaran"
-                >${noPendMajikan}</div>
-              </div>
-
-              <!-- LAJUR 3: SEBARIS DENGAN NO. PENDAFTARAN -->
+              <!-- LAJUR 4: JUMLAH PEKERJA -->
               <div>
                 <div class="kes-meta-lbl" style="margin-bottom: 6px;">Jumlah Pekerja</div>
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
