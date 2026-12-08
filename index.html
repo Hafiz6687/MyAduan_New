@@ -3959,9 +3959,10 @@ Portal rasmi : jtksm.mohr.gov.my
       alert(`Status siasatan bagi ${rekod.noRujukan} berjaya dikemaskini kepada "${statusBaru}".`);
     }
 
-    function bukaPaparanLaporan(index) {
+    function bukaPaparanLaporan(index, kekalSkrol = false) {
       const rekod = senaraiAduanDidaftarkan[index];
       if (!rekod) return;
+      const posisiSkrolSemasa = window.scrollY;
 
       indexLaporanSemasa = index;
       const d = rekod.dataMentah || {};
@@ -5069,7 +5070,11 @@ Portal rasmi : jtksm.mohr.gov.my
       containerLaporan.innerHTML = susunanFinal.map((id) => blokLaporanMap[id]).join("");
       aktifkanDragDropBahagianLaporan(containerLaporan);
 
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (kekalSkrol) {
+        window.scrollTo({ top: posisiSkrolSemasa, behavior: "instant" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     // =========================================================================
