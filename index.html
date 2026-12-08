@@ -5110,15 +5110,6 @@ Portal rasmi : jtksm.mohr.gov.my
                 let subIdx = 1;
                 let subRowsHTML = "";
 
-                if (item.keterangan && item.keterangan.trim() !== "") {
-                  subRowsHTML += `
-                    <tr>
-                      <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.${subIdx++}</td>
-                      <td style="vertical-align: top; padding: 3px 4px; text-align: justify;">${item.keterangan}</td>
-                    </tr>
-                  `;
-                }
-
                 ulasanList.forEach((u) => {
                   subRowsHTML += `
                     <tr>
@@ -5133,6 +5124,15 @@ Portal rasmi : jtksm.mohr.gov.my
                     <tr>
                       <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.${subIdx++}</td>
                       <td style="vertical-align: top; padding: 3px 4px;"><strong>Status aduan: ${item.statusAduan}</strong></td>
+                    </tr>
+                  `;
+                }
+
+                if (!subRowsHTML) {
+                  subRowsHTML = `
+                    <tr>
+                      <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.1</td>
+                      <td style="vertical-align: top; padding: 3px 4px; font-style: italic; color: #64748b;">-Tiada ulasan pegawai direkodkan-</td>
                     </tr>
                   `;
                 }
