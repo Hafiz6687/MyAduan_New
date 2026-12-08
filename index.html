@@ -7454,7 +7454,28 @@ Portal rasmi : jtksm.mohr.gov.my
       }
     }
 
+    function dapatkanSetSeksyenSediaAda() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      const setSediaAda = new Set();
+      if (rekod && Array.isArray(rekod.kesalahanLain)) {
+        rekod.kesalahanLain.forEach((k) => {
+          if (k && k.seksyen) {
+            setSediaAda.add(k.seksyen.trim().toLowerCase());
+          }
+        });
+      }
+      return setSediaAda;
+    }
+
     function togolPilihKesalahan(idxAsal) {
+      const item = SENARAI_KESALAHAN_AKTA[idxAsal];
+      if (!item) return;
+
+      const setSediaAda = dapatkanSetSeksyenSediaAda();
+      if (setSediaAda.has(item.seksyen.trim().toLowerCase())) {
+        return; // Elak dipilih semula jika sudah direkodkan
+      }
+
       if (indeksKesalahanDipilih.has(idxAsal)) {
         indeksKesalahanDipilih.delete(idxAsal);
       } else {
@@ -7468,6 +7489,7 @@ Portal rasmi : jtksm.mohr.gov.my
       const kw = (document.getElementById("cariKesalahanKeyword").value || "").trim().toLowerCase();
       const kat = document.getElementById("tapisKategoriKesalahan").value;
       const box = document.getElementById("senaraiHasilCarianKesalahan");
+      const setSediaAda = dapatkanSetSeksyenSediaAda();
 
       const hasil = SENARAI_KESALAHAN_AKTA.filter((item) => {
         const padanKat = !kat || item.kategori === kat;
@@ -7489,7 +7511,35 @@ Portal rasmi : jtksm.mohr.gov.my
       box.innerHTML = hasil
         .map((item) => {
           const idxAsal = SENARAI_KESALAHAN_AKTA.indexOf(item);
-          const isChecked = indeksKesalahanDipilih.has(idxAsal);
+          const sudahWujud = setSediaAda.has(item.seksyen.trim().toLowerCase());
+          const isChecked = sudahWujud || indeksKesalahanDipilih.has(idxAsal);
+
+          if (sudahWujud) {
+            return `
+              <div
+                style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; border-radius: 6px; background-color: #f1f5f9; opacity: 0.72; cursor: not-allowed;"
+                title="Kesalahan ini telah direkodkan dalam laporan kes"
+              >
+                <input
+                  type="checkbox"
+                  checked
+                  disabled
+                  style="margin-top: 3px; width: 15px; height: 15px; cursor: not-allowed; accent-color: #64748b;"
+                />
+                <div style="flex: 1;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span style="font-weight: 700; font-size: 12.5px; color: #475569;">${item.seksyen}</span>
+                    <div style="display: flex; gap: 5px; align-items: center;">
+                      <span style="font-size: 10.5px; font-weight: 700; background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 999px;">✔ Sudah Direkodkan</span>
+                      <span style="font-size: 10.5px; background: #e2e8f0; color: #475569; padding: 1px 7px; border-radius: 999px;">${item.kategori}</span>
+                    </div>
+                  </div>
+                  <div style="font-size: 12px; color: #64748b; margin-top: 2px; line-height: 1.35;">${item.perihal}</div>
+                </div>
+              </div>
+            `;
+          }
+
           const bgStyle = isChecked ? "background-color: #dbeafe;" : "background-color: transparent;";
           return `
             <div
@@ -7535,22 +7585,31 @@ Portal rasmi : jtksm.mohr.gov.my
       }
 
       if (!Array.isArray(rekod.kesalahanLain)) rekod.kesalahanLain = [];
+      const setSediaAda = dapatkanSetSeksyenSediaAda();
 
-      // Masukkan semua kesalahan yang ditanda (✓) daripada senarai rujukan
+      // Semak duplikasi bagi input manual terlebih dahulu
+      if (seksyenManual && setSediaAda.has(seksyenManual.toLowerCase())) {
+        alert(`Kesalahan "${seksyenManual}" telah pun direkodkan dalam senarai. Sila masukkan seksyen lain.`);
+        document.getElementById("inputSeksyenKesalahan").focus();
+        return;
+      }
+
+      // Masukkan semua kesalahan yang ditanda (✓) jika belum wujud
       Array.from(indeksKesalahanDipilih)
         .sort((a, b) => a - b)
         .forEach((idxAsal) => {
           const item = SENARAI_KESALAHAN_AKTA[idxAsal];
-          if (item) {
+          if (item && !setSediaAda.has(item.seksyen.trim().toLowerCase())) {
             rekod.kesalahanLain.push({
               seksyen: item.seksyen,
               perihal: item.perihal
             });
+            setSediaAda.add(item.seksyen.trim().toLowerCase());
           }
         });
 
-      // Masukkan juga kesalahan manual jika diisi
-      if (seksyenManual && perihalManual) {
+      // Masukkan kesalahan manual jika belum wujud
+      if (seksyenManual && perihalManual && !setSediaAda.has(seksyenManual.toLowerCase())) {
         rekod.kesalahanLain.push({
           seksyen: seksyenManual,
           perihal: perihalManual
