@@ -7274,7 +7274,7 @@ Portal rasmi : jtksm.mohr.gov.my
       const pemilikEmel = d.emelPemilik || d.emelMajikan || "";
       const pemilikanEkuiti = d.pemilikanEkuiti !== undefined ? d.pemilikanEkuiti : "100% Malaysia";
 
-      // Orang-orang yang ditemuduga
+      // Orang-orang yang ditemuduga (ekstrak eksklusif daripada Maklumat Pihak Ditemuduga)
       const senaraiTemuduga = Array.isArray(rekod.pihakDitemuduga) ? rekod.pihakDitemuduga : [];
       const barisTemudugaHTML =
         senaraiTemuduga.length > 0
@@ -7290,8 +7290,7 @@ Portal rasmi : jtksm.mohr.gov.my
               .join("")
           : `
               <tr>
-                <td style="border: 1px solid #000; padding: 5px 8px;">${pemilikNama}</td>
-                <td style="border: 1px solid #000; padding: 5px 8px;">PEMILIK / WAKIL MAJIKAN</td>
+                <td colspan="2" style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-style: italic;">-Tiada-</td>
               </tr>
             `;
 
