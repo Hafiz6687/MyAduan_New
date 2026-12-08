@@ -1007,13 +1007,16 @@
   <div id="printAreaBorangAduan" style="display: none;"></div>
 
   <aside class="sidebar" aria-label="Menu Sisi">
-    <div style="padding: 6px 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 4px;">
-      <div style="font-size: 11px; font-weight: 600; color: #94a3b8; margin-bottom: 4px;">Nama Pegawai:</div>
+    <div style="margin-bottom: 6px;">
+      <div
+        class="sidebar-title"
+        style="padding: 8px 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 8px;"
+      >Nama Pegawai</div>
       <div
         id="namaPegawaiSidebar"
         contenteditable="true"
         spellcheck="false"
-        style="font-size: 13px; font-weight: 700; color: #ffffff; outline: none; line-height: 1.35; padding: 6px 8px; border-radius: 6px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
+        style="font-size: 13px; font-weight: 700; color: #ffffff; outline: none; line-height: 1.35; padding: 6px 10px; border-radius: 6px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
         onfocus="this.style.backgroundColor='#334155'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
         onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; this.textContent = this.textContent.trim().toUpperCase() || 'MOHAMAD HAFIZ BIN ABU BAKAR'; simpanNamaPegawaiSidebar(this);"
         oninput="simpanNamaPegawaiSidebar(this);"
@@ -1021,7 +1024,10 @@
       >MOHAMAD HAFIZ BIN ABU BAKAR</div>
     </div>
 
-    <div class="sidebar-title">Menu Utama</div>
+    <div
+      class="sidebar-title"
+      style="padding: 8px 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 4px;"
+    >Menu Utama</div>
 
     <button
       type="button"
