@@ -2211,6 +2211,84 @@ Portal rasmi : jtksm.mohr.gov.my
     </div>
   </div>
 
+  <!-- MODAL TAMBAH KESALAHAN-KESALAHAN LAIN YANG DIKESAN -->
+  <div class="modal-backdrop" id="modalKesalahanLain">
+    <div class="modal-dialog" style="max-width: 640px;">
+      <div class="modal-header">⚖️ Tambah Kesalahan-kesalahan Lain yang Dikesan</div>
+
+      <!-- CARIAN KATA KUNCI & PENAPIS KATEGORI -->
+      <div style="display: grid; grid-template-columns: 1fr 200px; gap: 10px; margin-bottom: 10px;">
+        <div>
+          <label style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">🔍 Cari Kesalahan / Seksyen (Kata Kunci)</label>
+          <input
+            type="text"
+            id="cariKesalahanKeyword"
+            class="form-control"
+            placeholder="Taip kata kunci (cth: tunai, 25A, slip gaji, register, cuti, kontrak...)"
+            oninput="tapisSenaraiKesalahan()"
+          />
+        </div>
+        <div>
+          <label style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Kategori Akta / Topik</label>
+          <select id="tapisKategoriKesalahan" class="form-control" onchange="tapisSenaraiKesalahan()">
+            <option value="">Semua Kategori</option>
+            <option value="Upah & Pembayaran Gaji">Upah & Pembayaran Gaji</option>
+            <option value="Waktu Kerja, Cuti & OT">Waktu Kerja, Cuti & OT</option>
+            <option value="Kontrak & Penamatan">Kontrak & Penamatan</option>
+            <option value="Daftar, Penyata Gaji & Notis">Daftar, Penyata Gaji & Notis</option>
+            <option value="Pekerja Asing & Penginapan">Pekerja Asing & Penginapan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SENARAI HASIL CARIAN PANTAS -->
+      <div style="margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569;">Pilih daripada senarai rujukan di bawah (klik untuk isi automatik):</span>
+          <button
+            type="button"
+            style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; color: #334155; cursor: pointer;"
+            onclick="pilihKesalahanManual()"
+          >
+            ✏️ Lain-lain (Input Manual)
+          </button>
+        </div>
+        <div
+          id="senaraiHasilCarianKesalahan"
+          style="max-height: 190px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 6px;"
+        ></div>
+      </div>
+
+      <hr class="dashed-divider" style="margin: 12px 0;" />
+
+      <!-- MEDAN PERUNTUKAN SEKSYEN & PERIHAL KESALAHAN -->
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Peruntukan Seksyen / Akta <span class="req">*</span></label>
+        <input
+          type="text"
+          id="inputSeksyenKesalahan"
+          class="form-control"
+          placeholder="Contoh: Seksyen 25A Akta Kerja 1955"
+        />
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Perihal / Fakta Kesalahan Dikesan <span class="req">*</span></label>
+        <textarea
+          id="inputPerihalKesalahan"
+          rows="3"
+          class="form-control"
+          placeholder="Nyatakan perihal kesalahan dan fakta khusus kes..."
+        ></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalKesalahanLain').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanKesalahanLain()">✔ Simpan Kesalahan</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const buttons = document.querySelectorAll(".menu-btn");
     const previewTitle = document.getElementById("preview-title");
@@ -3738,6 +3816,9 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!Array.isArray(rekod.pihakDitemuduga)) {
         rekod.pihakDitemuduga = [];
       }
+      if (!Array.isArray(rekod.kesalahanLain)) {
+        rekod.kesalahanLain = [];
+      }
 
       const mk = rekod.metaKes;
       const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
@@ -3910,6 +3991,45 @@ Portal rasmi : jtksm.mohr.gov.my
       } else {
         tuntutanRowsHTML = '<tr><td colspan="4" class="empty-row">Tiada maklumat tuntutan direkodkan.</td></tr>';
       }
+
+      // Jadual Kesalahan-kesalahan Lain yang Dikesan
+      const kesalahanLainRowsHTML =
+        rekod.kesalahanLain.length > 0
+          ? rekod.kesalahanLain
+              .map(
+                (k, i) => `
+                <tr>
+                  <td style="text-align: center;">${i + 1}</td>
+                  <td style="font-weight: 700; color: #1e293b;">
+                    <div
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="outline: none; padding: 3px 6px; margin: -3px -6px; border-radius: 5px; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineKesalahanLain(${i}, 'seksyen', this);"
+                      oninput="simpanInlineKesalahanLain(${i}, 'seksyen', this);"
+                      title="Klik untuk edit Seksyen / Akta"
+                    >${k.seksyen}</div>
+                  </td>
+                  <td>
+                    <div
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="outline: none; padding: 3px 6px; margin: -3px -6px; border-radius: 5px; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineKesalahanLain(${i}, 'perihal', this);"
+                      oninput="simpanInlineKesalahanLain(${i}, 'perihal', this);"
+                      title="Klik untuk edit Perihal Kesalahan"
+                    >${k.perihal}</div>
+                  </td>
+                  <td style="text-align: center;">
+                    <button type="button" class="btn-sm-del" onclick="hapusKesalahanLain(${i})" title="Hapus">🗑️</button>
+                  </td>
+                </tr>
+              `
+              )
+              .join("")
+          : '<tr><td colspan="4" class="empty-row">Tiada kesalahan lain direkodkan. Klik "+ Tambah Kesalahan" untuk membuat carian seksyen/akta.</td></tr>';
 
       // Jadual Maklumat Pihak Ditemuduga
       const temudugaRowsHTML =
@@ -4196,6 +4316,29 @@ Portal rasmi : jtksm.mohr.gov.my
               </thead>
               <tbody>
                 ${tuntutanRowsHTML}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2C. KESALAHAN-KESALAHAN LAIN YANG DIKESAN -->
+        <div class="laporan-section-card">
+          <div class="laporan-section-header">
+            <div class="laporan-section-title">Kesalahan-kesalahan Lain yang Dikesan</div>
+            <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="bukaModalKesalahanLain()">+ Tambah Kesalahan</button>
+          </div>
+          <div class="laporan-section-body">
+            <table class="aduan-table" style="margin-top: 0;">
+              <thead>
+                <tr>
+                  <th style="width: 55px; text-align: center;">Bil.</th>
+                  <th style="width: 32%;">Peruntukan Seksyen / Akta</th>
+                  <th>Perihal / Fakta Kesalahan Dikesan</th>
+                  <th style="width: 75px; text-align: center;">Hapus</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${kesalahanLainRowsHTML}
               </tbody>
             </table>
           </div>
@@ -4831,6 +4974,242 @@ Portal rasmi : jtksm.mohr.gov.my
       bukaPaparanLaporan(indexLaporanSemasa);
     }
 
+    // =========================================================================
+    // PANGKALAN DATA & FUNGSI CARIAN KESALAHAN-KESALAHAN LAIN YANG DIKESAN
+    // =========================================================================
+    const SENARAI_KESALAHAN_AKTA = [
+      {
+        kategori: "Upah & Pembayaran Gaji",
+        seksyen: "Seksyen 19(1) Akta Kerja 1955",
+        perihal: "Gagal membayar upah pekerja dalam tempoh tujuh (7) hari selepas tamat tempoh upah.",
+        kataKunci: "lewat bayar gaji upah tempoh 7 hari"
+      },
+      {
+        kategori: "Upah & Pembayaran Gaji",
+        seksyen: "Seksyen 20 Akta Kerja 1955",
+        perihal: "Gagal membayar upah terakru kepada pekerja yang ditamatkan kontrak perkhidmatan.",
+        kataKunci: "gaji akhir berhenti diberhentikan tamat kerja"
+      },
+      {
+        kategori: "Upah & Pembayaran Gaji",
+        seksyen: "Seksyen 24 Akta Kerja 1955",
+        perihal: "Membuat potongan upah pekerja yang tidak dibenarkan di bawah Akta Kerja 1955.",
+        kataKunci: "potong gaji upah tidak sah denda tolakan"
+      },
+      {
+        kategori: "Upah & Pembayaran Gaji",
+        seksyen: "Seksyen 25(1) Akta Kerja 1955",
+        perihal: "Gagal membayar upah pekerja melalui akaun bank atau institusi kewangan yang diluluskan.",
+        kataKunci: "bank akaun pembayaran upah"
+      },
+      {
+        kategori: "Upah & Pembayaran Gaji",
+        seksyen: "Seksyen 25A Akta Kerja 1955",
+        perihal: "Bayaran upah secara tunai tanpa kebenaran Ketua Pengarah Tenaga Kerja.",
+        kataKunci: "tunai cash kebenaran kptk"
+      },
+      {
+        kategori: "Upah & Pembayaran Gaji",
+        seksyen: "Seksyen 23 Akta Majlis Perundingan Gaji Negara 2011 (Akta 732)",
+        perihal: "Gagal membayar gaji pokok mengikut kadar Perintah Gaji Minimum yang berkuat kuasa.",
+        kataKunci: "gaji minimum kurang kadar pokok akta 732"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 59(1) Akta Kerja 1955",
+        perihal: "Gagal memberikan satu (1) hari rehat penuh dalam setiap minggu kepada pekerja.",
+        kataKunci: "hari rehat mingguan rest day off day"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60(3) Akta Kerja 1955",
+        perihal: "Gagal membayar kadar upah kerja pada hari rehat mingguan mengikut kadar yang ditetapkan.",
+        kataKunci: "kerja hari rehat mingguan rest day rate"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60A(1) Akta Kerja 1955",
+        perihal: "Mengarahkan pekerja bekerja melebihi had waktu kerja normal (8 jam sehari / 45 jam seminggu).",
+        kataKunci: "waktu kerja normal 45 jam 8 jam rehat"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60A(3) Akta Kerja 1955",
+        perihal: "Gagal membayar kadar kerja lebih masa (OT) sekurang-kurangnya 1.5 kali ganda kadar upah sejam.",
+        kataKunci: "kerja lebih masa ot overtime 1.5"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60D(1) Akta Kerja 1955",
+        perihal: "Gagal memberikan cuti kelepasan am berbayar yang diwajibkan kepada pekerja.",
+        kataKunci: "cuti umum kelepasan am public holiday"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60D(3) Akta Kerja 1955",
+        perihal: "Gagal membayar kadar upah kerja pada hari kelepasan am (2 kali ganda) dan kerja lebih masa hari kelepasan am (3 kali ganda).",
+        kataKunci: "kerja cuti umum kelepasan am 2x 3x"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60E(1) Akta Kerja 1955",
+        perihal: "Gagal memberikan kelayakan cuti tahunan berbayar kepada pekerja.",
+        kataKunci: "cuti tahunan annual leave"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60F(1) Akta Kerja 1955",
+        perihal: "Gagal memberikan cuti sakit berbayar setelah disahkan oleh pengamal perubatan berdaftar.",
+        kataKunci: "cuti sakit mc medical certificate"
+      },
+      {
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 10(1) Akta Kerja 1955",
+        perihal: "Gagal menyediakan kontrak perkhidmatan secara bertulis bagi tempoh penggajian melebihi satu (1) bulan.",
+        kataKunci: "kontrak perkhidmatan bertulis surat tawaran lantikan"
+      },
+      {
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 12(1) / 13(1) Akta Kerja 1955",
+        perihal: "Menamatkan kontrak perkhidmatan tanpa notis atau tanpa membayar indemniti ganti notis yang mencukupi.",
+        kataKunci: "buang kerja tanpa notis indemniti pemberhentian"
+      },
+      {
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Seksyen 61(1) Akta Kerja 1955",
+        perihal: "Gagal menyimpan dan menyenggara daftar pekerja (register) yang mengandungi butiran lengkap di tempat pekerjaan.",
+        kataKunci: "daftar pekerja register rekod butiran"
+      },
+      {
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Peraturan 9 Peraturan-Peraturan Kerja 1957",
+        perihal: "Gagal mengemukakan atau menyediakan penyata gaji (slip gaji) bertulis yang menyatakan butiran upah dan potongan kepada pekerja.",
+        kataKunci: "slip gaji penyata upah payslip peraturan 9"
+      },
+      {
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Seksyen 63A Akta Kerja 1955",
+        perihal: "Gagal mengemukakan notis pemakluman penggajian pekerja kepada Ketua Pengarah Tenaga Kerja dalam tempoh 90 hari.",
+        kataKunci: "notis penggajian borang daftar majikan 63A"
+      },
+      {
+        kategori: "Pekerja Asing & Penginapan",
+        seksyen: "Seksyen 60K(1) Akta Kerja 1955",
+        perihal: "Menggajikan pekerja asing tanpa kelulusan terlebih dahulu daripada Ketua Pengarah Tenaga Kerja.",
+        kataKunci: "pekerja asing permit kelulusan 60K"
+      },
+      {
+        kategori: "Pekerja Asing & Penginapan",
+        seksyen: "Seksyen 24D Akta Standard Minimum Perumahan, Penginapan dan Kemudahan Pekerja 1990 (Akta 446)",
+        perihal: "Menyediakan penginapan pekerja tanpa Perakuan Penginapan daripada Ketua Pengarah Tenaga Kerja.",
+        kataKunci: "penginapan asrama pekerja akta 446 perakuan"
+      }
+    ];
+
+    function bukaModalKesalahanLain() {
+      document.getElementById("cariKesalahanKeyword").value = "";
+      document.getElementById("tapisKategoriKesalahan").value = "";
+      document.getElementById("inputSeksyenKesalahan").value = "";
+      document.getElementById("inputPerihalKesalahan").value = "";
+      tapisSenaraiKesalahan();
+      document.getElementById("modalKesalahanLain").style.display = "flex";
+      setTimeout(() => document.getElementById("cariKesalahanKeyword").focus(), 50);
+    }
+
+    function tapisSenaraiKesalahan() {
+      const kw = (document.getElementById("cariKesalahanKeyword").value || "").trim().toLowerCase();
+      const kat = document.getElementById("tapisKategoriKesalahan").value;
+      const box = document.getElementById("senaraiHasilCarianKesalahan");
+
+      const hasil = SENARAI_KESALAHAN_AKTA.filter((item) => {
+        const padanKat = !kat || item.kategori === kat;
+        const padanKw =
+          !kw ||
+          item.seksyen.toLowerCase().includes(kw) ||
+          item.perihal.toLowerCase().includes(kw) ||
+          item.kataKunci.toLowerCase().includes(kw) ||
+          item.kategori.toLowerCase().includes(kw);
+        return padanKat && padanKw;
+      });
+
+      if (hasil.length === 0) {
+        box.innerHTML =
+          '<div style="padding: 12px; text-align: center; font-size: 12.5px; color: #64748b; font-style: italic;">Tiada padanan ditemui. Klik "Lain-lain (Input Manual)" di atas untuk menaip sendiri.</div>';
+        return;
+      }
+
+      box.innerHTML = hasil
+        .map((item) => {
+          const idxAsal = SENARAI_KESALAHAN_AKTA.indexOf(item);
+          return `
+            <div
+              onclick="pilihItemKesalahan(${idxAsal})"
+              style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer; border-radius: 6px; transition: background-color 0.15s;"
+              onmouseover="this.style.backgroundColor='#dbeafe';"
+              onmouseout="this.style.backgroundColor='transparent';"
+            >
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <span style="font-weight: 700; font-size: 12.5px; color: #1e40af;">${item.seksyen}</span>
+                <span style="font-size: 10.5px; background: #e2e8f0; color: #334155; padding: 1px 7px; border-radius: 999px;">${item.kategori}</span>
+              </div>
+              <div style="font-size: 12px; color: #334155; margin-top: 2px; line-height: 1.35;">${item.perihal}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function pilihItemKesalahan(idxAsal) {
+      const item = SENARAI_KESALAHAN_AKTA[idxAsal];
+      if (!item) return;
+      document.getElementById("inputSeksyenKesalahan").value = item.seksyen;
+      document.getElementById("inputPerihalKesalahan").value = item.perihal;
+      document.getElementById("inputPerihalKesalahan").focus();
+    }
+
+    function pilihKesalahanManual() {
+      document.getElementById("inputSeksyenKesalahan").value = "";
+      document.getElementById("inputPerihalKesalahan").value = "";
+      document.getElementById("inputSeksyenKesalahan").focus();
+    }
+
+    function simpanKesalahanLain() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+
+      const seksyen = document.getElementById("inputSeksyenKesalahan").value.trim();
+      const perihal = document.getElementById("inputPerihalKesalahan").value.trim();
+
+      if (!seksyen || !perihal) {
+        alert("Sila lengkapkan Peruntukan Seksyen / Akta dan Perihal Kesalahan sebelum menyimpan.");
+        return;
+      }
+
+      if (!Array.isArray(rekod.kesalahanLain)) rekod.kesalahanLain = [];
+      rekod.kesalahanLain.push({ seksyen, perihal });
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalKesalahanLain").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function simpanInlineKesalahanLain(idxItem, field, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !Array.isArray(rekod.kesalahanLain) || !rekod.kesalahanLain[idxItem]) return;
+      rekod.kesalahanLain[idxItem][field] = el.textContent.trim();
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+    }
+
+    function hapusKesalahanLain(idxItem) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !Array.isArray(rekod.kesalahanLain)) return;
+      if (confirm("Padam rekod kesalahan ini?")) {
+        rekod.kesalahanLain.splice(idxItem, 1);
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        bukaPaparanLaporan(indexLaporanSemasa);
+      }
+    }
+
     function bukaModalTambahTemuduga() {
       const now = new Date();
       const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -5339,10 +5718,25 @@ Portal rasmi : jtksm.mohr.gov.my
           <div style="font-weight: bold; font-size: 10.5pt; margin-top: 14px; margin-bottom: 6px;">3.0 &nbsp;&nbsp; <u>KESALAHAN-KESALAHAN LAIN YANG DIKESAN</u></div>
           <div contenteditable="true" spellcheck="false" style="outline: none; margin-left: 34px; margin-bottom: 14px;" title="Klik untuk edit bahagian ini">
             <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">3.1</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">-Tiada- (Klik di sini untuk menaip sekiranya terdapat kesalahan lain yang dikesan).</td>
-              </tr>
+              ${
+                Array.isArray(rekod.kesalahanLain) && rekod.kesalahanLain.length > 0
+                  ? rekod.kesalahanLain
+                      .map(
+                        (k, idx) => `
+                        <tr>
+                          <td style="width: 34px; vertical-align: top; padding: 3px 0;">3.${idx + 1}</td>
+                          <td style="vertical-align: top; padding: 3px 0; text-align: justify;"><strong>${k.seksyen}</strong> – ${k.perihal}</td>
+                        </tr>
+                      `
+                      )
+                      .join("")
+                  : `
+                    <tr>
+                      <td style="width: 34px; vertical-align: top; padding: 3px 0;">3.1</td>
+                      <td style="vertical-align: top; padding: 3px 0; text-align: justify;">-Tiada-</td>
+                    </tr>
+                  `
+              }
             </table>
           </div>
 
