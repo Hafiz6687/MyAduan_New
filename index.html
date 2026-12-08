@@ -4023,29 +4023,16 @@ Portal rasmi : jtksm.mohr.gov.my
         ];
       }
       if (!Array.isArray(rekod.senaraiKesimpulan)) {
-        const autoKesimpulan = [];
-        const langgarList = [];
-        const tiadaLanggarList = [];
-        const senaraiAduanSemak = isTelekerja
-          ? [{ statusAduan: d.tkStatusUlasanTuntutan || "" }]
-          : Array.isArray(d.senaraiAduan)
-          ? d.senaraiAduan
-          : [];
-
-        senaraiAduanSemak.forEach((item, idx) => {
-          const kod = `2.${idx + 1}`;
-          if (item.statusAduan === "Perlanggaran dikesan.") langgarList.push(kod);
-          else if (item.statusAduan === "Tiada perlanggaran dikesan.") tiadaLanggarList.push(kod);
-        });
-
-        if (langgarList.length > 0) {
-          autoKesimpulan.push(`Pelanggaran dikesan ke atas aduan ${langgarList.join(", ")}.`);
-        }
-        if (tiadaLanggarList.length > 0) {
-          autoKesimpulan.push(`Tiada pelanggaran dikesan ke atas aduan ${tiadaLanggarList.join(", ")}.`);
-        }
-        rekod.senaraiKesimpulan = autoKesimpulan;
+        rekod.senaraiKesimpulan = [];
       }
+      // Bersihkan entri auto lama jika pernah tersimpan dalam senarai manual
+      rekod.senaraiKesimpulan = rekod.senaraiKesimpulan.filter(
+        (teks) =>
+          !/^(Pelanggaran dikesan ke atas aduan|Tiada pelanggaran dikesan ke atas aduan)\s+2\./i.test(
+            (teks || "").trim()
+          )
+      );
+      const senaraiKesimpulanAuto = janaKesimpulanAutomatikDariAduan(rekod);
 
       const mk = rekod.metaKes;
       const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
@@ -4330,33 +4317,51 @@ Portal rasmi : jtksm.mohr.gov.my
               .join("")
           : '<tr><td colspan="3" class="empty-row">Tiada cadangan direkodkan. Klik "+ Cadangan" untuk menambah.</td></tr>';
 
-      // Jadual Kesimpulan
+      // Jadual Kesimpulan (Auto-Kesimpulan dari Ulasan Aduan di atas + Kesimpulan Tambahan di bawah)
+      const jumlahAutoKesimpulan = senaraiKesimpulanAuto.length;
+      const barisAutoKesimpulanHTML = senaraiKesimpulanAuto
+        .map(
+          (teksAuto, i) => `
+          <tr style="background-color: #f8fafc;">
+            <td style="text-align: center; width: 45px; font-weight: 600;">${i + 1}</td>
+            <td>
+              <div style="font-weight: 600; color: #1e293b;">${teksAuto}</div>
+              <div style="font-size: 11px; color: #2563eb; margin-top: 2px;">⚡ Dijana automatik daripada Status Aduan</div>
+            </td>
+            <td style="text-align: center; width: 65px; color: #94a3b8; font-size: 11.5px;">Auto</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      const barisManualKesimpulanHTML = rekod.senaraiKesimpulan
+        .map(
+          (teks, i) => `
+          <tr>
+            <td style="text-align: center; width: 45px;">${jumlahAutoKesimpulan + i + 1}</td>
+            <td>
+              <div
+                contenteditable="true"
+                spellcheck="false"
+                style="outline: none; padding: 3px 6px; margin: -3px -6px; border-radius: 5px; cursor: text;"
+                onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineCadanganKesimpulan('kesimpulan', ${i}, this);"
+                oninput="simpanInlineCadanganKesimpulan('kesimpulan', ${i}, this);"
+                title="Klik untuk edit Kesimpulan"
+              >${teks}</div>
+            </td>
+            <td style="text-align: center; width: 65px;">
+              <button type="button" class="btn-sm-del" onclick="hapusCadanganKesimpulan('kesimpulan', ${i})" title="Hapus">🗑️</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+
       const kesimpulanRowsHTML =
-        rekod.senaraiKesimpulan.length > 0
-          ? rekod.senaraiKesimpulan
-              .map(
-                (teks, i) => `
-                <tr>
-                  <td style="text-align: center; width: 45px;">${i + 1}</td>
-                  <td>
-                    <div
-                      contenteditable="true"
-                      spellcheck="false"
-                      style="outline: none; padding: 3px 6px; margin: -3px -6px; border-radius: 5px; cursor: text;"
-                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
-                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineCadanganKesimpulan('kesimpulan', ${i}, this);"
-                      oninput="simpanInlineCadanganKesimpulan('kesimpulan', ${i}, this);"
-                      title="Klik untuk edit Kesimpulan"
-                    >${teks}</div>
-                  </td>
-                  <td style="text-align: center; width: 65px;">
-                    <button type="button" class="btn-sm-del" onclick="hapusCadanganKesimpulan('kesimpulan', ${i})" title="Hapus">🗑️</button>
-                  </td>
-                </tr>
-              `
-              )
-              .join("")
-          : '<tr><td colspan="3" class="empty-row">Tiada kesimpulan direkodkan. Klik "+ Kesimpulan" untuk menambah.</td></tr>';
+        barisAutoKesimpulanHTML || barisManualKesimpulanHTML
+          ? barisAutoKesimpulanHTML + barisManualKesimpulanHTML
+          : '<tr><td colspan="3" class="empty-row">Tiada kesimpulan direkodkan. Pilih status pada "💬 Ulasan" atau klik "+ Kesimpulan" untuk menambah.</td></tr>';
 
       document.getElementById("view-pengurusan-aduan").style.display = "none";
       const viewLaporan = document.getElementById("view-laporan-aduan");
@@ -8093,6 +8098,42 @@ Portal rasmi : jtksm.mohr.gov.my
         .replace(/\bBinti\b/g, "binti");
     }
 
+    function formatSenaraiKodAduan(senaraiKod) {
+      if (senaraiKod.length === 0) return "";
+      if (senaraiKod.length === 1) return senaraiKod[0];
+      if (senaraiKod.length === 2) return `${senaraiKod[0]} dan ${senaraiKod[1]}`;
+      return `${senaraiKod.slice(0, -1).join(", ")} dan ${senaraiKod[senaraiKod.length - 1]}`;
+    }
+
+    function janaKesimpulanAutomatikDariAduan(rekod) {
+      if (!rekod) return [];
+      const d = rekod.dataMentah || {};
+      const isTelekerja = d.modBorang === "TELEKERJA";
+      const senaraiAduanSemak = isTelekerja
+        ? [{ statusAduan: d.tkStatusUlasanTuntutan || "" }]
+        : Array.isArray(d.senaraiAduan)
+        ? d.senaraiAduan
+        : [];
+
+      const langgarList = [];
+      const tiadaLanggarList = [];
+
+      senaraiAduanSemak.forEach((item, idx) => {
+        const kod = `2.${idx + 1}`;
+        if (item.statusAduan === "Perlanggaran dikesan.") langgarList.push(kod);
+        else if (item.statusAduan === "Tiada perlanggaran dikesan.") tiadaLanggarList.push(kod);
+      });
+
+      const hasilAuto = [];
+      if (langgarList.length > 0) {
+        hasilAuto.push(`Pelanggaran dikesan ke atas aduan ${formatSenaraiKodAduan(langgarList)}.`);
+      }
+      if (tiadaLanggarList.length > 0) {
+        hasilAuto.push(`Tiada pelanggaran dikesan ke atas aduan ${formatSenaraiKodAduan(tiadaLanggarList)}.`);
+      }
+      return hasilAuto;
+    }
+
     function janaPreviewLaporanSiasatan() {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
@@ -8311,46 +8352,36 @@ Portal rasmi : jtksm.mohr.gov.my
             </tr>
           `;
 
-      // Bina senarai 5.0 KESIMPULAN daripada kad Kesimpulan (atau auto-jana jika belum ada)
-      let kesimpulanHTML = "";
-      if (Array.isArray(rekod.senaraiKesimpulan) && rekod.senaraiKesimpulan.length > 0) {
-        kesimpulanHTML = rekod.senaraiKesimpulan
-          .map(
-            (teks, idx) => `
-            <tr>
-              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${idx + 1}</td>
-              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${teks}</td>
-            </tr>
-          `
+      // Bina senarai 5.0 KESIMPULAN (Auto dari status aduan di atas + tambahan dari kad Kesimpulan)
+      const autoKesimpulanLaporan = janaKesimpulanAutomatikDariAduan(rekod);
+      const manualKesimpulanLaporan = Array.isArray(rekod.senaraiKesimpulan)
+        ? rekod.senaraiKesimpulan.filter(
+            (teks) =>
+              !/^(Pelanggaran dikesan ke atas aduan|Tiada pelanggaran dikesan ke atas aduan)\s+2\./i.test(
+                (teks || "").trim()
+              )
           )
-          .join("");
-      } else {
-        let bilKesimpulan = 1;
-        if (nomborLanggar.length > 0) {
-          kesimpulanHTML += `
-            <tr>
-              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${bilKesimpulan++}</td>
-              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Pelanggaran dikesan ke atas aduan ${nomborLanggar.join(", ")}.</td>
-            </tr>
-          `;
-        }
-        if (nomborTiadaLanggar.length > 0) {
-          kesimpulanHTML += `
-            <tr>
-              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${bilKesimpulan++}</td>
-              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Tiada pelanggaran dikesan ke atas aduan ${nomborTiadaLanggar.join(", ")}.</td>
-            </tr>
-          `;
-        }
-        if (!kesimpulanHTML) {
-          kesimpulanHTML = `
+        : [];
+      const gabunganKesimpulanLaporan = [...autoKesimpulanLaporan, ...manualKesimpulanLaporan];
+
+      const kesimpulanHTML =
+        gabunganKesimpulanLaporan.length > 0
+          ? gabunganKesimpulanLaporan
+              .map(
+                (teks, idx) => `
+                <tr>
+                  <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${idx + 1}</td>
+                  <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${teks}</td>
+                </tr>
+              `
+              )
+              .join("")
+          : `
             <tr>
               <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.1</td>
               <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Siasatan telah dijalankan ke atas aduan yang diterima.</td>
             </tr>
           `;
-        }
-      }
 
       const namaPegawaiPenyiasat = toTitleCaseNama(mk.pegawaiPenyiasat || "Mohamad Hafiz bin Abu Bakar");
       const tarikhSiasatanPenuh = formatTarikhPenuhMY(mk.tarikhSiasatan);
