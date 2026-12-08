@@ -2293,9 +2293,70 @@ Portal rasmi : jtksm.mohr.gov.my
         ></textarea>
       </div>
 
+      <!-- MODAL TAMBAH CADANGAN SIASATAN -->
+  <div class="modal-backdrop" id="modalCadanganKes">
+    <div class="modal-dialog" style="max-width: 580px;">
+      <div class="modal-header">📌 Tambah Cadangan Siasatan</div>
+
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Cadangan Standard (Pilihan Pantas)</label>
+        <select id="pilihTemplateCadangan" class="form-control" onchange="isiTemplateCadangan()">
+          <option value="">-- Pilih cadangan standard atau taip sendiri di bawah --</option>
+          <option value="Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.">Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.</option>
+          <option value="Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan supaya mematuhi peruntukan undang-undang buruh.">Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan.</option>
+          <option value="Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.">Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.</option>
+          <option value="Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.">Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.</option>
+          <option value="Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh di bawah Seksyen 69 Akta Kerja 1955.">Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh (Seksyen 69).</option>
+          <option value="Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup.">Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup.</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Cadangan <span class="req">*</span></label>
+        <textarea
+          id="inputButiranCadangan"
+          rows="3"
+          class="form-control"
+          placeholder="Taip atau ubah suai butiran cadangan siasatan di sini..."
+        ></textarea>
+      </div>
+
       <div class="modal-footer">
-        <button type="button" class="btn-cancel" onclick="document.getElementById('modalKesalahanLain').style.display='none'">Batal</button>
-        <button type="button" class="btn-success" onclick="simpanKesalahanLain()">✔ Simpan Kesalahan</button>
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalCadanganKes').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanCadanganKes()">✔ Simpan Cadangan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH KESIMPULAN SIASATAN -->
+  <div class="modal-backdrop" id="modalKesimpulanKes">
+    <div class="modal-dialog" style="max-width: 580px;">
+      <div class="modal-header">📋 Tambah Kesimpulan Siasatan</div>
+
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Rumusan Standard (Pilihan Pantas)</label>
+        <select id="pilihTemplateKesimpulan" class="form-control" onchange="isiTemplateKesimpulan()">
+          <option value="">-- Pilih rumusan standard atau taip sendiri di bawah --</option>
+          <option value="Pelanggaran dikesan ke atas aduan yang difailkan dan tindakan penguatkuasaan wajar diambil.">Pelanggaran dikesan ke atas aduan yang difailkan.</option>
+          <option value="Tiada pelanggaran dikesan ke atas aduan yang difailkan.">Tiada pelanggaran dikesan ke atas aduan yang difailkan.</option>
+          <option value="Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.">Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.</option>
+          <option value="Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang.">Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang.</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Kesimpulan <span class="req">*</span></label>
+        <textarea
+          id="inputButiranKesimpulan"
+          rows="3"
+          class="form-control"
+          placeholder="Taip atau ubah suai butiran kesimpulan siasatan di sini..."
+        ></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalKesimpulanKes').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanKesimpulanKes()">✔ Simpan Kesimpulan</button>
       </div>
     </div>
   </div>
@@ -3834,6 +3895,36 @@ Portal rasmi : jtksm.mohr.gov.my
       if (!Array.isArray(rekod.kesalahanLain)) {
         rekod.kesalahanLain = [];
       }
+      if (!Array.isArray(rekod.senaraiCadangan)) {
+        rekod.senaraiCadangan = [
+          "Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.",
+          "Pemantauan lanjut ke atas pematuhan majikan (jika berkaitan)."
+        ];
+      }
+      if (!Array.isArray(rekod.senaraiKesimpulan)) {
+        const autoKesimpulan = [];
+        const langgarList = [];
+        const tiadaLanggarList = [];
+        const senaraiAduanSemak = isTelekerja
+          ? [{ statusAduan: d.tkStatusUlasanTuntutan || "" }]
+          : Array.isArray(d.senaraiAduan)
+          ? d.senaraiAduan
+          : [];
+
+        senaraiAduanSemak.forEach((item, idx) => {
+          const kod = `2.${idx + 1}`;
+          if (item.statusAduan === "Perlanggaran dikesan.") langgarList.push(kod);
+          else if (item.statusAduan === "Tiada perlanggaran dikesan.") tiadaLanggarList.push(kod);
+        });
+
+        if (langgarList.length > 0) {
+          autoKesimpulan.push(`Pelanggaran dikesan ke atas aduan ${langgarList.join(", ")}.`);
+        }
+        if (tiadaLanggarList.length > 0) {
+          autoKesimpulan.push(`Tiada pelanggaran dikesan ke atas aduan ${tiadaLanggarList.join(", ")}.`);
+        }
+        rekod.senaraiKesimpulan = autoKesimpulan;
+      }
 
       const mk = rekod.metaKes;
       const statusSemasa = rekod.statusSiasatan || "Baru Diterima";
@@ -4090,8 +4181,61 @@ Portal rasmi : jtksm.mohr.gov.my
               .join("")
           : '<tr><td colspan="5" class="empty-row">Tiada sejarah tindakan direkodkan.</td></tr>';
 
-      previewTitle.textContent = "LAPORAN ADUAN";
-      previewDetail.textContent = `No. Rujukan: ${rekod.noRujukan} | Pengadu: ${rekod.namaPengadu}`;
+      // Jadual Cadangan
+      const cadanganRowsHTML =
+        rekod.senaraiCadangan.length > 0
+          ? rekod.senaraiCadangan
+              .map(
+                (teks, i) => `
+                <tr>
+                  <td style="text-align: center; width: 45px;">${i + 1}</td>
+                  <td>
+                    <div
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="outline: none; padding: 3px 6px; margin: -3px -6px; border-radius: 5px; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineCadanganKesimpulan('cadangan', ${i}, this);"
+                      oninput="simpanInlineCadanganKesimpulan('cadangan', ${i}, this);"
+                      title="Klik untuk edit Cadangan"
+                    >${teks}</div>
+                  </td>
+                  <td style="text-align: center; width: 65px;">
+                    <button type="button" class="btn-sm-del" onclick="hapusCadanganKesimpulan('cadangan', ${i})" title="Hapus">🗑️</button>
+                  </td>
+                </tr>
+              `
+              )
+              .join("")
+          : '<tr><td colspan="3" class="empty-row">Tiada cadangan direkodkan. Klik "+ Cadangan" untuk menambah.</td></tr>';
+
+      // Jadual Kesimpulan
+      const kesimpulanRowsHTML =
+        rekod.senaraiKesimpulan.length > 0
+          ? rekod.senaraiKesimpulan
+              .map(
+                (teks, i) => `
+                <tr>
+                  <td style="text-align: center; width: 45px;">${i + 1}</td>
+                  <td>
+                    <div
+                      contenteditable="true"
+                      spellcheck="false"
+                      style="outline: none; padding: 3px 6px; margin: -3px -6px; border-radius: 5px; cursor: text;"
+                      onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+                      onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineCadanganKesimpulan('kesimpulan', ${i}, this);"
+                      oninput="simpanInlineCadanganKesimpulan('kesimpulan', ${i}, this);"
+                      title="Klik untuk edit Kesimpulan"
+                    >${teks}</div>
+                  </td>
+                  <td style="text-align: center; width: 65px;">
+                    <button type="button" class="btn-sm-del" onclick="hapusCadanganKesimpulan('kesimpulan', ${i})" title="Hapus">🗑️</button>
+                  </td>
+                </tr>
+              `
+              )
+              .join("")
+          : '<tr><td colspan="3" class="empty-row">Tiada kesimpulan direkodkan. Klik "+ Kesimpulan" untuk menambah.</td></tr>';
 
       document.getElementById("view-pengurusan-aduan").style.display = "none";
       const viewLaporan = document.getElementById("view-laporan-aduan");
@@ -4642,6 +4786,53 @@ Portal rasmi : jtksm.mohr.gov.my
                   } Orang</div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4B. CADANGAN & KESIMPULAN (2 KAD BERSEBELAHAN) -->
+        <div class="form-grid-2" style="margin-top: 18px; margin-bottom: 0;">
+          <!-- KAD KIRI: CADANGAN -->
+          <div class="laporan-section-card" style="margin-top: 0;">
+            <div class="laporan-section-header">
+              <div class="laporan-section-title">Cadangan</div>
+              <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="bukaModalCadanganKes()">+ Cadangan</button>
+            </div>
+            <div class="laporan-section-body">
+              <table class="aduan-table" style="margin-top: 0;">
+                <thead>
+                  <tr>
+                    <th style="width: 45px; text-align: center;">Bil.</th>
+                    <th>Butiran Cadangan</th>
+                    <th style="width: 65px; text-align: center;">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${cadanganRowsHTML}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- KAD KANAN: KESIMPULAN -->
+          <div class="laporan-section-card" style="margin-top: 0;">
+            <div class="laporan-section-header">
+              <div class="laporan-section-title">Kesimpulan</div>
+              <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="bukaModalKesimpulanKes()">+ Kesimpulan</button>
+            </div>
+            <div class="laporan-section-body">
+              <table class="aduan-table" style="margin-top: 0;">
+                <thead>
+                  <tr>
+                    <th style="width: 45px; text-align: center;">Bil.</th>
+                    <th>Butiran Kesimpulan</th>
+                    <th style="width: 65px; text-align: center;">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${kesimpulanRowsHTML}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -7064,6 +7255,89 @@ Portal rasmi : jtksm.mohr.gov.my
       }
     }
 
+    // =========================================================================
+    // FUNGSI PENGURUSAN KAD CADANGAN & KESIMPULAN SIASATAN
+    // =========================================================================
+    function bukaModalCadanganKes() {
+      document.getElementById("pilihTemplateCadangan").value = "";
+      document.getElementById("inputButiranCadangan").value = "";
+      document.getElementById("modalCadanganKes").style.display = "flex";
+      setTimeout(() => document.getElementById("inputButiranCadangan").focus(), 50);
+    }
+
+    function isiTemplateCadangan() {
+      const val = document.getElementById("pilihTemplateCadangan").value;
+      if (val) {
+        document.getElementById("inputButiranCadangan").value = val;
+      }
+    }
+
+    function simpanCadanganKes() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      const teks = document.getElementById("inputButiranCadangan").value.trim();
+      if (!teks) {
+        alert("Sila masukkan atau pilih Butiran Cadangan sebelum menyimpan.");
+        return;
+      }
+      if (!Array.isArray(rekod.senaraiCadangan)) rekod.senaraiCadangan = [];
+      rekod.senaraiCadangan.push(teks);
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalCadanganKes").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function bukaModalKesimpulanKes() {
+      document.getElementById("pilihTemplateKesimpulan").value = "";
+      document.getElementById("inputButiranKesimpulan").value = "";
+      document.getElementById("modalKesimpulanKes").style.display = "flex";
+      setTimeout(() => document.getElementById("inputButiranKesimpulan").focus(), 50);
+    }
+
+    function isiTemplateKesimpulan() {
+      const val = document.getElementById("pilihTemplateKesimpulan").value;
+      if (val) {
+        document.getElementById("inputButiranKesimpulan").value = val;
+      }
+    }
+
+    function simpanKesimpulanKes() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      const teks = document.getElementById("inputButiranKesimpulan").value.trim();
+      if (!teks) {
+        alert("Sila masukkan atau pilih Butiran Kesimpulan sebelum menyimpan.");
+        return;
+      }
+      if (!Array.isArray(rekod.senaraiKesimpulan)) rekod.senaraiKesimpulan = [];
+      rekod.senaraiKesimpulan.push(teks);
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      document.getElementById("modalKesimpulanKes").style.display = "none";
+      bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function simpanInlineCadanganKesimpulan(jenis, idxItem, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      const senarai = jenis === "cadangan" ? rekod.senaraiCadangan : rekod.senaraiKesimpulan;
+      if (Array.isArray(senarai) && senarai[idxItem] !== undefined) {
+        senarai[idxItem] = el.textContent.trim();
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      }
+    }
+
+    function hapusCadanganKesimpulan(jenis, idxItem) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      const senarai = jenis === "cadangan" ? rekod.senaraiCadangan : rekod.senaraiKesimpulan;
+      if (!Array.isArray(senarai)) return;
+      if (confirm(`Padam rekod ${jenis} ini?`)) {
+        senarai.splice(idxItem, 1);
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        bukaPaparanLaporan(indexLaporanSemasa);
+      }
+    }
+
     function bukaModalTambahTemuduga() {
       const now = new Date();
       const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -7400,32 +7674,66 @@ Portal rasmi : jtksm.mohr.gov.my
               .join("")
           : `<p style="margin-left: 38px;">Tiada butiran aduan direkodkan.</p>`;
 
-      // Bina ayat kesimpulan automatik
+      // Bina senarai 4.0 CADANGAN daripada kad Cadangan
+      const senaraiCadanganLaporan = Array.isArray(rekod.senaraiCadangan) ? rekod.senaraiCadangan : [];
+      const cadanganLaporanHTML =
+        senaraiCadanganLaporan.length > 0
+          ? senaraiCadanganLaporan
+              .map(
+                (teks, idx) => `
+                <tr>
+                  <td style="width: 34px; vertical-align: top; padding: 3px 0;">4.${idx + 1}</td>
+                  <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${teks}</td>
+                </tr>
+              `
+              )
+              .join("")
+          : `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">4.1</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">-Tiada-</td>
+            </tr>
+          `;
+
+      // Bina senarai 5.0 KESIMPULAN daripada kad Kesimpulan (atau auto-jana jika belum ada)
       let kesimpulanHTML = "";
-      let bilKesimpulan = 1;
-      if (nomborLanggar.length > 0) {
-        kesimpulanHTML += `
-          <tr>
-            <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${bilKesimpulan++}</td>
-            <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Pelanggaran dikesan ke atas aduan ${nomborLanggar.join(", ")}.</td>
-          </tr>
-        `;
-      }
-      if (nomborTiadaLanggar.length > 0) {
-        kesimpulanHTML += `
-          <tr>
-            <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${bilKesimpulan++}</td>
-            <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Tiada pelanggaran dikesan ke atas aduan ${nomborTiadaLanggar.join(", ")}.</td>
-          </tr>
-        `;
-      }
-      if (!kesimpulanHTML) {
-        kesimpulanHTML = `
-          <tr>
-            <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.1</td>
-            <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Siasatan telah dijalankan ke atas aduan yang diterima.</td>
-          </tr>
-        `;
+      if (Array.isArray(rekod.senaraiKesimpulan) && rekod.senaraiKesimpulan.length > 0) {
+        kesimpulanHTML = rekod.senaraiKesimpulan
+          .map(
+            (teks, idx) => `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${idx + 1}</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${teks}</td>
+            </tr>
+          `
+          )
+          .join("");
+      } else {
+        let bilKesimpulan = 1;
+        if (nomborLanggar.length > 0) {
+          kesimpulanHTML += `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${bilKesimpulan++}</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Pelanggaran dikesan ke atas aduan ${nomborLanggar.join(", ")}.</td>
+            </tr>
+          `;
+        }
+        if (nomborTiadaLanggar.length > 0) {
+          kesimpulanHTML += `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.${bilKesimpulan++}</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Tiada pelanggaran dikesan ke atas aduan ${nomborTiadaLanggar.join(", ")}.</td>
+            </tr>
+          `;
+        }
+        if (!kesimpulanHTML) {
+          kesimpulanHTML = `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.1</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Siasatan telah dijalankan ke atas aduan yang diterima.</td>
+            </tr>
+          `;
+        }
       }
 
       const namaPegawaiPenyiasat = toTitleCaseNama(mk.pegawaiPenyiasat || "Mohamad Hafiz bin Abu Bakar");
@@ -7611,14 +7919,7 @@ Portal rasmi : jtksm.mohr.gov.my
           <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 6px;">4.0 &nbsp;&nbsp; <u>CADANGAN</u></div>
           <div contenteditable="true" spellcheck="false" style="outline: none; margin-left: 34px; margin-bottom: 14px;" title="Klik untuk edit bahagian ini">
             <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">4.1</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.</td>
-              </tr>
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">4.2</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Pemantauan lanjut ke atas pematuhan majikan (jika berkaitan).</td>
-              </tr>
+              ${cadanganLaporanHTML}
             </table>
           </div>
 
