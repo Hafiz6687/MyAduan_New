@@ -945,13 +945,15 @@
     }
 
     /* Gaya Drag & Drop Susunan Bahagian Laporan Aduan */
-    .laporan-draggable-item {
-      margin-top: 18px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    #kandunganLaporanKes {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .laporan-draggable-item:first-child {
+    .laporan-draggable-item {
       margin-top: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
     .laporan-draggable-item > .laporan-section-card,
