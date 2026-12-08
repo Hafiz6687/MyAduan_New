@@ -4831,8 +4831,15 @@ Portal rasmi : jtksm.mohr.gov.my
 
     function autoResizeTextareaUlasan(el) {
       if (!el) return;
+      const maxTinggi = 130; // Had tinggi maksimum sebelum bar skrol aktif (~5 baris)
       el.style.height = "auto";
-      el.style.height = Math.max(38, el.scrollHeight) + "px";
+      if (el.scrollHeight > maxTinggi) {
+        el.style.height = maxTinggi + "px";
+        el.style.overflowY = "auto";
+      } else {
+        el.style.height = Math.max(38, el.scrollHeight) + "px";
+        el.style.overflowY = "hidden";
+      }
     }
 
     function tambahMedanUlasanTuntutan(nilaiAwal = "", bolehPadam = true) {
@@ -4850,10 +4857,11 @@ Portal rasmi : jtksm.mohr.gov.my
       ta.placeholder = "Masukkan ulasan...";
       ta.value = nilaiAwal;
       ta.style.minHeight = "38px";
+      ta.style.maxHeight = "130px";
       ta.style.height = "38px";
-      ta.style.resize = "none";
-      ta.style.overflow = "hidden";
-      ta.style.lineHeight = "1.4";
+      ta.style.resize = "vertical";
+      ta.style.overflowY = "auto";
+      ta.style.lineHeight = "1.45";
       ta.addEventListener("input", function () {
         autoResizeTextareaUlasan(this);
       });
