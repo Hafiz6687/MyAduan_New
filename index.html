@@ -2306,25 +2306,26 @@ Portal rasmi : jtksm.mohr.gov.my
       <div class="modal-header">📌 Tambah Cadangan Siasatan</div>
 
       <div style="margin-bottom: 12px;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Cadangan Standard (Pilihan Pantas)</label>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Cadangan Standard (Pilihan Pantas) <span class="req">*</span></label>
         <select id="pilihTemplateCadangan" class="form-control" onchange="isiTemplateCadangan()">
-          <option value="">-- Pilih cadangan standard atau taip sendiri di bawah --</option>
+          <option value="">-- Sila Pilih Cadangan --</option>
           <option value="Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.">Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.</option>
           <option value="Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan supaya mematuhi peruntukan undang-undang buruh.">Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan.</option>
           <option value="Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.">Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.</option>
           <option value="Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.">Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.</option>
           <option value="Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh di bawah Seksyen 69 Akta Kerja 1955.">Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh (Seksyen 69).</option>
           <option value="Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup.">Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup.</option>
+          <option value="Lain-lain">Lain-lain</option>
         </select>
       </div>
 
-      <div>
+      <div id="ruanganManualCadangan" style="display: none;">
         <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Cadangan <span class="req">*</span></label>
         <textarea
           id="inputButiranCadangan"
           rows="3"
           class="form-control"
-          placeholder="Taip atau ubah suai butiran cadangan siasatan di sini..."
+          placeholder="Masukkan butiran cadangan siasatan secara manual di sini..."
         ></textarea>
       </div>
 
@@ -2341,23 +2342,24 @@ Portal rasmi : jtksm.mohr.gov.my
       <div class="modal-header">📋 Tambah Kesimpulan Siasatan</div>
 
       <div style="margin-bottom: 12px;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Rumusan Standard (Pilihan Pantas)</label>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Rumusan Standard (Pilihan Pantas) <span class="req">*</span></label>
         <select id="pilihTemplateKesimpulan" class="form-control" onchange="isiTemplateKesimpulan()">
-          <option value="">-- Pilih rumusan standard atau taip sendiri di bawah --</option>
+          <option value="">-- Sila Pilih Kesimpulan --</option>
           <option value="Pelanggaran dikesan ke atas aduan yang difailkan dan tindakan penguatkuasaan wajar diambil.">Pelanggaran dikesan ke atas aduan yang difailkan.</option>
           <option value="Tiada pelanggaran dikesan ke atas aduan yang difailkan.">Tiada pelanggaran dikesan ke atas aduan yang difailkan.</option>
           <option value="Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.">Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.</option>
           <option value="Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang.">Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang.</option>
+          <option value="Lain-lain">Lain-lain</option>
         </select>
       </div>
 
-      <div>
+      <div id="ruanganManualKesimpulan" style="display: none;">
         <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Kesimpulan <span class="req">*</span></label>
         <textarea
           id="inputButiranKesimpulan"
           rows="3"
           class="form-control"
-          placeholder="Taip atau ubah suai butiran kesimpulan siasatan di sini..."
+          placeholder="Masukkan butiran kesimpulan siasatan secara manual di sini..."
         ></textarea>
       </div>
 
@@ -7268,25 +7270,46 @@ Portal rasmi : jtksm.mohr.gov.my
     function bukaModalCadanganKes() {
       document.getElementById("pilihTemplateCadangan").value = "";
       document.getElementById("inputButiranCadangan").value = "";
+      document.getElementById("ruanganManualCadangan").style.display = "none";
       document.getElementById("modalCadanganKes").style.display = "flex";
-      setTimeout(() => document.getElementById("inputButiranCadangan").focus(), 50);
     }
 
     function isiTemplateCadangan() {
       const val = document.getElementById("pilihTemplateCadangan").value;
-      if (val) {
-        document.getElementById("inputButiranCadangan").value = val;
+      const boxManual = document.getElementById("ruanganManualCadangan");
+      const inpManual = document.getElementById("inputButiranCadangan");
+
+      if (val === "Lain-lain") {
+        boxManual.style.display = "block";
+        inpManual.value = "";
+        setTimeout(() => inpManual.focus(), 50);
+      } else {
+        boxManual.style.display = "none";
+        inpManual.value = val;
       }
     }
 
     function simpanCadanganKes() {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
-      const teks = document.getElementById("inputButiranCadangan").value.trim();
-      if (!teks) {
-        alert("Sila masukkan atau pilih Butiran Cadangan sebelum menyimpan.");
+
+      const pilihan = document.getElementById("pilihTemplateCadangan").value;
+      if (!pilihan) {
+        alert("Sila pilih Cadangan Standard atau pilih Lain-lain.");
         return;
       }
+
+      const teks =
+        pilihan === "Lain-lain"
+          ? document.getElementById("inputButiranCadangan").value.trim()
+          : pilihan.trim();
+
+      if (!teks) {
+        alert("Sila masukkan Butiran Cadangan di ruangan yang disediakan.");
+        document.getElementById("inputButiranCadangan").focus();
+        return;
+      }
+
       if (!Array.isArray(rekod.senaraiCadangan)) rekod.senaraiCadangan = [];
       rekod.senaraiCadangan.push(teks);
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
@@ -7297,25 +7320,46 @@ Portal rasmi : jtksm.mohr.gov.my
     function bukaModalKesimpulanKes() {
       document.getElementById("pilihTemplateKesimpulan").value = "";
       document.getElementById("inputButiranKesimpulan").value = "";
+      document.getElementById("ruanganManualKesimpulan").style.display = "none";
       document.getElementById("modalKesimpulanKes").style.display = "flex";
-      setTimeout(() => document.getElementById("inputButiranKesimpulan").focus(), 50);
     }
 
     function isiTemplateKesimpulan() {
       const val = document.getElementById("pilihTemplateKesimpulan").value;
-      if (val) {
-        document.getElementById("inputButiranKesimpulan").value = val;
+      const boxManual = document.getElementById("ruanganManualKesimpulan");
+      const inpManual = document.getElementById("inputButiranKesimpulan");
+
+      if (val === "Lain-lain") {
+        boxManual.style.display = "block";
+        inpManual.value = "";
+        setTimeout(() => inpManual.focus(), 50);
+      } else {
+        boxManual.style.display = "none";
+        inpManual.value = val;
       }
     }
 
     function simpanKesimpulanKes() {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
-      const teks = document.getElementById("inputButiranKesimpulan").value.trim();
-      if (!teks) {
-        alert("Sila masukkan atau pilih Butiran Kesimpulan sebelum menyimpan.");
+
+      const pilihan = document.getElementById("pilihTemplateKesimpulan").value;
+      if (!pilihan) {
+        alert("Sila pilih Rumusan Standard atau pilih Lain-lain.");
         return;
       }
+
+      const teks =
+        pilihan === "Lain-lain"
+          ? document.getElementById("inputButiranKesimpulan").value.trim()
+          : pilihan.trim();
+
+      if (!teks) {
+        alert("Sila masukkan Butiran Kesimpulan di ruangan yang disediakan.");
+        document.getElementById("inputButiranKesimpulan").focus();
+        return;
+      }
+
       if (!Array.isArray(rekod.senaraiKesimpulan)) rekod.senaraiKesimpulan = [];
       rekod.senaraiKesimpulan.push(teks);
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
