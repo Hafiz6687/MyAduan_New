@@ -2389,28 +2389,35 @@ Portal rasmi : jtksm.mohr.gov.my
 
   <!-- MODAL TAMBAH CADANGAN SIASATAN -->
   <div class="modal-backdrop" id="modalCadanganKes">
-    <div class="modal-dialog" style="max-width: 580px;">
+    <div class="modal-dialog" style="max-width: 600px;">
       <div class="modal-header">📌 Tambah Cadangan Siasatan</div>
 
-      <div style="margin-bottom: 12px;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Cadangan Standard (Pilihan Pantas) <span class="req">*</span></label>
-        <select id="pilihTemplateCadangan" class="form-control" onchange="isiTemplateCadangan()">
-          <option value="">-- Sila Pilih Cadangan --</option>
-          <option value="Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.">Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.</option>
-          <option value="Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan supaya mematuhi peruntukan undang-undang buruh.">Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan.</option>
-          <option value="Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.">Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.</option>
-          <option value="Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.">Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.</option>
-          <option value="Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh di bawah Seksyen 69 Akta Kerja 1955.">Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh (Seksyen 69).</option>
-          <option value="Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup.">Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup.</option>
-          <option value="Lain-lain">Lain-lain</option>
-        </select>
+      <!-- SENARAI PILIHAN BERGANDA CADANGAN STANDARD -->
+      <div style="margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569;">Tandakan (✓) satu atau lebih cadangan daripada senarai standard di bawah:</span>
+          <span
+            id="badgeCadanganDipilih"
+            style="font-size: 11.5px; font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 2px 9px; border-radius: 999px;"
+          >0 dipilih</span>
+        </div>
+        <div
+          id="senaraiPilihanCadangan"
+          style="max-height: 220px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 6px;"
+        ></div>
       </div>
 
-      <div id="ruanganManualCadangan" style="display: none;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Cadangan <span class="req">*</span></label>
+      <hr class="dashed-divider" style="margin: 12px 0;" />
+
+      <div style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px;">
+        Atau / Tambahan Input Manual:
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Cadangan</label>
         <textarea
           id="inputButiranCadangan"
-          rows="3"
+          rows="2"
           class="form-control"
           placeholder="Masukkan butiran cadangan siasatan secara manual di sini..."
         ></textarea>
@@ -2425,26 +2432,35 @@ Portal rasmi : jtksm.mohr.gov.my
 
   <!-- MODAL TAMBAH KESIMPULAN SIASATAN -->
   <div class="modal-backdrop" id="modalKesimpulanKes">
-    <div class="modal-dialog" style="max-width: 580px;">
+    <div class="modal-dialog" style="max-width: 600px;">
       <div class="modal-header">📋 Tambah Kesimpulan Siasatan</div>
 
-      <div style="margin-bottom: 12px;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pilih Rumusan Standard (Pilihan Pantas) <span class="req">*</span></label>
-        <select id="pilihTemplateKesimpulan" class="form-control" onchange="isiTemplateKesimpulan()">
-          <option value="">-- Sila Pilih Kesimpulan --</option>
-          <option value="Pelanggaran dikesan ke atas aduan yang difailkan dan tindakan penguatkuasaan wajar diambil.">Pelanggaran dikesan ke atas aduan yang difailkan.</option>
-          <option value="Tiada pelanggaran dikesan ke atas aduan yang difailkan.">Tiada pelanggaran dikesan ke atas aduan yang difailkan.</option>
-          <option value="Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.">Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.</option>
-          <option value="Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang.">Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang.</option>
-          <option value="Lain-lain">Lain-lain</option>
-        </select>
+      <!-- SENARAI PILIHAN BERGANDA KESIMPULAN STANDARD -->
+      <div style="margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-size: 12px; font-weight: 600; color: #475569;">Tandakan (✓) satu atau lebih rumusan daripada senarai standard di bawah:</span>
+          <span
+            id="badgeKesimpulanDipilih"
+            style="font-size: 11.5px; font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 2px 9px; border-radius: 999px;"
+          >0 dipilih</span>
+        </div>
+        <div
+          id="senaraiPilihanKesimpulan"
+          style="max-height: 220px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 6px;"
+        ></div>
       </div>
 
-      <div id="ruanganManualKesimpulan" style="display: none;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Kesimpulan <span class="req">*</span></label>
+      <hr class="dashed-divider" style="margin: 12px 0;" />
+
+      <div style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px;">
+        Atau / Tambahan Input Manual:
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Butiran Kesimpulan</label>
         <textarea
           id="inputButiranKesimpulan"
-          rows="3"
+          rows="2"
           class="form-control"
           placeholder="Masukkan butiran kesimpulan siasatan secara manual di sini..."
         ></textarea>
@@ -7640,103 +7656,277 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     // =========================================================================
-    // FUNGSI PENGURUSAN KAD CADANGAN & KESIMPULAN SIASATAN
+    // FUNGSI PENGURUSAN KAD CADANGAN & KESIMPULAN SIASATAN (PILIHAN BERGANDA)
     // =========================================================================
+    const SENARAI_TEMPLATE_CADANGAN = [
+      "Memaklumkan hasil siasatan kepada pengadu dan pihak majikan.",
+      "Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan supaya mematuhi peruntukan undang-undang buruh.",
+      "Menawarkan kompaun kepada pihak majikan di bawah peruntukan Akta yang berkaitan.",
+      "Membuka kertas siasatan bagi tujuan tindakan pendakwaan ke atas pihak majikan.",
+      "Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh di bawah Seksyen 69 Akta Kerja 1955.",
+      "Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup."
+    ];
+
+    const SENARAI_TEMPLATE_KESIMPULAN = [
+      "Pelanggaran dikesan ke atas aduan yang difailkan dan tindakan penguatkuasaan wajar diambil.",
+      "Tiada pelanggaran dikesan ke atas aduan yang difailkan.",
+      "Kesalahan-kesalahan lain turut dikesan semasa siasatan dijalankan.",
+      "Pihak majikan telah mengambil tindakan pembetulan dan mematuhi kehendak undang-undang."
+    ];
+
+    let indeksCadanganDipilih = new Set();
+    let indeksKesimpulanDipilih = new Set();
+
+    function dapatkanSetTeksSediaAda(jenis) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      const setSediaAda = new Set();
+      if (!rekod) return setSediaAda;
+      const senarai = jenis === "cadangan" ? rekod.senaraiCadangan : rekod.senaraiKesimpulan;
+      if (Array.isArray(senarai)) {
+        senarai.forEach((teks) => {
+          if (typeof teks === "string" && teks.trim() !== "") {
+            setSediaAda.add(teks.trim().toLowerCase());
+          }
+        });
+      }
+      return setSediaAda;
+    }
+
     function bukaModalCadanganKes() {
-      document.getElementById("pilihTemplateCadangan").value = "";
+      indeksCadanganDipilih.clear();
       document.getElementById("inputButiranCadangan").value = "";
-      document.getElementById("ruanganManualCadangan").style.display = "none";
+      kemaskiniBadgeCadanganDipilih();
+      renderSenaraiPilihanCadangan();
       document.getElementById("modalCadanganKes").style.display = "flex";
     }
 
-    function isiTemplateCadangan() {
-      const val = document.getElementById("pilihTemplateCadangan").value;
-      const boxManual = document.getElementById("ruanganManualCadangan");
-      const inpManual = document.getElementById("inputButiranCadangan");
-
-      if (val === "Lain-lain") {
-        boxManual.style.display = "block";
-        inpManual.value = "";
-        setTimeout(() => inpManual.focus(), 50);
-      } else {
-        boxManual.style.display = "none";
-        inpManual.value = val;
+    function kemaskiniBadgeCadanganDipilih() {
+      const badge = document.getElementById("badgeCadanganDipilih");
+      if (badge) {
+        badge.textContent = `${indeksCadanganDipilih.size} dipilih`;
       }
+    }
+
+    function togolPilihCadangan(idx) {
+      const teks = SENARAI_TEMPLATE_CADANGAN[idx];
+      if (!teks) return;
+
+      const setSediaAda = dapatkanSetTeksSediaAda("cadangan");
+      if (setSediaAda.has(teks.trim().toLowerCase())) return;
+
+      if (indeksCadanganDipilih.has(idx)) {
+        indeksCadanganDipilih.delete(idx);
+      } else {
+        indeksCadanganDipilih.add(idx);
+      }
+      kemaskiniBadgeCadanganDipilih();
+      renderSenaraiPilihanCadangan();
+    }
+
+    function renderSenaraiPilihanCadangan() {
+      const box = document.getElementById("senaraiPilihanCadangan");
+      if (!box) return;
+      const setSediaAda = dapatkanSetTeksSediaAda("cadangan");
+
+      box.innerHTML = SENARAI_TEMPLATE_CADANGAN.map((teks, idx) => {
+        const sudahWujud = setSediaAda.has(teks.trim().toLowerCase());
+        const isChecked = sudahWujud || indeksCadanganDipilih.has(idx);
+
+        if (sudahWujud) {
+          return `
+            <div
+              style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; border-radius: 6px; background-color: #f1f5f9; opacity: 0.72; cursor: not-allowed;"
+              title="Cadangan ini telah direkodkan dalam laporan kes"
+            >
+              <input
+                type="checkbox"
+                checked
+                disabled
+                style="margin-top: 3px; width: 15px; height: 15px; cursor: not-allowed; accent-color: #64748b;"
+              />
+              <div style="flex: 1; font-size: 12.5px; color: #64748b; line-height: 1.4;">
+                <span>${teks}</span>
+                <span style="display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 700; background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 999px;">✔ Sudah Direkodkan</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const bgStyle = isChecked ? "background-color: #dbeafe;" : "background-color: transparent;";
+        return `
+          <div
+            onclick="togolPilihCadangan(${idx})"
+            style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer; border-radius: 6px; transition: background-color 0.15s; ${bgStyle}"
+            onmouseover="if(!${isChecked}) this.style.backgroundColor='#eff6ff';"
+            onmouseout="this.style.backgroundColor='${isChecked ? "#dbeafe" : "transparent"}';"
+          >
+            <input
+              type="checkbox"
+              ${isChecked ? "checked" : ""}
+              onclick="event.stopPropagation(); togolPilihCadangan(${idx});"
+              style="margin-top: 3px; width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;"
+            />
+            <div style="flex: 1; font-size: 12.5px; color: #1e293b; line-height: 1.4;">${teks}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function simpanCadanganKes() {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
 
-      const pilihan = document.getElementById("pilihTemplateCadangan").value;
-      if (!pilihan) {
-        alert("Sila pilih Cadangan Standard atau pilih Lain-lain.");
-        return;
-      }
+      const teksManual = document.getElementById("inputButiranCadangan").value.trim();
 
-      const teks =
-        pilihan === "Lain-lain"
-          ? document.getElementById("inputButiranCadangan").value.trim()
-          : pilihan.trim();
-
-      if (!teks) {
-        alert("Sila masukkan Butiran Cadangan di ruangan yang disediakan.");
-        document.getElementById("inputButiranCadangan").focus();
+      if (indeksCadanganDipilih.size === 0 && !teksManual) {
+        alert("Sila tandakan (✓) sekurang-kurangnya satu cadangan daripada senarai atau isi ruangan manual di bawah.");
         return;
       }
 
       if (!Array.isArray(rekod.senaraiCadangan)) rekod.senaraiCadangan = [];
-      rekod.senaraiCadangan.push(teks);
+      const setSediaAda = dapatkanSetTeksSediaAda("cadangan");
+
+      if (teksManual && setSediaAda.has(teksManual.toLowerCase())) {
+        alert("Cadangan ini telah pun direkodkan dalam senarai. Sila masukkan butiran cadangan lain.");
+        document.getElementById("inputButiranCadangan").focus();
+        return;
+      }
+
+      Array.from(indeksCadanganDipilih)
+        .sort((a, b) => a - b)
+        .forEach((idx) => {
+          const teks = SENARAI_TEMPLATE_CADANGAN[idx];
+          if (teks && !setSediaAda.has(teks.trim().toLowerCase())) {
+            rekod.senaraiCadangan.push(teks);
+            setSediaAda.add(teks.trim().toLowerCase());
+          }
+        });
+
+      if (teksManual && !setSediaAda.has(teksManual.toLowerCase())) {
+        rekod.senaraiCadangan.push(teksManual);
+      }
+
+      indeksCadanganDipilih.clear();
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
       document.getElementById("modalCadanganKes").style.display = "none";
       bukaPaparanLaporan(indexLaporanSemasa);
     }
 
     function bukaModalKesimpulanKes() {
-      document.getElementById("pilihTemplateKesimpulan").value = "";
+      indeksKesimpulanDipilih.clear();
       document.getElementById("inputButiranKesimpulan").value = "";
-      document.getElementById("ruanganManualKesimpulan").style.display = "none";
+      kemaskiniBadgeKesimpulanDipilih();
+      renderSenaraiPilihanKesimpulan();
       document.getElementById("modalKesimpulanKes").style.display = "flex";
     }
 
-    function isiTemplateKesimpulan() {
-      const val = document.getElementById("pilihTemplateKesimpulan").value;
-      const boxManual = document.getElementById("ruanganManualKesimpulan");
-      const inpManual = document.getElementById("inputButiranKesimpulan");
-
-      if (val === "Lain-lain") {
-        boxManual.style.display = "block";
-        inpManual.value = "";
-        setTimeout(() => inpManual.focus(), 50);
-      } else {
-        boxManual.style.display = "none";
-        inpManual.value = val;
+    function kemaskiniBadgeKesimpulanDipilih() {
+      const badge = document.getElementById("badgeKesimpulanDipilih");
+      if (badge) {
+        badge.textContent = `${indeksKesimpulanDipilih.size} dipilih`;
       }
+    }
+
+    function togolPilihKesimpulan(idx) {
+      const teks = SENARAI_TEMPLATE_KESIMPULAN[idx];
+      if (!teks) return;
+
+      const setSediaAda = dapatkanSetTeksSediaAda("kesimpulan");
+      if (setSediaAda.has(teks.trim().toLowerCase())) return;
+
+      if (indeksKesimpulanDipilih.has(idx)) {
+        indeksKesimpulanDipilih.delete(idx);
+      } else {
+        indeksKesimpulanDipilih.add(idx);
+      }
+      kemaskiniBadgeKesimpulanDipilih();
+      renderSenaraiPilihanKesimpulan();
+    }
+
+    function renderSenaraiPilihanKesimpulan() {
+      const box = document.getElementById("senaraiPilihanKesimpulan");
+      if (!box) return;
+      const setSediaAda = dapatkanSetTeksSediaAda("kesimpulan");
+
+      box.innerHTML = SENARAI_TEMPLATE_KESIMPULAN.map((teks, idx) => {
+        const sudahWujud = setSediaAda.has(teks.trim().toLowerCase());
+        const isChecked = sudahWujud || indeksKesimpulanDipilih.has(idx);
+
+        if (sudahWujud) {
+          return `
+            <div
+              style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; border-radius: 6px; background-color: #f1f5f9; opacity: 0.72; cursor: not-allowed;"
+              title="Kesimpulan ini telah direkodkan dalam laporan kes"
+            >
+              <input
+                type="checkbox"
+                checked
+                disabled
+                style="margin-top: 3px; width: 15px; height: 15px; cursor: not-allowed; accent-color: #64748b;"
+              />
+              <div style="flex: 1; font-size: 12.5px; color: #64748b; line-height: 1.4;">
+                <span>${teks}</span>
+                <span style="display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 700; background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 999px;">✔ Sudah Direkodkan</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const bgStyle = isChecked ? "background-color: #dbeafe;" : "background-color: transparent;";
+        return `
+          <div
+            onclick="togolPilihKesimpulan(${idx})"
+            style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer; border-radius: 6px; transition: background-color 0.15s; ${bgStyle}"
+            onmouseover="if(!${isChecked}) this.style.backgroundColor='#eff6ff';"
+            onmouseout="this.style.backgroundColor='${isChecked ? "#dbeafe" : "transparent"}';"
+          >
+            <input
+              type="checkbox"
+              ${isChecked ? "checked" : ""}
+              onclick="event.stopPropagation(); togolPilihKesimpulan(${idx});"
+              style="margin-top: 3px; width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;"
+            />
+            <div style="flex: 1; font-size: 12.5px; color: #1e293b; line-height: 1.4;">${teks}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function simpanKesimpulanKes() {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
 
-      const pilihan = document.getElementById("pilihTemplateKesimpulan").value;
-      if (!pilihan) {
-        alert("Sila pilih Rumusan Standard atau pilih Lain-lain.");
-        return;
-      }
+      const teksManual = document.getElementById("inputButiranKesimpulan").value.trim();
 
-      const teks =
-        pilihan === "Lain-lain"
-          ? document.getElementById("inputButiranKesimpulan").value.trim()
-          : pilihan.trim();
-
-      if (!teks) {
-        alert("Sila masukkan Butiran Kesimpulan di ruangan yang disediakan.");
-        document.getElementById("inputButiranKesimpulan").focus();
+      if (indeksKesimpulanDipilih.size === 0 && !teksManual) {
+        alert("Sila tandakan (✓) sekurang-kurangnya satu rumusan daripada senarai atau isi ruangan manual di bawah.");
         return;
       }
 
       if (!Array.isArray(rekod.senaraiKesimpulan)) rekod.senaraiKesimpulan = [];
-      rekod.senaraiKesimpulan.push(teks);
+      const setSediaAda = dapatkanSetTeksSediaAda("kesimpulan");
+
+      if (teksManual && setSediaAda.has(teksManual.toLowerCase())) {
+        alert("Kesimpulan ini telah pun direkodkan dalam senarai. Sila masukkan butiran kesimpulan lain.");
+        document.getElementById("inputButiranKesimpulan").focus();
+        return;
+      }
+
+      Array.from(indeksKesimpulanDipilih)
+        .sort((a, b) => a - b)
+        .forEach((idx) => {
+          const teks = SENARAI_TEMPLATE_KESIMPULAN[idx];
+          if (teks && !setSediaAda.has(teks.trim().toLowerCase())) {
+            rekod.senaraiKesimpulan.push(teks);
+            setSediaAda.add(teks.trim().toLowerCase());
+          }
+        });
+
+      if (teksManual && !setSediaAda.has(teksManual.toLowerCase())) {
+        rekod.senaraiKesimpulan.push(teksManual);
+      }
+
+      indeksKesimpulanDipilih.clear();
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
       document.getElementById("modalKesimpulanKes").style.display = "none";
       bukaPaparanLaporan(indexLaporanSemasa);
