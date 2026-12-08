@@ -2232,11 +2232,14 @@ Portal rasmi : jtksm.mohr.gov.my
           <label style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Kategori Akta / Topik</label>
           <select id="tapisKategoriKesalahan" class="form-control" onchange="tapisSenaraiKesalahan()">
             <option value="">Semua Kategori</option>
-            <option value="Upah & Pembayaran Gaji">Upah & Pembayaran Gaji</option>
-            <option value="Waktu Kerja, Cuti & OT">Waktu Kerja, Cuti & OT</option>
-            <option value="Kontrak & Penamatan">Kontrak & Penamatan</option>
-            <option value="Daftar, Penyata Gaji & Notis">Daftar, Penyata Gaji & Notis</option>
-            <option value="Pekerja Asing & Penginapan">Pekerja Asing & Penginapan</option>
+            <option value="Kontrak & Penamatan">Kontrak & Penamatan (Bhg. II & XIIA)</option>
+            <option value="Upah & Potongan Gaji">Upah & Potongan Gaji (Bhg. III - VII)</option>
+            <option value="Kehamilan, Bersalin & Paterniti">Kehamilan, Bersalin & Paterniti (Bhg. IX & XII)</option>
+            <option value="Waktu Kerja, Cuti & OT">Waktu Kerja, Cuti & OT (Bhg. XII)</option>
+            <option value="Pekerja Domestik & Pekerja Asing">Pekerja Domestik & Pekerja Asing (Bhg. XI & XIIB)</option>
+            <option value="Daftar, Penyata Gaji & Notis">Daftar, Penyata Gaji & Notis (Bhg. XIII & Peraturan)</option>
+            <option value="Gangguan Seksual, Buruh Paksa & Pemeriksaan">Gangguan Seksual, Buruh Paksa & Pemeriksaan (Bhg. XIV - XVII)</option>
+            <option value="Pekerja Separa Masa">Pekerja Separa Masa (Peraturan 2010)</option>
           </select>
         </div>
       </div>
@@ -4992,131 +4995,434 @@ Portal rasmi : jtksm.mohr.gov.my
     // PANGKALAN DATA & FUNGSI CARIAN KESALAHAN-KESALAHAN LAIN YANG DIKESAN
     // =========================================================================
     const SENARAI_KESALAHAN_AKTA = [
+      // ==================== 1. KONTRAK & PENAMATAN ====================
       {
-        kategori: "Upah & Pembayaran Gaji",
-        seksyen: "Seksyen 19(1) Akta Kerja 1955",
-        perihal: "Gagal membayar upah pekerja dalam tempoh tujuh (7) hari selepas tamat tempoh upah.",
-        kataKunci: "lewat bayar gaji upah tempoh 7 hari"
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 7 Akta Kerja 1955",
+        perihal: "Memasukkan terma atau syarat kontrak perkhidmatan yang kurang memberi faedah kepada pekerja daripada peruntukan Akta Kerja 1955.",
+        kataKunci: "terma syarat kontrak kurang faedah batal seksyen 7"
       },
       {
-        kategori: "Upah & Pembayaran Gaji",
-        seksyen: "Seksyen 20 Akta Kerja 1955",
-        perihal: "Gagal membayar upah terakru kepada pekerja yang ditamatkan kontrak perkhidmatan.",
-        kataKunci: "gaji akhir berhenti diberhentikan tamat kerja"
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 8 Akta Kerja 1955",
+        perihal: "Menghadkan hak pekerja dalam kontrak perkhidmatan untuk memasuki, menyertai atau menubuhkan kesatuan sekerja berdaftar.",
+        kataKunci: "kesatuan sekerja union hak pekerja seksyen 8"
       },
       {
-        kategori: "Upah & Pembayaran Gaji",
-        seksyen: "Seksyen 24 Akta Kerja 1955",
-        perihal: "Membuat potongan upah pekerja yang tidak dibenarkan di bawah Akta Kerja 1955.",
-        kataKunci: "potong gaji upah tidak sah denda tolakan"
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 10(1) & (2) Akta Kerja 1955",
+        perihal: "Gagal menyediakan kontrak perkhidmatan secara bertulis dan memasukkan fasal peruntukan bagi penamatan kontrak.",
+        kataKunci: "kontrak perkhidmatan bertulis surat tawaran lantikan fasal penamatan seksyen 10"
       },
       {
-        kategori: "Upah & Pembayaran Gaji",
-        seksyen: "Seksyen 25(1) Akta Kerja 1955",
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 12(2) & (3) Akta Kerja 1955",
+        perihal: "Memberikan notis penamatan kontrak perkhidmatan kurang daripada tempoh minimum yang ditetapkan (4, 6 atau 8 minggu).",
+        kataKunci: "notis penamatan kontrak 4 minggu 6 minggu 8 minggu seksyen 12"
+      },
+      {
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 13(1) Akta Kerja 1955",
+        perihal: "Menamatkan kontrak perkhidmatan tanpa notis dan gagal membayar indemniti ganti notis yang mencukupi kepada pekerja.",
+        kataKunci: "penamatan tanpa notis indemniti ganti notis buang kerja seksyen 13"
+      },
+      {
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 14(1) & (2) Akta Kerja 1955",
+        perihal: "Memecat atau menghukum pekerja tanpa siasatan wajar (due inquiry) atau menggantung kerja melebihi 2 minggu / membayar kurang separuh upah semasa penggantungan.",
+        kataKunci: "salah laku siasatan dalaman domestic inquiry gantung kerja separuh gaji seksyen 14"
+      },
+      {
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Seksyen 60J Akta Kerja 1955 / Peraturan 6 & 11 Peraturan-Peraturan Kerja (Faedah-Faedah Penamatan dan Pemberhentian Kerja Sementara) 1980",
+        perihal: "Gagal membayar faedah penamatan kerja atau pemberhentian kerja sementara (lay-off) mengikut kadar dan tempoh masa yang ditetapkan.",
+        kataKunci: "faedah penamatan lay off pemberhentian sementara retrenchment seksyen 60J"
+      },
+      {
+        kategori: "Kontrak & Penamatan",
+        seksyen: "Peraturan 12 Peraturan-Peraturan Kerja (Faedah-Faedah Penamatan dan Pemberhentian Kerja Sementara) 1980",
+        perihal: "Gagal memberikan penyata bertulis mengenai amaun bayaran faedah penamatan atau pemberhentian kerja sementara dan cara pengiraannya.",
+        kataKunci: "penyata bertulis faedah penamatan lay off peraturan 12"
+      },
+
+      // ==================== 2. UPAH & POTONGAN GAJI ====================
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 18(1) Akta Kerja 1955",
+        perihal: "Menetapkan tempoh upah dalam kontrak perkhidmatan melebihi satu (1) bulan.",
+        kataKunci: "tempoh upah melebihi satu bulan seksyen 18"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 18A Akta Kerja 1955",
+        perihal: "Gagal mengira dan membayar upah bagi kerja bulan yang tidak lengkap mengikut formula yang ditetapkan di bawah Akta.",
+        kataKunci: "pengiraan upah bulan tidak lengkap pro rata formula seksyen 18A"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 19(1) & Seksyen 91(a) Akta Kerja 1955",
+        perihal: "Gagal membayar upah pekerja tidak lewat daripada hari ketujuh (7) selepas hari terakhir tempoh upah.",
+        kataKunci: "lewat bayar gaji upah 7 hari hari ketujuh seksyen 19 seksyen 91"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 19(2) & Seksyen 91(a) Akta Kerja 1955",
+        perihal: "Gagal membayar upah kerja pada hari rehat, hari kelepasan am dan kerja lebih masa selewat-lewatnya pada hari terakhir tempoh upah berikutnya.",
+        kataKunci: "lewat bayar ot kerja hari rehat cuti umum tempoh upah berikutnya seksyen 19(2)"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 20 & Seksyen 91(a) Akta Kerja 1955",
+        perihal: "Gagal membayar upah terakru kepada pekerja pada hari kontrak perkhidmatan tamat (penamatan biasa kontrak).",
+        kataKunci: "gaji akhir penamatan biasa tamat kontrak seksyen 20"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 21(1) & (2) & Seksyen 91(a) Akta Kerja 1955",
+        perihal: "Gagal membayar upah terakru dan indemniti pada hari penamatan tanpa notis oleh majikan, atau dalam masa 3 hari selepas pekerja menamatkan kontrak tanpa notis.",
+        kataKunci: "gaji akhir penamatan tanpa notis 3 hari seksyen 21"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 22(1) & Seksyen 91(b) Akta Kerja 1955",
+        perihal: "Membuat pendahuluan upah melebihi agregat jumlah upah bulan sebelumnya tanpa kelulusan Ketua Pengarah Tenaga Kerja.",
+        kataKunci: "pendahuluan upah advance gaji had seksyen 22"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 24(1)-(8) & Seksyen 91(c) Akta Kerja 1955",
+        perihal: "Membuat potongan daripada upah pekerja selain potongan yang dibenarkan di bawah Akta atau melebihi had maksimum 50% daripada upah bulanan.",
+        kataKunci: "potong gaji upah tidak sah had 50 peratus denda tolakan seksyen 24"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 25(1) & Seksyen 92(a) Akta Kerja 1955",
         perihal: "Gagal membayar upah pekerja melalui akaun bank atau institusi kewangan yang diluluskan.",
-        kataKunci: "bank akaun pembayaran upah"
+        kataKunci: "bank akaun institusi kewangan pembayaran upah seksyen 25"
       },
       {
-        kategori: "Upah & Pembayaran Gaji",
-        seksyen: "Seksyen 25A Akta Kerja 1955",
-        perihal: "Bayaran upah secara tunai tanpa kebenaran Ketua Pengarah Tenaga Kerja.",
-        kataKunci: "tunai cash kebenaran kptk"
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 25A(1) & (2) & Seksyen 92(a) Akta Kerja 1955",
+        perihal: "Membuat bayaran upah secara tunai atau cek tanpa permintaan bertulis pekerja dan kebenaran bertulis Ketua Pengarah Tenaga Kerja.",
+        kataKunci: "tunai cek cash kebenaran kptk seksyen 25A"
       },
       {
-        kategori: "Upah & Pembayaran Gaji",
-        seksyen: "Seksyen 23 Akta Majlis Perundingan Gaji Negara 2011 (Akta 732)",
-        perihal: "Gagal membayar gaji pokok mengikut kadar Perintah Gaji Minimum yang berkuat kuasa.",
-        kataKunci: "gaji minimum kurang kadar pokok akta 732"
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 26 & Seksyen 92(a) Akta Kerja 1955",
+        perihal: "Mengenakan syarat dalam kontrak perkhidmatan mengenai tempat, cara atau orang dengan mana upah dibelanjakan.",
+        kataKunci: "syarat belanja upah kedai majikan seksyen 26"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 27 & Seksyen 92(a) Akta Kerja 1955",
+        perihal: "Mengenakan diskaun, faedah (interest) atau bayaran ke atas pendahuluan upah kepada pekerja.",
+        kataKunci: "faedah interest diskaun pendahuluan upah seksyen 27"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 28 & Seksyen 92(a) Akta Kerja 1955",
+        perihal: "Membayar upah pekerja di kedai minuman keras, tempat hiburan atau kedai jualan runcit (kecuali pekerja yang bekerja di tempat itu).",
+        kataKunci: "tempat bayar upah kedai arak hiburan runcit seksyen 28"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 29 & Seksyen 92(b) Akta Kerja 1955",
+        perihal: "Menyediakan saraan selain daripada upah (kemudahan/perkhidmatan tanpa kelulusan Ketua Pengarah atau arak yang memabukkan).",
+        kataKunci: "saraan bukan wang kemudahan diluluskan seksyen 29"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 33(1) Akta Kerja 1955",
+        perihal: "Kegagalan prinsipal, kontraktor dan subkontraktor menanggung secara bersesama dan masing-masing pembayaran upah pekerja yang terhutang.",
+        kataKunci: "prinsipal kontraktor subkontraktor tanggungan upah seksyen 33"
+      },
+      {
+        kategori: "Upah & Potongan Gaji",
+        seksyen: "Seksyen 33A(1), (1A), (2) & (3) Akta Kerja 1955",
+        perihal: "Kontraktor untuk buruh membekalkan pekerja tanpa mendaftar dengan Ketua Pengarah (14 hari sebelum), gagal membuat perjanjian bertulis atau gagal menyimpan daftar.",
+        kataKunci: "kontraktor untuk buruh bekalan pekerja daftar perjanjian seksyen 33A"
+      },
+
+      // ==================== 3. KEHAMILAN, BERSALIN & PATERNITI ====================
+      {
+        kategori: "Kehamilan, Bersalin & Paterniti",
+        seksyen: "Seksyen 37(1) & Seksyen 94(a), (b) Akta Kerja 1955",
+        perihal: "Gagal memberikan cuti bersalin berbayar selama 98 hari berturut-turut atau gagal membayar elaun bersalin kepada pekerja wanita yang layak.",
+        kataKunci: "cuti bersalin 98 hari elaun bersalin maternity seksyen 37 seksyen 94"
+      },
+      {
+        kategori: "Kehamilan, Bersalin & Paterniti",
+        seksyen: "Seksyen 37(4) Akta Kerja 1955",
+        perihal: "Menamatkan perkhidmatan pekerja wanita dalam tempoh dia berhak mendapat cuti bersalin (kecuali penutupan perniagaan majikan).",
+        kataKunci: "buang pekerja wanita cuti bersalin penamatan seksyen 37(4)"
+      },
+      {
+        kategori: "Kehamilan, Bersalin & Paterniti",
+        seksyen: "Seksyen 41A(1) Akta Kerja 1955",
+        perihal: "Menamatkan perkhidmatan atau memberi notis penamatan kepada pekerja wanita yang mengandung atau mengalami penyakit akibat kehamilan.",
+        kataKunci: "pekerja mengandung hamil buang kerja penamatan seksyen 41A"
+      },
+      {
+        kategori: "Kehamilan, Bersalin & Paterniti",
+        seksyen: "Seksyen 42(1) & Seksyen 94(d) Akta Kerja 1955",
+        perihal: "Menamatkan perkhidmatan pekerja wanita yang tidak hadir kerja selepas tempoh kelayakan bersalin akibat sakit disahkan pengamal perubatan (tidak melebihi 90 hari).",
+        kataKunci: "sakit selepas bersalin 90 hari penamatan seksyen 42"
+      },
+      {
+        kategori: "Kehamilan, Bersalin & Paterniti",
+        seksyen: "Seksyen 44 & Seksyen 94(d) Akta Kerja 1955 / Peraturan 4 Peraturan-Peraturan Kerja 1957",
+        perihal: "Gagal menyimpan daftar elaun bersalin yang dibayar kepada pekerja wanita dalam bentuk yang ditetapkan.",
+        kataKunci: "daftar elaun bersalin rekod maternity seksyen 44 peraturan 4"
+      },
+      {
+        kategori: "Kehamilan, Bersalin & Paterniti",
+        seksyen: "Seksyen 60FA(1) Akta Kerja 1955",
+        perihal: "Gagal memberikan cuti paterniti berbayar selama tujuh (7) hari berturut-turut kepada pekerja lelaki yang berkahwin.",
+        kataKunci: "cuti paterniti 7 hari isteri bersalin paternity seksyen 60FA"
+      },
+
+      // ==================== 4. WAKTU KERJA, CUTI & OT ====================
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 59(1), (2), (3) & (4) Akta Kerja 1955",
+        perihal: "Gagal memberikan 1 hari rehat penuh setiap minggu, atau gagal menyediakan/mempamerkan jadual hari rehat sebelum permulaan bulan serta menyimpannya selama 6 tahun.",
+        kataKunci: "hari rehat mingguan jadual roster notis 6 tahun rest day seksyen 59"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 59(1) Akta Kerja 1955",
-        perihal: "Gagal memberikan satu (1) hari rehat penuh dalam setiap minggu kepada pekerja.",
-        kataKunci: "hari rehat mingguan rest day off day"
+        seksyen: "Seksyen 60(1) Akta Kerja 1955",
+        perihal: "Memaksa pekerja bekerja pada hari rehat mingguan (kecuali kerja syif berterusan atau keadaan kecemasan di bawah sek. 60A(2)).",
+        kataKunci: "paksa kerja hari rehat mingguan seksyen 60(1)"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 60(3) Akta Kerja 1955",
-        perihal: "Gagal membayar kadar upah kerja pada hari rehat mingguan mengikut kadar yang ditetapkan.",
-        kataKunci: "kerja hari rehat mingguan rest day rate"
+        seksyen: "Seksyen 60(3) & Seksyen 100(1) Akta Kerja 1955",
+        perihal: "Gagal membayar kadar upah kerja pada hari rehat mingguan mengikut kadar yang ditetapkan (0.5 hari / 1 hari / 2 hari upah).",
+        kataKunci: "bayaran kerja hari rehat mingguan kadar rest day seksyen 60(3) seksyen 100"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
         seksyen: "Seksyen 60A(1) Akta Kerja 1955",
-        perihal: "Mengarahkan pekerja bekerja melebihi had waktu kerja normal (8 jam sehari / 45 jam seminggu).",
-        kataKunci: "waktu kerja normal 45 jam 8 jam rehat"
+        perihal: "Mengarahkan pekerja bekerja lebih 5 jam berturut-turut tanpa rehat 30 minit, lebih 8 jam sehari, melebihi tempoh masa 10 jam sehari, atau lebih 45 jam seminggu.",
+        kataKunci: "waktu kerja normal 45 jam 8 jam 5 jam rehat 30 minit spread over 10 jam seksyen 60A(1)"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 60A(3) Akta Kerja 1955",
-        perihal: "Gagal membayar kadar kerja lebih masa (OT) sekurang-kurangnya 1.5 kali ganda kadar upah sejam.",
-        kataKunci: "kerja lebih masa ot overtime 1.5"
+        seksyen: "Seksyen 60A(3) & Seksyen 100(2) Akta Kerja 1955",
+        perihal: "Gagal membayar kadar upah kerja lebih masa (OT) sekurang-kurangnya 1.5 kali ganda kadar upah ikut jam.",
+        kataKunci: "kerja lebih masa ot overtime 1.5 kali ganda seksyen 60A(3) seksyen 100"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 60D(1) Akta Kerja 1955",
-        perihal: "Gagal memberikan cuti kelepasan am berbayar yang diwajibkan kepada pekerja.",
-        kataKunci: "cuti umum kelepasan am public holiday"
+        seksyen: "Seksyen 60A(4)(a) Akta Kerja 1955 / Peraturan 2 Peraturan-Peraturan Kerja (Had Kerja Lebih Masa) 1980",
+        perihal: "Membenarkan atau menghendaki pekerja melakukan kerja lebih masa melebihi had maksimum 104 jam dalam mana-mana satu bulan tanpa kelulusan Ketua Pengarah.",
+        kataKunci: "had kerja lebih masa 104 jam sebulan ot limit seksyen 60A(4)"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 60D(3) Akta Kerja 1955",
-        perihal: "Gagal membayar kadar upah kerja pada hari kelepasan am (2 kali ganda) dan kerja lebih masa hari kelepasan am (3 kali ganda).",
-        kataKunci: "kerja cuti umum kelepasan am 2x 3x"
+        seksyen: "Seksyen 60A(7) Akta Kerja 1955",
+        perihal: "Memerlukan pekerja bekerja lebih daripada dua belas (12) jam dalam mana-mana satu hari (kecuali kes kecemasan di bawah sek. 60A(2)).",
+        kataKunci: "lebih 12 jam sehari had maksimum kerja seksyen 60A(7)"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 60E(1) Akta Kerja 1955",
-        perihal: "Gagal memberikan kelayakan cuti tahunan berbayar kepada pekerja.",
-        kataKunci: "cuti tahunan annual leave"
+        seksyen: "Seksyen 60C(1) & (2) Akta Kerja 1955",
+        perihal: "Mengarahkan pekerja kerja syif bekerja melebihi purata 45 jam seminggu dalam tempoh 3 minggu atau melebihi 12 jam dalam satu hari.",
+        kataKunci: "kerja syif shift 45 jam purata 12 jam seksyen 60C"
       },
       {
         kategori: "Waktu Kerja, Cuti & OT",
-        seksyen: "Seksyen 60F(1) Akta Kerja 1955",
-        perihal: "Gagal memberikan cuti sakit berbayar setelah disahkan oleh pengamal perubatan berdaftar.",
-        kataKunci: "cuti sakit mc medical certificate"
+        seksyen: "Seksyen 60D(1) & (1A) Akta Kerja 1955",
+        perihal: "Gagal memberikan 11 hari kelepasan am berbayar (termasuk 5 hari wajib) atau gagal mempamerkan notis hari kelepasan am sebelum permulaan tahun kalendar.",
+        kataKunci: "cuti umum kelepasan am 11 hari 5 hari wajib notis public holiday seksyen 60D"
       },
       {
-        kategori: "Kontrak & Penamatan",
-        seksyen: "Seksyen 10(1) Akta Kerja 1955",
-        perihal: "Gagal menyediakan kontrak perkhidmatan secara bertulis bagi tempoh penggajian melebihi satu (1) bulan.",
-        kataKunci: "kontrak perkhidmatan bertulis surat tawaran lantikan"
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60D(3) & Seksyen 100(3) Akta Kerja 1955",
+        perihal: "Gagal membayar kadar upah kerja pada hari kelepasan am (2 hari upah tambahan) dan kerja lebih masa pada hari kelepasan am (3 kali ganda kadar ikut jam).",
+        kataKunci: "kerja cuti umum kelepasan am 2 hari upah 3 kali ganda ot seksyen 60D(3) seksyen 100"
       },
       {
-        kategori: "Kontrak & Penamatan",
-        seksyen: "Seksyen 12(1) / 13(1) Akta Kerja 1955",
-        perihal: "Menamatkan kontrak perkhidmatan tanpa notis atau tanpa membayar indemniti ganti notis yang mencukupi.",
-        kataKunci: "buang kerja tanpa notis indemniti pemberhentian"
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60E(1), (2), (3A) & Seksyen 100(4) Akta Kerja 1955",
+        perihal: "Gagal memberikan cuti tahunan berbayar (8, 12 atau 16 hari) atau gagal membayar gaji ganti cuti tahunan yang tidak diambil/terakru semasa penamatan.",
+        kataKunci: "cuti tahunan 8 12 16 hari ganti cuti annual leave seksyen 60E seksyen 100"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60F(1), (1A) & Seksyen 100(5) Akta Kerja 1955",
+        perihal: "Gagal memberikan cuti sakit berbayar (14, 18 atau 22 hari tidak hospitalisasi; 60 hari hospitalisasi) atau gagal membayar upah biasa semasa cuti sakit.",
+        kataKunci: "cuti sakit mc 14 18 22 60 hari hospitalisasi medical certificate seksyen 60F seksyen 100"
+      },
+      {
+        kategori: "Waktu Kerja, Cuti & OT",
+        seksyen: "Seksyen 60Q(2) & (3) Akta Kerja 1955",
+        perihal: "Gagal memberikan jawapan bertulis dalam tempoh 60 hari terhadap permohonan perkiraan kerja fleksibel (FWA) pekerja atau tidak menyatakan alasan penolakan.",
+        kataKunci: "kerja fleksibel fwa 60 hari jawapan bertulis seksyen 60Q"
+      },
+
+      // ==================== 5. PEKERJA DOMESTIK & PEKERJA ASING ====================
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 57A(1) & (2) Akta Kerja 1955",
+        perihal: "Gagal memaklumkan kepada Ketua Pengarah Tenaga Kerja dalam masa 30 hari dari tarikh penggajian pekerja domestik asing.",
+        kataKunci: "pekerja domestik asing pembantu rumah 30 hari maklum seksyen 57A"
+      },
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 57B(1) & (3) Akta Kerja 1955",
+        perihal: "Gagal memaklumkan kepada Ketua Pengarah dalam masa 30 hari berkenaan penamatan perkhidmatan atau tindakan pekerja domestik asing melarikan diri.",
+        kataKunci: "penamatan pekerja domestik asing lari 30 hari seksyen 57B"
+      },
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 60K(1) & (5) Akta Kerja 1955",
+        perihal: "Menggajikan pekerja asing tanpa kelulusan terlebih dahulu daripada Ketua Pengarah Tenaga Kerja (Denda sehingga RM100,000 / penjara 5 tahun).",
+        kataKunci: "pekerja asing kelulusan kptk permit tanpa kelulusan seksyen 60K"
+      },
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 60K(3) Akta Kerja 1955",
+        perihal: "Gagal mengemukakan butir-butir pekerja asing kepada Ketua Pengarah dalam masa 14 hari dari tarikh penggajian.",
+        kataKunci: "butiran pekerja asing 14 hari maklum seksyen 60K(3)"
+      },
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 60KA(1) & (2) Akta Kerja 1955",
+        perihal: "Gagal memaklumkan Ketua Pengarah berkenaan penamatan perkhidmatan pekerja asing (dalam masa 30 hari) atau pekerja asing melarikan diri (dalam masa 14 hari).",
+        kataKunci: "penamatan pekerja asing lari 30 hari 14 hari seksyen 60KA"
+      },
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 60M Akta Kerja 1955",
+        perihal: "Menamatkan kontrak perkhidmatan pekerja tempatan bagi maksud mengambil kerja seorang pekerja asing.",
+        kataKunci: "buang pekerja tempatan ganti pekerja asing seksyen 60M"
+      },
+      {
+        kategori: "Pekerja Domestik & Pekerja Asing",
+        seksyen: "Seksyen 60N Akta Kerja 1955",
+        perihal: "Menamatkan perkhidmatan pekerja tempatan atas sebab lebihan pekerja (redundancy) sebelum menamatkan perkhidmatan semua pekerja asing dalam bidang tugas serupa.",
+        kataKunci: "lebihan pekerja redundancy pekerja asing dahulu seksyen 60N"
+      },
+
+      // ==================== 6. DAFTAR, PENYATA GAJI & NOTIS ====================
+      {
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Seksyen 61(1), (2) & Seksyen 97(a), (b) Akta Kerja 1955 / Peraturan 5 & 6 Peraturan-Peraturan Kerja 1957",
+        perihal: "Gagal menyimpan dan menyenggara daftar pekerja (register) yang mengandungi butiran lengkap di tempat pekerjaan untuk tempoh sekurang-kurangnya 6 tahun.",
+        kataKunci: "daftar pekerja register rekod 6 tahun tempat pekerjaan seksyen 61 seksyen 97 peraturan 5"
       },
       {
         kategori: "Daftar, Penyata Gaji & Notis",
-        seksyen: "Seksyen 61(1) Akta Kerja 1955",
-        perihal: "Gagal menyimpan dan menyenggara daftar pekerja (register) yang mengandungi butiran lengkap di tempat pekerjaan.",
-        kataKunci: "daftar pekerja register rekod butiran"
+        seksyen: "Peraturan 7 Peraturan-Peraturan Kerja 1957",
+        perihal: "Gagal membuat supaya daftar pekerja boleh didapati untuk pemeriksaan oleh pekerja di tempat pekerjaan.",
+        kataKunci: "pemeriksaan daftar pekerja oleh pekerja peraturan 7"
+      },
+      {
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Peraturan 8(1) & (2) Peraturan-Peraturan Kerja 1957",
+        perihal: "Gagal memberikan salinan sah butir-butir terma dan syarat pekerjaan (peraturan 5(b)) kepada pekerja pada atau sebelum tarikh mula kerja atau apabila berlaku perubahan.",
+        kataKunci: "salinan terma syarat pekerjaan mula kerja perubahan upah peraturan 8"
       },
       {
         kategori: "Daftar, Penyata Gaji & Notis",
         seksyen: "Peraturan 9 Peraturan-Peraturan Kerja 1957",
-        perihal: "Gagal mengemukakan atau menyediakan penyata gaji (slip gaji) bertulis yang menyatakan butiran upah dan potongan kepada pekerja.",
+        perihal: "Gagal memberikan penyata atau kad berasingan butir-butir upah dan elaun (slip gaji) kepada pekerja pada atau sebelum tarikh pembayaran upah.",
         kataKunci: "slip gaji penyata upah payslip peraturan 9"
       },
       {
         kategori: "Daftar, Penyata Gaji & Notis",
-        seksyen: "Seksyen 63A Akta Kerja 1955",
-        perihal: "Gagal mengemukakan notis pemakluman penggajian pekerja kepada Ketua Pengarah Tenaga Kerja dalam tempoh 90 hari.",
-        kataKunci: "notis penggajian borang daftar majikan 63A"
+        seksyen: "Seksyen 63(1) & Seksyen 97(d) Akta Kerja 1955 / Peraturan-Peraturan Kerja (Penyata Penggajian Tahunan) 2003",
+        perihal: "Gagal mengemukakan Penyata Penggajian Tahunan (Borang 2) kepada Ketua Pengarah dalam tempoh 1 bulan dari tarikh notis atau mengemukakan butir palsu.",
+        kataKunci: "penyata penggajian tahunan borang 2 butir palsu seksyen 63 seksyen 97"
       },
       {
-        kategori: "Pekerja Asing & Penginapan",
-        seksyen: "Seksyen 60K(1) Akta Kerja 1955",
-        perihal: "Menggajikan pekerja asing tanpa kelulusan terlebih dahulu daripada Ketua Pengarah Tenaga Kerja.",
-        kataKunci: "pekerja asing permit kelulusan 60K"
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Seksyen 63A(1) & (3) Akta Kerja 1955",
+        perihal: "Gagal memberi notis bertulis dalam tempoh 90 hari dari permulaan operasi, pengambilalihan atau pertukaran nama/lokasi perusahaan kepada Pejabat Tenaga Kerja.",
+        kataKunci: "notis 90 hari daftar majikan mula operasi tukar alamat seksyen 63A"
       },
       {
-        kategori: "Pekerja Asing & Penginapan",
-        seksyen: "Seksyen 24D Akta Standard Minimum Perumahan, Penginapan dan Kemudahan Pekerja 1990 (Akta 446)",
-        perihal: "Menyediakan penginapan pekerja tanpa Perakuan Penginapan daripada Ketua Pengarah Tenaga Kerja.",
-        kataKunci: "penginapan asrama pekerja akta 446 perakuan"
+        kategori: "Daftar, Penyata Gaji & Notis",
+        seksyen: "Seksyen 64 & Seksyen 97(d) Akta Kerja 1955",
+        perihal: "Gagal mempamerkan papan notis dalam Bahasa Kebangsaan di luar had bandar bagi estet (≥20 hektar), lombong, kilang atau premis (≥5 pekerja).",
+        kataKunci: "papan notis bahasa kebangsaan estet kilang 5 pekerja seksyen 64 seksyen 97"
+      },
+
+      // ==================== 7. GANGGUAN SEKSUAL, BURUH PAKSA & PEMERIKSAAN ====================
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 81B & Seksyen 81F(a)-(d) Akta Kerja 1955",
+        perihal: "Majikan gagal menjalankan siasatan terhadap aduan gangguan seksual, gagal memaklumkan sebab keengganan secara bertulis dalam 30 hari, atau gagal mengemukakan laporan siasatan kepada Ketua Pengarah.",
+        kataKunci: "gangguan seksual sexual harassment siasatan 30 hari laporan seksyen 81B seksyen 81F"
+      },
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 81H Akta Kerja 1955",
+        perihal: "Gagal mempamerkan secara mudah dilihat di tempat kerja suatu notis untuk meningkatkan kesedaran terhadap gangguan seksual.",
+        kataKunci: "notis kesedaran gangguan seksual pamer tempat kerja seksyen 81H"
+      },
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 90B Akta Kerja 1955",
+        perihal: "Melakukan kesalahan buruh paksa dengan mengancam, menipu atau memaksa pekerja melakukan aktiviti/kerja dan menghalang pekerja melangkaui tempat kerja (Denda sehingga RM100,000 / penjara 2 tahun).",
+        kataKunci: "buruh paksa forced labour ancam tipu paksa tahan pasport seksyen 90B"
+      },
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 67(3) & Seksyen 98(a)-(d) Akta Kerja 1955",
+        perihal: "Menghalang pegawai pemeriksa memasuki premis, memberikan maklumat palsu, atau gagal mengemukakan/menyembunyikan daftar dan dokumen semasa pemeriksaan.",
+        kataKunci: "halang pemeriksaan maklumat palsu sorok dokumen daftar seksyen 67 seksyen 98"
+      },
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 81 & Seksyen 99 Akta Kerja 1955",
+        perihal: "Menghalang atau cuba menghalang pekerja daripada hadir di hadapan Ketua Pengarah Tenaga Kerja bagi prosiding siasatan atau aduan.",
+        kataKunci: "halang pekerja hadir siasatan mahkamah buruh seksyen 81 seksyen 99"
+      },
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 69(4) / Seksyen 69F(2) Akta Kerja 1955",
+        perihal: "Gagal mematuhi keputusan atau perintah Ketua Pengarah Tenaga Kerja dalam prosiding tuntutan atau pertikaian diskriminasi dalam pekerjaan.",
+        kataKunci: "ingkar perintah ketua pengarah diskriminasi pekerjaan seksyen 69 seksyen 69F"
+      },
+      {
+        kategori: "Gangguan Seksual, Buruh Paksa & Pemeriksaan",
+        seksyen: "Seksyen 99A Akta Kerja 1955",
+        perihal: "Penalti Am: Melakukan kesalahan atau melanggar mana-mana peruntukan Akta atau peraturan di mana tiada penalti khusus diperuntukkan (Denda sehingga RM50,000).",
+        kataKunci: "penalti am tiada penalti khusus 50000 seksyen 99A"
+      },
+
+      // ==================== 8. PEKERJA SEPARA MASA ====================
+      {
+        kategori: "Pekerja Separa Masa",
+        seksyen: "Peraturan 5(1) & (2) Peraturan-Peraturan Kerja (Pekerja Separa Masa) 2010",
+        perihal: "Gagal membayar kadar kerja lebih masa kepada pekerja separa masa (1x kadar jam hingga masa normal pekerja sepenuh masa; 1.5x melebihi masa normal).",
+        kataKunci: "pekerja separa masa part time ot lebih masa peraturan 5"
+      },
+      {
+        kategori: "Pekerja Separa Masa",
+        seksyen: "Peraturan 6(1), (3), (5), (6), (7) & (8) Peraturan-Peraturan Kerja (Pekerja Separa Masa) 2010",
+        perihal: "Gagal memberikan sekurang-kurangnya 7 hari kelepasan am berbayar, gagal mempamerkan notis hari kelepasan, atau gagal membayar kadar kerja pada hari kelepasan am bagi pekerja separa masa.",
+        kataKunci: "pekerja separa masa part time cuti umum kelepasan am 7 hari peraturan 6"
+      },
+      {
+        kategori: "Pekerja Separa Masa",
+        seksyen: "Peraturan 7(1)-(6) Peraturan-Peraturan Kerja (Pekerja Separa Masa) 2010",
+        perihal: "Gagal memberikan cuti tahunan berbayar (6, 8 atau 11 hari) atau gagal membayar ganti cuti tahunan yang tidak digunakan kepada pekerja separa masa.",
+        kataKunci: "pekerja separa masa part time cuti tahunan 6 8 11 hari peraturan 7"
+      },
+      {
+        kategori: "Pekerja Separa Masa",
+        seksyen: "Peraturan 8(1)-(4) Peraturan-Peraturan Kerja (Pekerja Separa Masa) 2010",
+        perihal: "Gagal memberikan cuti sakit berbayar (10, 13 atau 15 hari) kepada pekerja separa masa.",
+        kataKunci: "pekerja separa masa part time cuti sakit 10 13 15 hari peraturan 8"
+      },
+      {
+        kategori: "Pekerja Separa Masa",
+        seksyen: "Peraturan 9(1)-(4) Peraturan-Peraturan Kerja (Pekerja Separa Masa) 2010",
+        perihal: "Gagal memberikan hari rehat mingguan (jika bekerja ≥5 hari dan ≥20 jam seminggu) atau gagal membayar kadar kerja pada hari rehat pekerja separa masa.",
+        kataKunci: "pekerja separa masa part time hari rehat 5 hari 20 jam peraturan 9"
       }
     ];
 
