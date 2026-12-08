@@ -922,7 +922,7 @@
     }
   </style>
 </head>
-<body>
+<body spellcheck="false">
   <!-- KAWASAN CETAKAN TERSEMBUNYI -->
   <div id="printAreaBorangAduan" style="display: none;"></div>
 
@@ -2183,7 +2183,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
   <!-- MODAL ULASAN TUNTUTAN -->
   <div class="modal-backdrop" id="modalUlasanTuntutan">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="max-width: 650px;">
       <div class="modal-header">💬 Ulasan Pegawai</div>
       <input type="hidden" id="indexTuntutanUlasan" value="-1" />
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 13px;">
@@ -2303,6 +2303,10 @@ Portal rasmi : jtksm.mohr.gov.my
     let indexLaporanSemasa = -1;
 
     document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("input, textarea, [contenteditable]").forEach((el) => {
+        el.spellcheck = false;
+        el.setAttribute("spellcheck", "false");
+      });
       muatkanNamaPegawaiSidebar();
       muatkanInfoPejabatSidebar();
       renderSenaraiAduan();
@@ -4853,6 +4857,8 @@ Portal rasmi : jtksm.mohr.gov.my
 
       const ta = document.createElement("textarea");
       ta.rows = 1;
+      ta.spellcheck = false;
+      ta.setAttribute("spellcheck", "false");
       ta.className = "form-control input-ulasan-dinamik";
       ta.placeholder = "Masukkan ulasan...";
       ta.value = nilaiAwal;
@@ -5498,10 +5504,24 @@ Portal rasmi : jtksm.mohr.gov.my
                 let subRowsHTML = "";
 
                 ulasanList.forEach((u) => {
+                  const perengganList = u
+                    .split(/\r?\n+/)
+                    .map((p) => p.trim())
+                    .filter((p) => p !== "");
+                  const kandunganPerengganHTML =
+                    perengganList.length > 1
+                      ? perengganList
+                          .map(
+                            (p, pIdx) =>
+                              `<div style="margin-bottom: ${pIdx < perengganList.length - 1 ? "6px" : "0"}; text-align: justify;">${p}</div>`
+                          )
+                          .join("")
+                      : u;
+
                   subRowsHTML += `
                     <tr>
                       <td style="width: 48px; vertical-align: top; padding: 3px 4px;">${kodUtama}.${subIdx++}</td>
-                      <td style="vertical-align: top; padding: 3px 4px; text-align: justify; white-space: pre-line;">${u}</td>
+                      <td style="vertical-align: top; padding: 3px 4px; text-align: justify;">${kandunganPerengganHTML}</td>
                     </tr>
                   `;
                 });
