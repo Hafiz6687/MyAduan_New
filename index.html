@@ -731,6 +731,10 @@
         size: A4 portrait;
         margin: 1.2cm 1.5cm;
       }
+      @page laporanSiasatan {
+        size: A4 portrait;
+        margin: 1.5cm 2cm 1.8cm 2cm;
+      }
       body {
         background: #ffffff;
       }
@@ -750,6 +754,9 @@
       }
       .kertas-borang-aduan.borang-telekerja-print {
         page: telekerja;
+      }
+      .kertas-borang-aduan.laporan-siasatan-print {
+        page: laporanSiasatan;
       }
     }
     /* =======================================================================
@@ -8034,7 +8041,7 @@ Portal rasmi : jtksm.mohr.gov.my
       const noRujukanLaporan = rekod.noRujukan || "-";
 
       const htmlLaporanWord = `
-        <div id="dokumenLaporanSiasatanWord" class="kertas-borang-aduan" style="padding: 1.5cm 2cm 1.8cm 2cm; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
+        <div id="dokumenLaporanSiasatanWord" class="kertas-borang-aduan laporan-siasatan-print" style="padding: 1.5cm 2cm 1.8cm 2cm; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
           <!-- JADUAL HEADER KIRI ATAS (JARAK 0.75CM ATAS & 0.75CM KIRI, GARISAN PUDAR) -->
           <table style="border-collapse: collapse; font-size: 9.5pt; margin: -0.75cm 0 18px -1.25cm; min-width: 270px;">
             <tr>
