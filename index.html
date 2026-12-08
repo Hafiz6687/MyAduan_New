@@ -2338,29 +2338,30 @@ Portal rasmi : jtksm.mohr.gov.my
         </div>
       </div>
 
-      <!-- SENARAI HASIL CARIAN PANTAS -->
+      <!-- SENARAI HASIL CARIAN PANTAS (PILIHAN BERGANDA / CHECKBOX) -->
       <div style="margin-bottom: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-          <span style="font-size: 12px; font-weight: 600; color: #475569;">Pilih daripada senarai rujukan di bawah (klik untuk isi automatik):</span>
-          <button
-            type="button"
-            style="background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; color: #334155; cursor: pointer;"
-            onclick="pilihKesalahanManual()"
-          >
-            ✏️ Lain-lain (Input Manual)
-          </button>
+          <span style="font-size: 12px; font-weight: 600; color: #475569;">Tandakan (✓) satu atau lebih kesalahan daripada senarai rujukan di bawah:</span>
+          <span
+            id="badgeBilanganDipilih"
+            style="font-size: 11.5px; font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 2px 9px; border-radius: 999px;"
+          >0 dipilih</span>
         </div>
         <div
           id="senaraiHasilCarianKesalahan"
-          style="max-height: 190px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 6px;"
+          style="max-height: 210px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 6px;"
         ></div>
       </div>
 
       <hr class="dashed-divider" style="margin: 12px 0;" />
 
-      <!-- MEDAN PERUNTUKAN SEKSYEN & PERIHAL KESALAHAN -->
+      <div style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 8px;">
+        Atau / Tambahan Input Manual (jika kesalahan tiada dalam senarai di atas):
+      </div>
+
+      <!-- MEDAN PERUNTUKAN SEKSYEN & PERIHAL KESALAHAN (MANUAL) -->
       <div style="margin-bottom: 12px;">
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Peruntukan Seksyen / Akta <span class="req">*</span></label>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Peruntukan Seksyen / Akta</label>
         <input
           type="text"
           id="inputSeksyenKesalahan"
@@ -2370,10 +2371,10 @@ Portal rasmi : jtksm.mohr.gov.my
       </div>
 
       <div>
-        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Perihal / Fakta Kesalahan Dikesan <span class="req">*</span></label>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px;">Perihal / Fakta Kesalahan Dikesan</label>
         <textarea
           id="inputPerihalKesalahan"
-          rows="3"
+          rows="2"
           class="form-control"
           placeholder="Nyatakan perihal kesalahan dan fakta khusus kes..."
         ></textarea>
@@ -7432,14 +7433,35 @@ Portal rasmi : jtksm.mohr.gov.my
       }
     ];
 
+    let indeksKesalahanDipilih = new Set();
+
     function bukaModalKesalahanLain() {
+      indeksKesalahanDipilih.clear();
       document.getElementById("cariKesalahanKeyword").value = "";
       document.getElementById("tapisKategoriKesalahan").value = "";
       document.getElementById("inputSeksyenKesalahan").value = "";
       document.getElementById("inputPerihalKesalahan").value = "";
+      kemaskiniBadgeKesalahanDipilih();
       tapisSenaraiKesalahan();
       document.getElementById("modalKesalahanLain").style.display = "flex";
       setTimeout(() => document.getElementById("cariKesalahanKeyword").focus(), 50);
+    }
+
+    function kemaskiniBadgeKesalahanDipilih() {
+      const badge = document.getElementById("badgeBilanganDipilih");
+      if (badge) {
+        badge.textContent = `${indeksKesalahanDipilih.size} dipilih`;
+      }
+    }
+
+    function togolPilihKesalahan(idxAsal) {
+      if (indeksKesalahanDipilih.has(idxAsal)) {
+        indeksKesalahanDipilih.delete(idxAsal);
+      } else {
+        indeksKesalahanDipilih.add(idxAsal);
+      }
+      kemaskiniBadgeKesalahanDipilih();
+      tapisSenaraiKesalahan();
     }
 
     function tapisSenaraiKesalahan() {
@@ -7460,60 +7482,82 @@ Portal rasmi : jtksm.mohr.gov.my
 
       if (hasil.length === 0) {
         box.innerHTML =
-          '<div style="padding: 12px; text-align: center; font-size: 12.5px; color: #64748b; font-style: italic;">Tiada padanan ditemui. Klik "Lain-lain (Input Manual)" di atas untuk menaip sendiri.</div>';
+          '<div style="padding: 12px; text-align: center; font-size: 12.5px; color: #64748b; font-style: italic;">Tiada padanan ditemui. Anda boleh terus menaip di ruangan manual di bawah.</div>';
         return;
       }
 
       box.innerHTML = hasil
         .map((item) => {
           const idxAsal = SENARAI_KESALAHAN_AKTA.indexOf(item);
+          const isChecked = indeksKesalahanDipilih.has(idxAsal);
+          const bgStyle = isChecked ? "background-color: #dbeafe;" : "background-color: transparent;";
           return `
             <div
-              onclick="pilihItemKesalahan(${idxAsal})"
-              style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer; border-radius: 6px; transition: background-color 0.15s;"
-              onmouseover="this.style.backgroundColor='#dbeafe';"
-              onmouseout="this.style.backgroundColor='transparent';"
+              onclick="togolPilihKesalahan(${idxAsal})"
+              style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer; border-radius: 6px; transition: background-color 0.15s; ${bgStyle}"
+              onmouseover="if(!${isChecked}) this.style.backgroundColor='#eff6ff';"
+              onmouseout="this.style.backgroundColor='${isChecked ? "#dbeafe" : "transparent"}';"
             >
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <span style="font-weight: 700; font-size: 12.5px; color: #1e40af;">${item.seksyen}</span>
-                <span style="font-size: 10.5px; background: #e2e8f0; color: #334155; padding: 1px 7px; border-radius: 999px;">${item.kategori}</span>
+              <input
+                type="checkbox"
+                ${isChecked ? "checked" : ""}
+                onclick="event.stopPropagation(); togolPilihKesalahan(${idxAsal});"
+                style="margin-top: 3px; width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;"
+              />
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span style="font-weight: 700; font-size: 12.5px; color: #1e40af;">${item.seksyen}</span>
+                  <span style="font-size: 10.5px; background: #e2e8f0; color: #334155; padding: 1px 7px; border-radius: 999px;">${item.kategori}</span>
+                </div>
+                <div style="font-size: 12px; color: #334155; margin-top: 2px; line-height: 1.35;">${item.perihal}</div>
               </div>
-              <div style="font-size: 12px; color: #334155; margin-top: 2px; line-height: 1.35;">${item.perihal}</div>
             </div>
           `;
         })
         .join("");
     }
 
-    function pilihItemKesalahan(idxAsal) {
-      const item = SENARAI_KESALAHAN_AKTA[idxAsal];
-      if (!item) return;
-      document.getElementById("inputSeksyenKesalahan").value = item.seksyen;
-      document.getElementById("inputPerihalKesalahan").value = item.perihal;
-      document.getElementById("inputPerihalKesalahan").focus();
-    }
-
-    function pilihKesalahanManual() {
-      document.getElementById("inputSeksyenKesalahan").value = "";
-      document.getElementById("inputPerihalKesalahan").value = "";
-      document.getElementById("inputSeksyenKesalahan").focus();
-    }
-
     function simpanKesalahanLain() {
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       if (!rekod) return;
 
-      const seksyen = document.getElementById("inputSeksyenKesalahan").value.trim();
-      const perihal = document.getElementById("inputPerihalKesalahan").value.trim();
+      const seksyenManual = document.getElementById("inputSeksyenKesalahan").value.trim();
+      const perihalManual = document.getElementById("inputPerihalKesalahan").value.trim();
 
-      if (!seksyen || !perihal) {
-        alert("Sila lengkapkan Peruntukan Seksyen / Akta dan Perihal Kesalahan sebelum menyimpan.");
+      if ((seksyenManual && !perihalManual) || (!seksyenManual && perihalManual)) {
+        alert("Sila lengkapkan kedua-dua ruangan Peruntukan Seksyen / Akta dan Perihal Kesalahan bagi input manual.");
+        return;
+      }
+
+      if (indeksKesalahanDipilih.size === 0 && !seksyenManual) {
+        alert("Sila tandakan (✓) sekurang-kurangnya satu kesalahan daripada senarai atau isi ruangan manual di bawah.");
         return;
       }
 
       if (!Array.isArray(rekod.kesalahanLain)) rekod.kesalahanLain = [];
-      rekod.kesalahanLain.push({ seksyen, perihal });
 
+      // Masukkan semua kesalahan yang ditanda (✓) daripada senarai rujukan
+      Array.from(indeksKesalahanDipilih)
+        .sort((a, b) => a - b)
+        .forEach((idxAsal) => {
+          const item = SENARAI_KESALAHAN_AKTA[idxAsal];
+          if (item) {
+            rekod.kesalahanLain.push({
+              seksyen: item.seksyen,
+              perihal: item.perihal
+            });
+          }
+        });
+
+      // Masukkan juga kesalahan manual jika diisi
+      if (seksyenManual && perihalManual) {
+        rekod.kesalahanLain.push({
+          seksyen: seksyenManual,
+          perihal: perihalManual
+        });
+      }
+
+      indeksKesalahanDipilih.clear();
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
       document.getElementById("modalKesalahanLain").style.display = "none";
       bukaPaparanLaporan(indexLaporanSemasa);
