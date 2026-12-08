@@ -2293,7 +2293,14 @@ Portal rasmi : jtksm.mohr.gov.my
         ></textarea>
       </div>
 
-      <!-- MODAL TAMBAH CADANGAN SIASATAN -->
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalKesalahanLain').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanKesalahanLain()">✔ Simpan Kesalahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH CADANGAN SIASATAN -->
   <div class="modal-backdrop" id="modalCadanganKes">
     <div class="modal-dialog" style="max-width: 580px;">
       <div class="modal-header">📌 Tambah Cadangan Siasatan</div>
