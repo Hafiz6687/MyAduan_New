@@ -733,7 +733,10 @@
       }
       @page laporanSiasatan {
         size: A4 portrait;
-        margin: 0mm;
+        margin: 2cm 0.5cm;
+      }
+      @page laporanSiasatan:first {
+        margin: 0.75cm 0.5cm 2cm 0.5cm;
       }
       body {
         background: #ffffff;
@@ -757,6 +760,12 @@
       }
       .kertas-borang-aduan.laporan-siasatan-print {
         page: laporanSiasatan;
+      }
+      .laporan-siasatan-print .ls-header-wrap {
+        padding: 0 !important;
+      }
+      .laporan-siasatan-print .ls-content-wrap {
+        padding: 0 2cm !important;
       }
     }
     /* =======================================================================
@@ -8043,7 +8052,7 @@ Portal rasmi : jtksm.mohr.gov.my
       const htmlLaporanWord = `
         <div id="dokumenLaporanSiasatanWord" class="kertas-borang-aduan laporan-siasatan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
           <!-- BAHAGIAN HEADER TERPISAH (MARGIN 0.75CM ATAS & 0.5CM KIRI/KANAN) -->
-          <div style="padding: 0.75cm 0.5cm 0 0.5cm;">
+          <div class="ls-header-wrap" style="padding: 0.75cm 0.5cm 0 0.5cm;">
             <table style="border-collapse: collapse; font-size: 9.5pt; margin: 0 0 16px 0; min-width: 270px;">
               <tr>
                 <td style="border: 1px solid #e5e7eb; padding: 3px 8px; width: 145px;">Tarikh Siasatan</td>
@@ -8060,8 +8069,8 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
           </div>
 
-          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2CM KIRI/KANAN & 1.8CM BAWAH) -->
-          <div style="padding: 0 2cm 1.8cm 2cm;">
+          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN & 2CM BAWAH) -->
+          <div class="ls-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm;">
             <!-- TAJUK UTAMA & GARIS MELINTANG PENUH MARJIN KIRI KE KANAN -->
             <div style="text-align: center; font-weight: bold; font-size: 11.5pt; text-transform: uppercase; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 1.5px solid #000000; width: 100%; line-height: 1.4;">
               LAPORAN SIASATAN YANG TELAH DIJALANKAN KE ATAS ADUAN TERHADAP<br />
