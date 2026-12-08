@@ -727,6 +727,10 @@
         size: A4 portrait;
         margin: 8mm;
       }
+      @page telekerja {
+        size: A4 portrait;
+        margin: 1.2cm 1.5cm;
+      }
       body {
         background: #ffffff;
       }
@@ -743,6 +747,9 @@
         padding: 0 !important;
         width: 100% !important;
         min-height: auto !important;
+      }
+      .kertas-borang-aduan.borang-telekerja-print {
+        page: telekerja;
       }
     }
     /* =======================================================================
@@ -8626,7 +8633,7 @@ Portal rasmi : jtksm.mohr.gov.my
       const masaRingkas = `${jam}.${minit} ${ampmLower}`;
 
       const htmlBorang = `
-        <div class="kertas-borang-aduan">
+        <div class="kertas-borang-aduan borang-telekerja-print">
           <div class="ba-header">
             <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" alt="Jata Negara" />
             <div class="ba-header-title">JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA</div>
