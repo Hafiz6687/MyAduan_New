@@ -3959,10 +3959,18 @@ Portal rasmi : jtksm.mohr.gov.my
       alert(`Status siasatan bagi ${rekod.noRujukan} berjaya dikemaskini kepada "${statusBaru}".`);
     }
 
-    function bukaPaparanLaporan(index, kekalSkrol = false) {
+    function bukaPaparanLaporan(index) {
       const rekod = senaraiAduanDidaftarkan[index];
       if (!rekod) return;
-      const posisiSkrolSemasa = window.scrollY;
+
+      const viewLaporanEl = document.getElementById("view-laporan-aduan");
+      const mainContainer = document.querySelector(".main-content");
+      const sedangPaparLaporanSama =
+        viewLaporanEl &&
+        viewLaporanEl.style.display === "block" &&
+        indexLaporanSemasa === index;
+      const posisiSkrolMain = mainContainer ? mainContainer.scrollTop : 0;
+      const posisiSkrolWindow = window.scrollY;
 
       indexLaporanSemasa = index;
       const d = rekod.dataMentah || {};
@@ -5070,9 +5078,13 @@ Portal rasmi : jtksm.mohr.gov.my
       containerLaporan.innerHTML = susunanFinal.map((id) => blokLaporanMap[id]).join("");
       aktifkanDragDropBahagianLaporan(containerLaporan);
 
-      if (kekalSkrol) {
-        window.scrollTo({ top: posisiSkrolSemasa, behavior: "instant" });
+      if (sedangPaparLaporanSama) {
+        requestAnimationFrame(() => {
+          if (mainContainer) mainContainer.scrollTop = posisiSkrolMain;
+          window.scrollTo({ top: posisiSkrolWindow, behavior: "instant" });
+        });
       } else {
+        if (mainContainer) mainContainer.scrollTop = 0;
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
