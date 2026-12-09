@@ -2174,6 +2174,7 @@ Portal rasmi : jtksm.mohr.gov.my
       <div class="preview-toolbar-actions">
         <button type="button" id="btnPreviewKemaskini" class="btn-cancel" onclick="tutupPreviewBorangAduan()">✏️ Kemaskini</button>
         <button type="button" id="btnPreviewKemaskiniRekod" class="btn-cancel" style="display: none;" onclick="kemaskiniRekodDariSenarai()">✏️ Kemaskini</button>
+        <button type="button" id="btnPreviewKemaskiniTindakan" class="btn-cancel" style="display: none;" onclick="kemaskiniTindakanDariPreview()">✏️ Kemaskini</button>
         <button type="button" id="btnPreviewMuatTurunWord" class="btn-success" style="display: none; background-color: #0284c7;" onclick="muatTurunWordLaporanSiasatan()">📥 Muat Turun Word</button>
         <button type="button" id="btnPreviewCetak" class="btn-primary" onclick="cetakBorangAduan()">🖨️ Cetak Borang Aduan</button>
         <button type="button" id="btnPreviewSelesai" class="btn-success" onclick="selesaiDaftarAduan()">✅ Selesai</button>
@@ -8107,7 +8108,10 @@ Portal rasmi : jtksm.mohr.gov.my
       return `${hh}:${mmStr} ${tempoh}`;
     }
 
-    function bukaModalTindakanPengurusan(jenisTindakan) {
+    let indexLogSejarahSemasa = -1;
+
+    function bukaModalTindakanPengurusan(jenisTindakan, idxLogEdit = -1) {
+      indexLogSejarahSemasa = idxLogEdit;
       const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
       const now = new Date();
       const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -8120,37 +8124,57 @@ Portal rasmi : jtksm.mohr.gov.my
       const wrapStd = document.getElementById("borangTindakanStandardWrap");
 
       if (jenisTindakan === "PMK Aduan") {
-        document.getElementById("tajukModalTindakanPengurusan").textContent = "📋 Pemberitahuan Pemeriksaan ke atas Aduan (PMK Aduan)";
+        document.getElementById("tajukModalTindakanPengurusan").textContent =
+          idxLogEdit >= 0
+            ? "✏️ Kemaskini Pemberitahuan Pemeriksaan ke atas Aduan (PMK Aduan)"
+            : "📋 Pemberitahuan Pemeriksaan ke atas Aduan (PMK Aduan)";
         wrapPmk.style.display = "block";
         wrapStd.style.display = "none";
 
-        const nomborAkhir = (rekod?.noRujukan || "0001").split("/").pop();
-        document.getElementById("pmkNoRujukan").value = `ADN/10103/${now.getFullYear()}/${nomborAkhir}`;
-        document.getElementById("pmkTarikhSurat").value = todayIso;
-        document.getElementById("pmkTarikhHadir").value = hadirIso;
-        document.getElementById("pmkMasaHadir").value = "10:30";
-        document.getElementById("pmkBilPekerja").value = 3;
+        const logSediaAda =
+          idxLogEdit >= 0 && Array.isArray(rekod?.sejarahTindakan)
+            ? rekod.sejarahTindakan[idxLogEdit]
+            : null;
+        const dataPmkLama = logSediaAda?.dataPmk || null;
 
-        // Auto-isi perkara aduan daripada Maklumat Tuntutan kes semasa
+        const nomborAkhir = (rekod?.noRujukan || "0001").split("/").pop();
+        document.getElementById("pmkNoRujukan").value =
+          dataPmkLama?.noRujukan || `ADN/10103/${now.getFullYear()}/${nomborAkhir}`;
+        document.getElementById("pmkTarikhSurat").value = dataPmkLama?.tarikhSurat || todayIso;
+        document.getElementById("pmkTarikhHadir").value = dataPmkLama?.tarikhHadir || hadirIso;
+        document.getElementById("pmkMasaHadir").value = dataPmkLama?.masaHadir || "10:30";
+        document.getElementById("pmkBilPekerja").value = dataPmkLama?.bilPekerja || 3;
+
+        // Isi senarai perkara aduan (dari data lama jika mod kemaskini, atau dari Maklumat Tuntutan)
         const boxPerkara = document.getElementById("senaraiInputPmkPerkara");
         boxPerkara.innerHTML = "";
-        const d = rekod?.dataMentah || {};
-        if (d.modBorang === "TELEKERJA") {
-          tambahBarisPmkPerkara(d.tkButiranAduan || "Aduan melalui Telekerja");
-        } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
-          d.senaraiAduan.forEach((item) => {
-            tambahBarisPmkPerkara(item.jenis);
-          });
+        if (dataPmkLama && Array.isArray(dataPmkLama.perkaraList) && dataPmkLama.perkaraList.length > 0) {
+          dataPmkLama.perkaraList.forEach((p) => tambahBarisPmkPerkara(p));
         } else {
-          tambahBarisPmkPerkara("");
+          const d = rekod?.dataMentah || {};
+          if (d.modBorang === "TELEKERJA") {
+            tambahBarisPmkPerkara(d.tkButiranAduan || "Aduan melalui Telekerja");
+          } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
+            d.senaraiAduan.forEach((item) => tambahBarisPmkPerkara(item.jenis));
+          } else {
+            tambahBarisPmkPerkara("");
+          }
         }
 
-        // Auto-isi senarai dokumen standard Perenggan 4
+        // Isi senarai dokumen (pulihkan pilihan lama jika mod kemaskini)
         const boxDokumen = document.getElementById("senaraiInputPmkDokumen");
         boxDokumen.innerHTML = "";
-        SENARAI_DOKUMEN_PMK_DEFAULT.forEach((dok) => {
-          tambahBarisPmkDokumen(dok, true);
-        });
+        if (dataPmkLama && Array.isArray(dataPmkLama.semuaDokumen)) {
+          dataPmkLama.semuaDokumen.forEach((dokObj) => {
+            tambahBarisPmkDokumen(dokObj.teks, dokObj.checked);
+          });
+        } else if (dataPmkLama && Array.isArray(dataPmkLama.dokumenList)) {
+          dataPmkLama.dokumenList.forEach((dokTeks) => tambahBarisPmkDokumen(dokTeks, true));
+        } else {
+          SENARAI_DOKUMEN_PMK_DEFAULT.forEach((dok) => {
+            tambahBarisPmkDokumen(dok, true);
+          });
+        }
       } else {
         document.getElementById("tajukModalTindakanPengurusan").textContent = `Tindakan: ${jenisTindakan}`;
         wrapPmk.style.display = "none";
@@ -8383,12 +8407,17 @@ Portal rasmi : jtksm.mohr.gov.my
       `;
     }
 
-    function bukaPreviewDokumenTindakan(htmlDokumen, tajukBar = "📄 Preview Surat Rasmi") {
+    function bukaPreviewDokumenTindakan(htmlDokumen, tajukBar = "📄 Preview Surat Rasmi", idxLog = -1) {
+      indexLogSejarahSemasa = idxLog;
       const toolbarTitle = document.querySelector("#modalPreviewBorangAduan .preview-toolbar > div:first-child");
       if (toolbarTitle) toolbarTitle.textContent = tajukBar;
 
       document.getElementById("btnPreviewKemaskini").style.display = "none";
       document.getElementById("btnPreviewKemaskiniRekod").style.display = "none";
+      const btnKemaskiniTindakan = document.getElementById("btnPreviewKemaskiniTindakan");
+      if (btnKemaskiniTindakan) {
+        btnKemaskiniTindakan.style.display = idxLog >= 0 ? "inline-block" : "none";
+      }
       document.getElementById("btnPreviewSelesai").style.display = "none";
       document.getElementById("btnPreviewTutup").style.display = "inline-block";
 
@@ -8402,12 +8431,24 @@ Portal rasmi : jtksm.mohr.gov.my
       document.getElementById("modalPreviewBorangAduan").style.display = "flex";
     }
 
+    function kemaskiniTindakanDariPreview() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || indexLogSejarahSemasa < 0) return;
+      const log = Array.isArray(rekod.sejarahTindakan)
+        ? rekod.sejarahTindakan[indexLogSejarahSemasa]
+        : null;
+      if (!log) return;
+
+      document.getElementById("modalPreviewBorangAduan").style.display = "none";
+      bukaModalTindakanPengurusan(log.status || "PMK Aduan", indexLogSejarahSemasa);
+    }
+
     function janaDokumenDariSejarah(idxRekod, idxLog) {
       const rekod = senaraiAduanDidaftarkan[idxRekod];
       if (!rekod) return;
       const log = Array.isArray(rekod.sejarahTindakan) ? rekod.sejarahTindakan[idxLog] : null;
       if (log && log.htmlDokumen) {
-        bukaPreviewDokumenTindakan(log.htmlDokumen, `📄 Preview ${log.status}`);
+        bukaPreviewDokumenTindakan(log.htmlDokumen, `📄 Preview ${log.status}`, idxLog);
       } else {
         paparRekodAduan(idxRekod);
       }
@@ -8435,11 +8476,17 @@ Portal rasmi : jtksm.mohr.gov.my
           .filter(Boolean);
 
         const dokumenList = [];
+        const semuaDokumen = [];
         document.querySelectorAll("#senaraiInputPmkDokumen > div").forEach((row) => {
           const chk = row.querySelector(".chk-pmk-dokumen");
           const inp = row.querySelector(".input-pmk-dokumen");
-          if (chk && chk.checked && inp && inp.value.trim()) {
-            dokumenList.push(inp.value.trim());
+          const teksDok = inp ? inp.value.trim() : "";
+          if (teksDok) {
+            const isChecked = !!(chk && chk.checked);
+            semuaDokumen.push({ teks: teksDok, checked: isChecked });
+            if (isChecked) {
+              dokumenList.push(teksDok);
+            }
           }
         });
 
@@ -8459,28 +8506,46 @@ Portal rasmi : jtksm.mohr.gov.my
           masaHadir,
           bilPekerja,
           perkaraList,
-          dokumenList
+          dokumenList,
+          semuaDokumen
         };
 
         const htmlSuratPmk = binaHtmlSuratPmkAduan(rekod, dataPmk);
         const ringkasanCatatan = `Ruj: ${noRujukan} | Hadir siasatan pada ${formatTarikhMY(tarikhHadir)} jam ${formatMasaMY(masaHadir)}.`;
 
         if (!Array.isArray(rekod.sejarahTindakan)) rekod.sejarahTindakan = [];
-        rekod.sejarahTindakan.unshift({
-          tarikh: tarikhSurat,
-          status: "PMK Aduan",
-          catatan: ringkasanCatatan,
-          pegawai: namaPegawai,
-          htmlDokumen: htmlSuratPmk
-        });
 
+        let idxLogTerkini = 0;
+        if (indexLogSejarahSemasa >= 0 && rekod.sejarahTindakan[indexLogSejarahSemasa]) {
+          rekod.sejarahTindakan[indexLogSejarahSemasa] = {
+            tarikh: tarikhSurat,
+            status: "PMK Aduan",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            htmlDokumen: htmlSuratPmk,
+            dataPmk
+          };
+          idxLogTerkini = indexLogSejarahSemasa;
+        } else {
+          rekod.sejarahTindakan.unshift({
+            tarikh: tarikhSurat,
+            status: "PMK Aduan",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            htmlDokumen: htmlSuratPmk,
+            dataPmk
+          });
+          idxLogTerkini = 0;
+        }
+
+        indexLogSejarahSemasa = -1;
         rekod.tarikhTindakan = tarikhSurat;
         rekod.catatanKes = `PMK Aduan: ${ringkasanCatatan}`;
 
         localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
         document.getElementById("modalTindakanPengurusan").style.display = "none";
         bukaPaparanLaporan(indexLaporanSemasa);
-        bukaPreviewDokumenTindakan(htmlSuratPmk, "📄 Preview Surat PMK Aduan");
+        bukaPreviewDokumenTindakan(htmlSuratPmk, "📄 Preview Surat PMK Aduan", idxLogTerkini);
         return;
       }
 
