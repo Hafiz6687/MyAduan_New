@@ -8075,15 +8075,15 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     const SENARAI_DOKUMEN_PMK_DEFAULT = [
-      "Kontrak perkhidmatan pekerja;",
-      "Penyata gaji pekerja bagi 3 bulan terkini;",
-      "Rekod kehadiran pekerja (punch card / buku log dll.) bagi 3 bulan terkini;",
-      "Jadual kerja pekerja bagi 3 bulan terkini;",
-      "Rekod cuti sakit pekerja tahun semasa dan tahun sebelumnya;",
-      "Rekod cuti tahunan pekerja tahun semasa dan tahun sebelumnya;",
-      "Senarai cuti kelepasan am tahun semasa;",
-      "Dokumen caruman KWSP dan PERKESO terkini; dan",
-      "Lampiran A (disertakan untuk dilengkapkan dan dikembalikan)."
+      { teks: "Kontrak perkhidmatan pekerja;", ikutBilPekerja: true },
+      { teks: "Penyata gaji pekerja bagi 3 bulan terkini;", ikutBilPekerja: true },
+      { teks: "Rekod kehadiran pekerja (punch card / buku log dll.) bagi 3 bulan terkini;", ikutBilPekerja: true },
+      { teks: "Jadual kerja pekerja bagi 3 bulan terkini;", ikutBilPekerja: true },
+      { teks: "Rekod cuti sakit pekerja tahun semasa dan tahun sebelumnya;", ikutBilPekerja: true },
+      { teks: "Rekod cuti tahunan pekerja tahun semasa dan tahun sebelumnya;", ikutBilPekerja: true },
+      { teks: "Senarai cuti kelepasan am tahun semasa;", ikutBilPekerja: false },
+      { teks: "Dokumen caruman KWSP dan PERKESO terkini; dan", ikutBilPekerja: true },
+      { teks: "Lampiran A (disertakan untuk dilengkapkan dan dikembalikan).", ikutBilPekerja: false }
     ];
 
     function tambahBarisPmkPerkara(nilai = "") {
@@ -8100,7 +8100,7 @@ Portal rasmi : jtksm.mohr.gov.my
       container.appendChild(row);
     }
 
-    function tambahBarisPmkDokumen(nilai = "", checked = true) {
+    function tambahBarisPmkDokumen(nilai = "", checked = true, ikutBilPekerja = true) {
       const container = document.getElementById("senaraiInputPmkDokumen");
       if (!container) return;
       const row = document.createElement("div");
@@ -8108,11 +8108,36 @@ Portal rasmi : jtksm.mohr.gov.my
       row.style.gap = "8px";
       row.style.alignItems = "center";
       row.innerHTML = `
-        <input type="checkbox" class="chk-pmk-dokumen" ${checked ? "checked" : ""} style="width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;" />
+        <input type="checkbox" class="chk-pmk-dokumen" ${checked ? "checked" : ""} style="width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;" title="Sertakan dalam surat" />
         <input type="text" class="form-control input-pmk-dokumen" style="padding: 6px 10px; font-size: 12.5px;" value="${nilai.replace(/"/g, "&quot;")}" />
+        <label style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; padding: 4px 8px; border-radius: 6px; border: 1px solid ${ikutBilPekerja ? "#93c5fd" : "#cbd5e1"}; background: ${ikutBilPekerja ? "#eff6ff" : "#f1f5f9"}; color: ${ikutBilPekerja ? "#1d4ed8" : "#64748b"}; cursor: pointer; user-select: none;" title="Tandakan jika dokumen ini perlu disediakan mengikut bilangan pekerja sampel">
+          <input type="checkbox" class="chk-pmk-ikut-pekerja" ${ikutBilPekerja ? "checked" : ""} onchange="this.parentElement.style.borderColor = this.checked ? '#93c5fd' : '#cbd5e1'; this.parentElement.style.background = this.checked ? '#eff6ff' : '#f1f5f9'; this.parentElement.style.color = this.checked ? '#1d4ed8' : '#64748b';" style="width: 13px; height: 13px; accent-color: #2563eb; cursor: pointer;" />
+          👥 Pekerja
+        </label>
         <button type="button" class="btn-sm-del" style="padding: 6px 9px;" onclick="this.parentElement.remove()" title="Hapus">🗑️</button>
       `;
       container.appendChild(row);
+    }
+
+    function formatJulatNomborPerkara4(senaraiIndeks) {
+      if (!Array.isArray(senaraiIndeks) || senaraiIndeks.length === 0) return "";
+      const segmen = [];
+      let mula = senaraiIndeks[0];
+      let akhir = senaraiIndeks[0];
+
+      for (let i = 1; i < senaraiIndeks.length; i++) {
+        if (senaraiIndeks[i] === akhir + 1) {
+          akhir = senaraiIndeks[i];
+        } else {
+          segmen.push(mula === akhir ? `4.${mula}` : `4.${mula} sehingga 4.${akhir}`);
+          mula = akhir = senaraiIndeks[i];
+        }
+      }
+      segmen.push(mula === akhir ? `4.${mula}` : `4.${mula} sehingga 4.${akhir}`);
+
+      if (segmen.length === 1) return segmen[0];
+      if (segmen.length === 2) return `${segmen[0]} dan ${segmen[1]}`;
+      return `${segmen.slice(0, -1).join(", ")} dan ${segmen[segmen.length - 1]}`;
     }
 
     function formatMasaMY(masa24) {
@@ -8182,13 +8207,14 @@ Portal rasmi : jtksm.mohr.gov.my
         boxDokumen.innerHTML = "";
         if (dataPmkLama && Array.isArray(dataPmkLama.semuaDokumen)) {
           dataPmkLama.semuaDokumen.forEach((dokObj) => {
-            tambahBarisPmkDokumen(dokObj.teks, dokObj.checked);
+            const ikutPekerja = dokObj.ikutBilPekerja !== undefined ? dokObj.ikutBilPekerja : true;
+            tambahBarisPmkDokumen(dokObj.teks, dokObj.checked, ikutPekerja);
           });
         } else if (dataPmkLama && Array.isArray(dataPmkLama.dokumenList)) {
-          dataPmkLama.dokumenList.forEach((dokTeks) => tambahBarisPmkDokumen(dokTeks, true));
+          dataPmkLama.dokumenList.forEach((dokTeks) => tambahBarisPmkDokumen(dokTeks, true, true));
         } else {
           SENARAI_DOKUMEN_PMK_DEFAULT.forEach((dok) => {
-            tambahBarisPmkDokumen(dok, true);
+            tambahBarisPmkDokumen(dok.teks, true, dok.ikutBilPekerja);
           });
         }
       } else {
@@ -8288,8 +8314,16 @@ Portal rasmi : jtksm.mohr.gov.my
 
       // Senarai Dokumen 4.1, 4.2... (spacing ikut format Laporan Siasatan)
       const dokumenList = dataPmk.dokumenList || [];
+      const dokumenIkutPekerjaFlags = Array.isArray(dataPmk.dokumenIkutPekerjaFlags)
+        ? dataPmk.dokumenIkutPekerjaFlags
+        : dokumenList.map(() => true);
+
+      const indeksIkutPekerja = [];
       const dokumenRowsHTML = dokumenList
         .map((teks, idx) => {
+          if (dokumenIkutPekerjaFlags[idx]) {
+            indeksIkutPekerja.push(idx + 1);
+          }
           let bersih = teks.trim().replace(/(;\s*dan|[;.])+$/i, "");
           const tandaAkhir =
             idx === dokumenList.length - 1
@@ -8306,7 +8340,12 @@ Portal rasmi : jtksm.mohr.gov.my
         })
         .join("");
 
-      const rujukanAkhir4 = dokumenList.length > 0 ? `4.${dokumenList.length}` : "4.9";
+      const teksJulatPerkara4 = formatJulatNomborPerkara4(indeksIkutPekerja);
+      const ayatBilPekerjaHTML = teksJulatPerkara4
+        ? `<div style="margin-left: 34px; margin-bottom: 12px; text-align: justify;">
+             Dokumen atau maklumat di perkara ${teksJulatPerkara4} hendaklah disediakan untuk <strong>${dataPmk.bilPekerja} orang pekerja</strong>.
+           </div>`
+        : `<div style="margin-bottom: 6px;"></div>`;
 
       return `
         <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.25; color: #000000;">
@@ -8424,9 +8463,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
               ${dokumenRowsHTML}
             </table>
-            <div style="margin-left: 34px; margin-bottom: 12px; text-align: justify;">
-              Dokumen atau maklumat di perkara 4.1 sehingga ${rujukanAkhir4} hendaklah disediakan untuk <strong>${dataPmk.bilPekerja} orang pekerja</strong>.
-            </div>
+            ${ayatBilPekerjaHTML}
 
             <!-- PERENGGAN 5 HINGGA 8 -->
             <div style="margin-bottom: 6px; text-align: justify;">
@@ -8534,16 +8571,20 @@ Portal rasmi : jtksm.mohr.gov.my
           .filter(Boolean);
 
         const dokumenList = [];
+        const dokumenIkutPekerjaFlags = [];
         const semuaDokumen = [];
         document.querySelectorAll("#senaraiInputPmkDokumen > div").forEach((row) => {
           const chk = row.querySelector(".chk-pmk-dokumen");
+          const chkPekerja = row.querySelector(".chk-pmk-ikut-pekerja");
           const inp = row.querySelector(".input-pmk-dokumen");
           const teksDok = inp ? inp.value.trim() : "";
           if (teksDok) {
             const isChecked = !!(chk && chk.checked);
-            semuaDokumen.push({ teks: teksDok, checked: isChecked });
+            const isIkutPekerja = !!(chkPekerja && chkPekerja.checked);
+            semuaDokumen.push({ teks: teksDok, checked: isChecked, ikutBilPekerja: isIkutPekerja });
             if (isChecked) {
               dokumenList.push(teksDok);
+              dokumenIkutPekerjaFlags.push(isIkutPekerja);
             }
           }
         });
@@ -8565,6 +8606,7 @@ Portal rasmi : jtksm.mohr.gov.my
           bilPekerja,
           perkaraList,
           dokumenList,
+          dokumenIkutPekerjaFlags,
           semuaDokumen
         };
 
