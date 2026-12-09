@@ -799,6 +799,26 @@
       .saman-borang-f-print .pmk-content-wrap {
         padding: 0 1cm !important;
       }
+      .helaian-a4-berasingan {
+        box-shadow: none !important;
+        margin-bottom: 0 !important;
+        min-height: auto !important;
+        width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+
+    .helaian-a4-berasingan {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      margin-bottom: 24px;
+      color: #000000;
+    }
+
+    .helaian-a4-berasingan:last-child {
+      margin-bottom: 0;
     }
     /* =======================================================================
        GAYA PAPARAN TERPERINCI LAPORAN ADUAN
@@ -9173,7 +9193,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
         halamanMemoHTML = `
           <!-- MUKA SURAT 1: MEMO PENYERAHAN SAMAN LUAR KAWASAN -->
-          <div style="page-break-after: always; break-after: page;">
+          <div class="helaian-a4-berasingan" style="page-break-after: always; break-after: page;">
             <div class="pmk-header-wrap" style="padding: 1.25cm 1.25cm 0 1.25cm;">
               <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 14px;">
                 <tr>
@@ -9294,11 +9314,11 @@ Portal rasmi : jtksm.mohr.gov.my
       }
 
       return `
-        <div class="kertas-borang-aduan saman-borang-f-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #000000;">
+        <div class="kertas-borang-aduan saman-borang-f-print" style="background: transparent; box-shadow: none; padding: 0; min-height: auto; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #000000;">
           ${halamanMemoHTML}
 
           <!-- MUKA SURAT BORANG F: SAMAN -->
-          <div class="saman-page-wrap" style="padding: 1.5cm 2cm; page-break-after: always; break-after: page;">
+          <div class="helaian-a4-berasingan saman-page-wrap" style="padding: 1.5cm 2cm; page-break-after: always; break-after: page;">
             <div style="text-align: center; font-weight: bold; font-size: 11pt; line-height: 1.35; margin-bottom: 14px;">
               BORANG F<br />
               DALAM NEGERI ${dataSf.negeriSaman || "JOHOR DARUL TAKZIM"}<br />
@@ -9383,7 +9403,7 @@ Portal rasmi : jtksm.mohr.gov.my
           </div>
 
           <!-- MUKA SURAT LAMPIRAN SAMAN BORANG F -->
-          <div class="saman-page-wrap" style="padding: 1.5cm 2cm;">
+          <div class="helaian-a4-berasingan saman-page-wrap" style="padding: 1.5cm 2cm;">
             <div style="text-align: center; font-weight: bold; font-size: 11pt; text-decoration: underline; margin-bottom: 16px;">
               LAMPIRAN
             </div>
