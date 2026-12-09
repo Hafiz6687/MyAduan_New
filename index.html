@@ -2493,10 +2493,17 @@ Portal rasmi : jtksm.mohr.gov.my
               </div>
             </div>
             <div style="margin-bottom: 8px;">
-              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Pilih Pejabat Tenaga Kerja Penerima (Dari senarai_ptk.json) <span class="req">*</span></label>
-              <select id="sfMemoPilihPtk" class="form-control" onchange="pilihPtkMemoSamanF()">
-                <option value="">-- Memuatkan senarai Pejabat Tenaga Kerja... --</option>
-              </select>
+              <label for="sfMemoPilihPtk" style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Pilih / Cari Pejabat Tenaga Kerja (PTK) Penerima <span class="req">*</span></label>
+              <input
+                type="text"
+                id="sfMemoPilihPtk"
+                class="form-control"
+                list="senaraiPtkDatalist"
+                placeholder="Taip nama bandar atau negeri (cth: Bangi, Sepang, Johor)..."
+                autocomplete="off"
+                oninput="pilihPtkMemoSamanF()"
+              />
+              <datalist id="senaraiPtkDatalist"></datalist>
             </div>
             <div>
               <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Nama & Alamat Penuh PTK Penerima (Boleh Edit):</label>
@@ -8536,6 +8543,7 @@ Portal rasmi : jtksm.mohr.gov.my
           dataSfLama?.memoRujukan || `ADN/10103/${now.getFullYear()}/${nomborAkhir}`;
         document.getElementById("sfMemoTarikhAkhir").value =
           dataSfLama?.memoTarikhAkhir || memoAkhirIso;
+        document.getElementById("sfMemoPilihPtk").value = dataSfLama?.memoPilihPtk || "";
         document.getElementById("sfMemoAlamatPtk").value = dataSfLama?.memoAlamatPtk || "";
         togolMemoSamanF();
 
@@ -8843,8 +8851,8 @@ Portal rasmi : jtksm.mohr.gov.my
     let senaraiPtkCache = null;
 
     async function muatkanSenaraiPtkJson() {
-      const sel = document.getElementById("sfMemoPilihPtk");
-      if (!sel) return;
+      const datalist = document.getElementById("senaraiPtkDatalist");
+      if (!datalist) return;
 
       if (!senaraiPtkCache) {
         try {
@@ -8862,14 +8870,22 @@ Portal rasmi : jtksm.mohr.gov.my
           senaraiPtkCache = listRaw.map((item) => {
             if (typeof item === "string") {
               const lines = item.split("\n").map((s) => s.trim()).filter(Boolean);
-              return { nama: lines[0] || item, alamatPenuh: item };
+              return {
+                label: lines[0] || item,
+                alamatPenuh: item
+              };
             }
             const nama = (item.nama || item.pejabat || item.name || item.title || "").trim();
+            const negeri = (item.negeri || item.state || "").trim();
             const alamat = (item.alamat || item.address || item.alamat_penuh || "").trim();
+            const label = negeri ? `${nama} (${negeri})` : nama;
             const gabungan = alamat.toUpperCase().startsWith(nama.toUpperCase())
               ? alamat
               : [nama, alamat].filter(Boolean).join("\n");
-            return { nama: nama || gabungan.split("\n")[0], alamatPenuh: gabungan };
+            return {
+              label: label || gabungan.split("\n")[0],
+              alamatPenuh: gabungan
+            };
           });
         } catch (err) {
           console.error("Ralat memuatkan senarai_ptk.json:", err);
@@ -8877,25 +8893,24 @@ Portal rasmi : jtksm.mohr.gov.my
         }
       }
 
-      if (senaraiPtkCache.length === 0) {
-        sel.innerHTML = '<option value="">-- Tiada data PTK ditemui (Sila taip alamat secara manual di bawah) --</option>';
-        return;
-      }
-
-      sel.innerHTML =
-        '<option value="">-- Sila Pilih Pejabat Tenaga Kerja Penerima --</option>' +
-        senaraiPtkCache
-          .map((ptk, idx) => `<option value="${idx}">${ptk.nama}</option>`)
-          .join("");
+      datalist.innerHTML = "";
+      senaraiPtkCache.forEach((ptk) => {
+        const option = document.createElement("option");
+        option.value = ptk.label;
+        datalist.appendChild(option);
+      });
     }
 
     function pilihPtkMemoSamanF() {
-      const sel = document.getElementById("sfMemoPilihPtk");
+      const inp = document.getElementById("sfMemoPilihPtk");
       const boxAlamat = document.getElementById("sfMemoAlamatPtk");
-      if (!sel || !boxAlamat || !senaraiPtkCache) return;
-      const idx = parseInt(sel.value, 10);
-      if (!isNaN(idx) && senaraiPtkCache[idx]) {
-        boxAlamat.value = senaraiPtkCache[idx].alamatPenuh.toUpperCase();
+      if (!inp || !boxAlamat || !senaraiPtkCache) return;
+      const pilihan = inp.value.trim();
+      const padanan = senaraiPtkCache.find(
+        (ptk) => ptk.label.toLowerCase() === pilihan.toLowerCase()
+      );
+      if (padanan) {
+        boxAlamat.value = padanan.alamatPenuh.toUpperCase();
       }
     }
 
@@ -9286,7 +9301,7 @@ Portal rasmi : jtksm.mohr.gov.my
           <div class="saman-page-wrap" style="padding: 1.5cm 2cm; page-break-after: always; break-after: page;">
             <div style="text-align: center; font-weight: bold; font-size: 11pt; line-height: 1.35; margin-bottom: 14px;">
               BORANG F<br />
-              DALAM NEGERI ${negeriSaman}<br />
+              DALAM NEGERI ${dataSf.negeriSaman || "JOHOR DARUL TAKZIM"}<br />
               SAMAN<br />
               <span style="font-weight: normal; font-size: 10pt;">(Di bawah seksyen 79 Akta Kerja 1955)</span>
             </div>
@@ -9624,6 +9639,7 @@ Portal rasmi : jtksm.mohr.gov.my
         const gunaMemo = !!document.getElementById("sfGunaMemo")?.checked;
         const memoRujukan = document.getElementById("sfMemoRujukan").value.trim();
         const memoTarikhAkhir = document.getElementById("sfMemoTarikhAkhir").value;
+        const memoPilihPtk = document.getElementById("sfMemoPilihPtk").value.trim();
         const memoAlamatPtk = document.getElementById("sfMemoAlamatPtk").value.trim();
         const gunaTandatangan = !!document.getElementById("sfGunaTandatangan")?.checked;
 
@@ -9664,6 +9680,7 @@ Portal rasmi : jtksm.mohr.gov.my
           gunaMemo,
           memoRujukan,
           memoTarikhAkhir,
+          memoPilihPtk,
           memoAlamatPtk,
           gunaTandatangan
         };
