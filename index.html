@@ -8751,18 +8751,10 @@ Portal rasmi : jtksm.mohr.gov.my
 
           <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 10PT, LINE-HEIGHT 1.25) -->
           <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
-            <!-- RUJUKAN & TARIKH KANAN ATAS -->
-            <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 14px;">
-              <table style="border-collapse: collapse; font-size: 10pt; width: auto;">
-                <tr>
-                  <td style="vertical-align: top; padding: 1px 6px 1px 0; text-align: right; white-space: nowrap;">Ruj. Kami:</td>
-                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataPmk.noRujukan}</td>
-                </tr>
-                <tr>
-                  <td style="vertical-align: top; padding: 1px 6px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
-                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</td>
-                </tr>
-              </table>
+            <!-- RUJUKAN & TARIKH RAPAT KANAN -->
+            <div style="text-align: right; margin-right: -1.25cm; margin-bottom: 14px; font-size: 10pt; line-height: 1.35;">
+              <div>Ruj. Kami: ${dataPmk.noRujukan}</div>
+              <div>Tarikh: ${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</div>
             </div>
 
             <!-- ALAMAT PENERIMA (MAJIKAN) -->
@@ -9252,17 +9244,9 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
-              <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 14px;">
-                <table style="border-collapse: collapse; font-size: 10pt; width: auto;">
-                  <tr>
-                    <td style="vertical-align: top; padding: 1px 6px 1px 0; text-align: right; white-space: nowrap;">Ruj. Kami:</td>
-                    <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataSf.memoRujukan}</td>
-                  </tr>
-                  <tr>
-                    <td style="vertical-align: top; padding: 1px 6px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
-                    <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataSf.tarikhSaman)}</td>
-                  </tr>
-                </table>
+              <div style="text-align: right; margin-right: -1.25cm; margin-bottom: 14px; font-size: 10pt; line-height: 1.35;">
+                <div>Ruj. Kami: ${dataSf.memoRujukan}</div>
+                <div>Tarikh: ${formatTarikhPenuhMY(dataSf.tarikhSaman)}</div>
               </div>
 
               <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.25;">
