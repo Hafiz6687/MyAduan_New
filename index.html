@@ -783,6 +783,22 @@
       .pmk-aduan-print .pmk-content-wrap {
         padding: 0 1.25cm !important;
       }
+      @page samanBorangF {
+        size: A4 portrait;
+        margin: 1.5cm 1.5cm;
+      }
+      .kertas-borang-aduan.saman-borang-f-print {
+        page: samanBorangF;
+      }
+      .saman-borang-f-print .saman-page-wrap {
+        padding: 0 !important;
+      }
+      .saman-borang-f-print .pmk-header-wrap {
+        padding: 0 !important;
+      }
+      .saman-borang-f-print .pmk-content-wrap {
+        padding: 0 1cm !important;
+      }
     }
     /* =======================================================================
        GAYA PAPARAN TERPERINCI LAPORAN ADUAN
@@ -2327,6 +2343,176 @@ Portal rasmi : jtksm.mohr.gov.my
           </label>
           <div style="font-size: 11px; color: #64748b; margin-left: 24px; margin-top: 2px;">
             *Tandakan jika surat ini hendak dijana/dicetak terus bersama tandatangan digital pegawai.
+          </div>
+        </div>
+      </div>
+
+      <!-- BORANG KHUSUS SAMAN (BORANG F) -->
+      <div id="borangSamanFWrap" style="display: none;">
+        <!-- 1. MAKLUMAT ASAS SAMAN -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">No. Kes Saman <span class="req">*</span></label>
+            <input type="text" id="sfNoSaman" class="form-control" placeholder="Contoh: PPK/10103/2026/0025" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Dalam Negeri <span class="req">*</span></label>
+            <input type="text" id="sfNegeriSaman" class="form-control" value="JOHOR DARUL TAKZIM" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tarikh Saman <span class="req">*</span></label>
+            <input type="date" id="sfTarikhSaman" class="form-control" />
+          </div>
+        </div>
+
+        <!-- 2. STATUS MAJIKAN / ORANG DISAMAN (STRIKETHROUGH JIKA TIDAK DIPILIH) -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">
+            Status Kedudukan Pihak Disaman <span style="font-weight: 400; color: #64748b;">(Yang tidak dipilih akan dipotong / strikethrough):</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px;">
+            <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+              <input type="checkbox" id="sfStatusBermastautin" style="width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>1) bermastautin</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+              <input type="checkbox" id="sfStatusPerniagaan" checked style="width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>2) mempunyai tempat perniagaannya</span>
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+              <input type="checkbox" id="sfStatusBekerja" style="width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>3) bekerja</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. KETETAPAN HADIR SIASATAN -->
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #1e40af; margin-bottom: 8px;">📅 Ketetapan Hadir Memberi Keterangan:</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tarikh Hadir <span class="req">*</span></label>
+              <input type="date" id="sfTarikhHadir" class="form-control" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Masa Hadir <span class="req">*</span></label>
+              <input type="time" id="sfMasaHadir" class="form-control" value="10:00" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Bil. Pekerja Sampel</label>
+              <input type="number" id="sfBilPekerja" class="form-control" value="3" min="1" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PILIHAN ALASAN SAMAN (i) HINGGA (iv) + SUB-MEDAN DINAMIK -->
+        <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #ffffff;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 4px;">
+            ⚖️ Alasan Pengeluaran Saman (Seksyen 79 Akta Kerja 1955):
+          </div>
+          <div style="font-size: 11px; color: #64748b; margin-bottom: 10px;">
+            *Pilih satu atau lebih. Pilihan yang <strong>tidak ditanda</strong> akan dipotong (<em>strikethrough</em>) secara automatik dalam Borang F.
+          </div>
+
+          <!-- PILIHAN (i) -->
+          <div style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; background: #f8fafc;">
+            <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="sfChk1" onchange="togolMedanAlasanSamanF(1)" style="margin-top: 3px; width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>(i) ada sebab-sebab yang munasabah untuk mensyaki bahawa satu kesalahan di bawah Akta Kerja 1955, telah dilakukan;*</span>
+            </label>
+            <div id="sfSub1" style="display: none; margin-top: 8px; padding-left: 23px;">
+              <label style="display: block; font-size: 11.5px; font-weight: 600; color: #1e40af; margin-bottom: 4px;">Huraian Kesalahan Disyaki (i):</label>
+              <textarea id="sfTeks1" rows="2" class="form-control" style="font-size: 12.5px;" placeholder="Nyatakan seksyen dan butiran kesalahan yang disyaki dilakukan di bawah Akta Kerja 1955..."></textarea>
+            </div>
+          </div>
+
+          <!-- PILIHAN (ii) -->
+          <div style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; background: #f8fafc;">
+            <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="sfChk2" checked onchange="togolMedanAlasanSamanF(2)" style="margin-top: 3px; width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>(ii) ingin menyiasat perkara yang berikut yang diuruskan oleh Akta Kerja 1955;* <em>(Sila rujuk LAMPIRAN)</em></span>
+            </label>
+            <div id="sfSub2" style="display: block; margin-top: 8px; padding-left: 23px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                <label style="font-size: 11.5px; font-weight: 600; color: #1e40af; margin: 0;">Perkara-perkara Siasatan (ii) — Dipaparkan dalam Lampiran:</label>
+                <button type="button" class="btn-primary" style="padding: 2px 8px; font-size: 11px;" onclick="tambahBarisSamanFPerkara2()">+ Perkara</button>
+              </div>
+              <div id="senaraiInputSamanFPerkara2" style="display: flex; flex-direction: column; gap: 5px;"></div>
+            </div>
+          </div>
+
+          <!-- PILIHAN (iii) -->
+          <div style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; background: #f8fafc;">
+            <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="sfChk3" onchange="togolMedanAlasanSamanF(3)" style="margin-top: 3px; width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>(iii) ingin menyiasat darihal kematian/kecederaan seorang ...*</span>
+            </label>
+            <div id="sfSub3" style="display: none; margin-top: 8px; padding-left: 23px;">
+              <label style="display: block; font-size: 11.5px; font-weight: 600; color: #1e40af; margin-bottom: 4px;">Butiran Kematian / Kecederaan & Nama Pekerja (iii):</label>
+              <input type="text" id="sfTeks3" class="form-control" style="font-size: 12.5px;" placeholder="Contoh: pekerja bernama ALI BIN ABU (No. KP: 900101-01-1234) yang berlaku pada..." />
+            </div>
+          </div>
+
+          <!-- PILIHAN (iv) -->
+          <div style="padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8fafc;">
+            <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="sfChk4" onchange="togolMedanAlasanSamanF(4)" style="margin-top: 3px; width: 15px; height: 15px; accent-color: #2563eb;" />
+              <span>(iv) telah menerima aduan tentang peruntukan-peruntukan berikut dari Akta Kerja 1955;*</span>
+            </label>
+            <div id="sfSub4" style="display: none; margin-top: 8px; padding-left: 23px;">
+              <label style="display: block; font-size: 11.5px; font-weight: 600; color: #1e40af; margin-bottom: 4px;">Bentangkan Butir-butir Pelanggaran (iv):</label>
+              <textarea id="sfTeks4" rows="2" class="form-control" style="font-size: 12.5px;" placeholder="Bentangkan butir-butir pelanggaran peruntukan Akta Kerja 1955..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. LAMPIRAN SAMAN: DOKUMEN PERLU DISEDIAKAN -->
+        <div style="margin-bottom: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <label style="font-size: 12.5px; font-weight: 600; margin: 0;">📑 Lampiran Saman — Rekod / Dokumen Perlu Disediakan:</label>
+            <button type="button" class="btn-primary" style="padding: 3px 9px; font-size: 11.5px;" onclick="tambahBarisSamanFDokumen()">+ Dokumen</button>
+          </div>
+          <div id="senaraiInputSamanFDokumen" style="display: flex; flex-direction: column; gap: 6px; max-height: 165px; overflow-y: auto; padding: 6px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;"></div>
+        </div>
+
+        <!-- 6. MEMO PENYERAHAN SAMAN LUAR KAWASAN -->
+        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #92400e; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="sfGunaMemo" onchange="togolMemoSamanF()" style="width: 16px; height: 16px; accent-color: #d97706; cursor: pointer;" />
+            <span>📨 Sertakan Memo Penyerahan Saman (Jika Saman di Luar Kawasan)</span>
+          </label>
+          <div id="sfMemoWrap" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fcd34d;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+              <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Rujukan Kami (Memo) <span class="req">*</span></label>
+                <input type="text" id="sfMemoRujukan" class="form-control" placeholder="Contoh: ADN/10103/2026/0004" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tarikh Akhir Serahan & Afidavit <span class="req">*</span></label>
+                <input type="date" id="sfMemoTarikhAkhir" class="form-control" />
+              </div>
+            </div>
+            <div style="margin-bottom: 8px;">
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Pilih Pejabat Tenaga Kerja Penerima (Dari senarai_ptk.json) <span class="req">*</span></label>
+              <select id="sfMemoPilihPtk" class="form-control" onchange="pilihPtkMemoSamanF()">
+                <option value="">-- Memuatkan senarai Pejabat Tenaga Kerja... --</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Nama & Alamat Penuh PTK Penerima (Boleh Edit):</label>
+              <textarea id="sfMemoAlamatPtk" rows="4" class="form-control" style="font-size: 12.5px;" placeholder="PEJABAT TENAGA KERJA ..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. PILIHAN TANDATANGAN DIGITAL -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #1e293b; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="sfGunaTandatangan" style="width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;" />
+            <span>✍️ Sertakan Tandatangan Digital Pegawai</span>
+          </label>
+          <div style="font-size: 11px; color: #64748b; margin-left: 24px; margin-top: 2px;">
+            *Tandakan jika dokumen Saman / Lampiran / Memo hendak dijana bersama tandatangan digital pegawai.
           </div>
         </div>
       </div>
@@ -8201,7 +8387,12 @@ Portal rasmi : jtksm.mohr.gov.my
 
       document.getElementById("jenisTindakanPengurusanDipilih").value = jenisTindakan;
       const wrapPmk = document.getElementById("borangPmkAduanWrap");
+      const wrapSamanF = document.getElementById("borangSamanFWrap");
       const wrapStd = document.getElementById("borangTindakanStandardWrap");
+
+      if (wrapPmk) wrapPmk.style.display = "none";
+      if (wrapSamanF) wrapSamanF.style.display = "none";
+      if (wrapStd) wrapStd.style.display = "none";
 
       if (jenisTindakan === "PMK Aduan") {
         document.getElementById("tajukModalTindakanPengurusan").textContent =
@@ -8257,9 +8448,100 @@ Portal rasmi : jtksm.mohr.gov.my
             tambahBarisPmkDokumen(dok.teks, true, dok.ikutBilPekerja);
           });
         }
+      } else if (jenisTindakan === "Saman (Borang F)") {
+        document.getElementById("tajukModalTindakanPengurusan").textContent =
+          idxLogEdit >= 0
+            ? "✏️ Kemaskini Saman (Borang F), Lampiran & Memo"
+            : "📄 Saman (Borang F), Lampiran & Memo Luar Kawasan";
+        wrapSamanF.style.display = "block";
+        muatkanSenaraiPtkJson();
+
+        const logSediaAda =
+          idxLogEdit >= 0 && Array.isArray(rekod?.sejarahTindakan)
+            ? rekod.sejarahTindakan[idxLogEdit]
+            : null;
+        const dataSfLama = logSediaAda?.dataSamanF || null;
+
+        const nomborAkhir = (rekod?.noRujukan || "0001").split("/").pop();
+        const elInfoPejabat = document.getElementById("infoPejabatSidebar");
+        const barisPejabat = elInfoPejabat
+          ? elInfoPejabat.innerText.split("\n").map((s) => s.trim()).filter(Boolean)
+          : [];
+        const negeriSidebar = (barisPejabat[6] || "JOHOR DARUL TAKZIM").toUpperCase();
+
+        document.getElementById("sfNoSaman").value =
+          dataSfLama?.noSaman || `PPK/10103/${now.getFullYear()}/${nomborAkhir}`;
+        document.getElementById("sfNegeriSaman").value = dataSfLama?.negeriSaman || negeriSidebar;
+        document.getElementById("sfTarikhSaman").value = dataSfLama?.tarikhSaman || todayIso;
+        document.getElementById("sfTarikhHadir").value = dataSfLama?.tarikhHadir || hadirIso;
+        document.getElementById("sfMasaHadir").value = dataSfLama?.masaHadir || "10:00";
+        document.getElementById("sfBilPekerja").value = dataSfLama?.bilPekerja || 3;
+
+        document.getElementById("sfStatusBermastautin").checked = !!dataSfLama?.statusBermastautin;
+        document.getElementById("sfStatusPerniagaan").checked =
+          dataSfLama ? !!dataSfLama.statusPerniagaan : true;
+        document.getElementById("sfStatusBekerja").checked = !!dataSfLama?.statusBekerja;
+
+        // Pulihkan alasan (i) hingga (iv)
+        document.getElementById("sfChk1").checked = !!dataSfLama?.chk1;
+        document.getElementById("sfTeks1").value = dataSfLama?.teks1 || "";
+        togolMedanAlasanSamanF(1);
+
+        document.getElementById("sfChk2").checked = dataSfLama ? !!dataSfLama.chk2 : true;
+        togolMedanAlasanSamanF(2);
+
+        const boxPerkara2 = document.getElementById("senaraiInputSamanFPerkara2");
+        boxPerkara2.innerHTML = "";
+        if (dataSfLama && Array.isArray(dataSfLama.perkara2List) && dataSfLama.perkara2List.length > 0) {
+          dataSfLama.perkara2List.forEach((p) => tambahBarisSamanFPerkara2(p));
+        } else {
+          const d = rekod?.dataMentah || {};
+          if (d.modBorang === "TELEKERJA") {
+            tambahBarisSamanFPerkara2(d.tkButiranAduan || "Aduan melalui Telekerja");
+          } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
+            d.senaraiAduan.forEach((item) => tambahBarisSamanFPerkara2(item.jenis));
+          } else {
+            tambahBarisSamanFPerkara2("");
+          }
+        }
+
+        document.getElementById("sfChk3").checked = !!dataSfLama?.chk3;
+        document.getElementById("sfTeks3").value = dataSfLama?.teks3 || "";
+        togolMedanAlasanSamanF(3);
+
+        document.getElementById("sfChk4").checked = !!dataSfLama?.chk4;
+        document.getElementById("sfTeks4").value = dataSfLama?.teks4 || "";
+        togolMedanAlasanSamanF(4);
+
+        // Pulihkan senarai dokumen Lampiran Saman
+        const boxDokumenSf = document.getElementById("senaraiInputSamanFDokumen");
+        boxDokumenSf.innerHTML = "";
+        if (dataSfLama && Array.isArray(dataSfLama.semuaDokumen)) {
+          dataSfLama.semuaDokumen.forEach((dokObj) => {
+            const ikutPekerja = dokObj.ikutBilPekerja !== undefined ? dokObj.ikutBilPekerja : true;
+            tambahBarisSamanFDokumen(dokObj.teks, dokObj.checked, ikutPekerja);
+          });
+        } else {
+          SENARAI_DOKUMEN_PMK_DEFAULT.forEach((dok) => {
+            tambahBarisSamanFDokumen(dok.teks, true, dok.ikutBilPekerja);
+          });
+        }
+
+        // Pulihkan tetapan Memo Luar Kawasan
+        const tarikhAkhirMemoDefault = new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000);
+        const memoAkhirIso = `${tarikhAkhirMemoDefault.getFullYear()}-${String(tarikhAkhirMemoDefault.getMonth() + 1).padStart(2, "0")}-${String(tarikhAkhirMemoDefault.getDate()).padStart(2, "0")}`;
+
+        document.getElementById("sfGunaMemo").checked = !!dataSfLama?.gunaMemo;
+        document.getElementById("sfMemoRujukan").value =
+          dataSfLama?.memoRujukan || `ADN/10103/${now.getFullYear()}/${nomborAkhir}`;
+        document.getElementById("sfMemoTarikhAkhir").value =
+          dataSfLama?.memoTarikhAkhir || memoAkhirIso;
+        document.getElementById("sfMemoAlamatPtk").value = dataSfLama?.memoAlamatPtk || "";
+        togolMemoSamanF();
+
+        document.getElementById("sfGunaTandatangan").checked = !!dataSfLama?.gunaTandatangan;
       } else {
         document.getElementById("tajukModalTindakanPengurusan").textContent = `Tindakan: ${jenisTindakan}`;
-        wrapPmk.style.display = "none";
         wrapStd.style.display = "block";
         document.getElementById("tpTarikh").value = todayIso;
         document.getElementById("tpButiran").value = `Dokumen ${jenisTindakan} dijana dan direkodkan.`;
@@ -8555,6 +8837,575 @@ Portal rasmi : jtksm.mohr.gov.my
       `;
     }
 
+    // =========================================================================
+    // FUNGSI SOKONGAN & PENJANAAN SAMAN (BORANG F), LAMPIRAN & MEMO LUAR KAWASAN
+    // =========================================================================
+    let senaraiPtkCache = null;
+
+    async function muatkanSenaraiPtkJson() {
+      const sel = document.getElementById("sfMemoPilihPtk");
+      if (!sel) return;
+
+      if (!senaraiPtkCache) {
+        try {
+          const res = await fetch("senarai_ptk.json");
+          if (!res.ok) throw new Error("Gagal membaca senarai_ptk.json");
+          const rawData = await res.json();
+          const listRaw = Array.isArray(rawData)
+            ? rawData
+            : Array.isArray(rawData.pejabat)
+            ? rawData.pejabat
+            : Array.isArray(rawData.senarai_ptk)
+            ? rawData.senarai_ptk
+            : Object.values(rawData);
+
+          senaraiPtkCache = listRaw.map((item) => {
+            if (typeof item === "string") {
+              const lines = item.split("\n").map((s) => s.trim()).filter(Boolean);
+              return { nama: lines[0] || item, alamatPenuh: item };
+            }
+            const nama = (item.nama || item.pejabat || item.name || item.title || "").trim();
+            const alamat = (item.alamat || item.address || item.alamat_penuh || "").trim();
+            const gabungan = alamat.toUpperCase().startsWith(nama.toUpperCase())
+              ? alamat
+              : [nama, alamat].filter(Boolean).join("\n");
+            return { nama: nama || gabungan.split("\n")[0], alamatPenuh: gabungan };
+          });
+        } catch (err) {
+          console.error("Ralat memuatkan senarai_ptk.json:", err);
+          senaraiPtkCache = [];
+        }
+      }
+
+      if (senaraiPtkCache.length === 0) {
+        sel.innerHTML = '<option value="">-- Tiada data PTK ditemui (Sila taip alamat secara manual di bawah) --</option>';
+        return;
+      }
+
+      sel.innerHTML =
+        '<option value="">-- Sila Pilih Pejabat Tenaga Kerja Penerima --</option>' +
+        senaraiPtkCache
+          .map((ptk, idx) => `<option value="${idx}">${ptk.nama}</option>`)
+          .join("");
+    }
+
+    function pilihPtkMemoSamanF() {
+      const sel = document.getElementById("sfMemoPilihPtk");
+      const boxAlamat = document.getElementById("sfMemoAlamatPtk");
+      if (!sel || !boxAlamat || !senaraiPtkCache) return;
+      const idx = parseInt(sel.value, 10);
+      if (!isNaN(idx) && senaraiPtkCache[idx]) {
+        boxAlamat.value = senaraiPtkCache[idx].alamatPenuh.toUpperCase();
+      }
+    }
+
+    function togolMedanAlasanSamanF(nombor) {
+      const chk = document.getElementById(`sfChk${nombor}`);
+      const sub = document.getElementById(`sfSub${nombor}`);
+      if (chk && sub) {
+        sub.style.display = chk.checked ? "block" : "none";
+      }
+    }
+
+    function togolMemoSamanF() {
+      const chk = document.getElementById("sfGunaMemo");
+      const wrap = document.getElementById("sfMemoWrap");
+      if (chk && wrap) {
+        wrap.style.display = chk.checked ? "block" : "none";
+      }
+    }
+
+    function tambahBarisSamanFPerkara2(nilai = "") {
+      const container = document.getElementById("senaraiInputSamanFPerkara2");
+      if (!container) return;
+      const row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.gap = "6px";
+      row.style.alignItems = "center";
+      row.innerHTML = `
+        <input type="text" class="form-control input-sf-perkara2" style="padding: 5px 9px; font-size: 12px;" placeholder="Nyatakan perkara siasatan..." value="${nilai.replace(/"/g, "&quot;")}" />
+        <button type="button" class="btn-sm-del" style="padding: 5px 8px;" onclick="this.parentElement.remove()" title="Hapus">🗑️</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function tambahBarisSamanFDokumen(nilai = "", checked = true, ikutBilPekerja = true) {
+      const container = document.getElementById("senaraiInputSamanFDokumen");
+      if (!container) return;
+      const row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.gap = "8px";
+      row.style.alignItems = "center";
+      row.innerHTML = `
+        <input type="checkbox" class="chk-sf-dokumen" ${checked ? "checked" : ""} style="width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;" title="Sertakan dalam Lampiran" />
+        <input type="text" class="form-control input-sf-dokumen" style="padding: 5px 9px; font-size: 12px;" value="${nilai.replace(/"/g, "&quot;")}" />
+        <label style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; padding: 3px 7px; border-radius: 6px; border: 1px solid ${ikutBilPekerja ? "#93c5fd" : "#cbd5e1"}; background: ${ikutBilPekerja ? "#eff6ff" : "#f1f5f9"}; color: ${ikutBilPekerja ? "#1d4ed8" : "#64748b"}; cursor: pointer; user-select: none;">
+          <input type="checkbox" class="chk-sf-ikut-pekerja" ${ikutBilPekerja ? "checked" : ""} onchange="this.parentElement.style.borderColor = this.checked ? '#93c5fd' : '#cbd5e1'; this.parentElement.style.background = this.checked ? '#eff6ff' : '#f1f5f9'; this.parentElement.style.color = this.checked ? '#1d4ed8' : '#64748b';" style="width: 13px; height: 13px; accent-color: #2563eb; cursor: pointer;" />
+          👥 Pekerja
+        </label>
+        <button type="button" class="btn-sm-del" style="padding: 5px 8px;" onclick="this.parentElement.remove()" title="Hapus">🗑️</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function formatTarikhHaribulanMY(isoDate) {
+      const bulanMY = [
+        "Januari", "Februari", "Mac", "April", "Mei", "Jun",
+        "Julai", "Ogos", "September", "Oktober", "November", "Disember"
+      ];
+      if (!isoDate || !isoDate.includes("-")) return isoDate || "-";
+      const [yyyy, mm, dd] = isoDate.split("-");
+      const idxBulan = parseInt(mm, 10) - 1;
+      return `${parseInt(dd, 10)} haribulan ${bulanMY[idxBulan] || mm} ${yyyy}`;
+    }
+
+    function binaFrasaKedudukanMajikanHTML(dataSf) {
+      const s1 = dataSf.statusBermastautin
+        ? `bermastautin`
+        : `<span style="text-decoration: line-through;">bermastautin</span>`;
+      const s2 = dataSf.statusPerniagaan
+        ? `mempunyai tempat perniagaannya`
+        : `<span style="text-decoration: line-through;">mempunyai tempat perniagaannya</span>`;
+      const s3 = dataSf.statusBekerja
+        ? `bekerja`
+        : `<span style="text-decoration: line-through;">bekerja</span>`;
+      return `${s1} (atau ${s2} atau ${s3})`;
+    }
+
+    function binaHtmlDokumenSamanBorangF(rekod, dataSf) {
+      const d = rekod.dataMentah || {};
+      const isTelekerja = d.modBorang === "TELEKERJA";
+      const namaMajikan = (rekod.namaMajikan || "-").toUpperCase();
+      const noPendMajikan = !isTelekerja && d.noPendMajikan ? ` (No. Pendaftaran: ${d.noPendMajikan.toUpperCase()})` : "";
+
+      // Alamat Majikan sebaris
+      let alamatMajikanLines = [];
+      if (rekod.customAlamatMajikanHTML !== undefined) {
+        alamatMajikanLines = rekod.customAlamatMajikanHTML
+          .split(/<br\s*\/?>/i)
+          .map((s) => s.trim())
+          .filter(Boolean);
+      } else if (isTelekerja) {
+        alamatMajikanLines = [
+          d.tkAlamatKerja1,
+          d.tkAlamatKerja2,
+          d.tkAlamatKerja3,
+          [d.tkPoskodKerja, d.tkBandarKerja].filter(Boolean).join(" "),
+          d.tkNegeriKerja
+        ].filter(Boolean);
+      } else {
+        alamatMajikanLines = [
+          d.alamatMajikan1,
+          d.alamatMajikan2,
+          d.alamatMajikan3,
+          [d.poskodMajikan, d.bandarMajikan].filter(Boolean).join(" "),
+          d.negeriMajikan
+        ].filter(Boolean);
+      }
+      const alamatMajikanSebaris = alamatMajikanLines.map((l) => l.toUpperCase()).join(", ");
+
+      // Maklumat PTK Pegawai dari Sidebar
+      const elInfoPejabat = document.getElementById("infoPejabatSidebar");
+      const barisPejabat = elInfoPejabat
+        ? elInfoPejabat.innerText.split("\n").map((s) => s.trim()).filter(Boolean)
+        : [];
+      const namaPtkRaw = (barisPejabat[0] || "PEJABAT TENAGA KERJA KLUANG").toUpperCase();
+      const namaPtkEng = barisPejabat[1] || "(KLUANG LABOUR OFFICE)";
+      const namaKsmBm = barisPejabat[2] || "(KEMENTERIAN SUMBER MANUSIA)";
+      const namaKsmEng = barisPejabat[3] || "(MINISTRY OF HUMAN RESOURCES)";
+      const jalanPtkRaw = (barisPejabat[4] || "JALAN PEJABAT KERAJAAN").toUpperCase();
+      const poskodBandarPtkRaw = (barisPejabat[5] || "86000 KLUANG").toUpperCase();
+      const negeriPtkRaw = (barisPejabat[6] || "JOHOR DARUL TAKZIM").toUpperCase();
+
+      const barisTelefon = barisPejabat.find((b) => /^Telefon\s*:/i.test(b)) || "Telefon : 07-772 1646/2646";
+      const barisTelekerja = barisPejabat.find((b) => /^Telekerja\s*:/i.test(b)) || "Telekerja : 07-7737111";
+      const barisEmel = barisPejabat.find((b) => /^E-mel\s*:/i.test(b)) || "E-mel : jtkdkluang@mohr.gov.my";
+      const barisPortal = barisPejabat.find((b) => /^Portal rasmi\s*:/i.test(b)) || "Portal rasmi : jtksm.mohr.gov.my";
+
+      const valTelefon = barisTelefon.split(":")[1]?.trim() || "07-772 1646/2646";
+      const valTelekerja = barisTelekerja.split(":")[1]?.trim() || "07-7737111";
+      const valEmel = barisEmel.split(":")[1]?.trim() || "jtkdkluang@mohr.gov.my";
+      const valPortal = barisPortal.split(":")[1]?.trim() || "jtksm.mohr.gov.my";
+
+      const negeriPtkRingkas = negeriPtkRaw.includes("JOHOR") ? "JOHOR" : negeriPtkRaw;
+      const alamatPtkSebaris = `${namaPtkRaw}, ${jalanPtkRaw}, ${poskodBandarPtkRaw}, ${negeriPtkRingkas}`;
+      const namaPtkTitle = toTitleCaseNama(namaPtkRaw);
+
+      const namaPegawai = (
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() ||
+        "MOHAMAD HAFIZ BIN ABU BAKAR"
+      ).toUpperCase();
+
+      const frasaKedudukanHTML = binaFrasaKedudukanMajikanHTML(dataSf);
+
+      // Tandatangan HTML
+      const blokTandatanganTengahHTML = `
+        <div style="position: relative; display: inline-block; text-align: center; min-width: 240px;">
+          ${
+            dataSf.gunaTandatangan
+              ? `<img
+                  src="TT.png"
+                  onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';"
+                  alt="Tandatangan Pegawai"
+                  style="position: absolute; top: -38px; left: 50%; transform: translateX(-50%); width: 175px; height: auto; pointer-events: none; z-index: 2; mix-blend-mode: multiply;"
+                />`
+              : ""
+          }
+          <div style="position: relative; z-index: 1; font-weight: bold;">${namaPegawai}</div>
+        </div>
+      `;
+
+      // Alasan (i) hingga (iv) dengan strikethrough jika tidak dipilih
+      const style1 = dataSf.chk1 ? "" : "text-decoration: line-through;";
+      const huraian1HTML =
+        dataSf.chk1 && dataSf.teks1
+          ? `<div style="margin-top: 4px; font-weight: bold; text-align: justify;">${dataSf.teks1}</div>`
+          : "";
+
+      const style2 = dataSf.chk2 ? "" : "text-decoration: line-through;";
+      const sub2HTML = dataSf.chk2
+        ? `<div style="margin-top: 4px; font-weight: bold;">Sila rujuk LAMPIRAN.</div>`
+        : "";
+
+      const style3 = dataSf.chk3 ? "" : "text-decoration: line-through;";
+      const isi3HTML =
+        dataSf.chk3 && dataSf.teks3
+          ? `<span style="font-weight: bold; text-decoration: underline;">${dataSf.teks3}</span>;*`
+          : `.................................................................................................................................*`;
+
+      const style4 = dataSf.chk4 ? "" : "text-decoration: line-through;";
+      const huraian4HTML =
+        dataSf.chk4 && dataSf.teks4
+          ? `<div style="margin-top: 4px; font-weight: bold; text-align: justify;">${dataSf.teks4}</div>`
+          : "";
+
+      // Potongan ayat bawah "...berkenaan kesalahan tersebut/hal perkara siasatan tersebut/aduan*"
+      const pKesalahan = dataSf.chk1
+        ? `kesalahan tersebut`
+        : `<span style="text-decoration: line-through;">kesalahan tersebut</span>`;
+      const pSiasatan =
+        dataSf.chk2 || dataSf.chk3
+          ? `hal perkara siasatan tersebut`
+          : `<span style="text-decoration: line-through;">hal perkara siasatan tersebut</span>`;
+      const pAduan = dataSf.chk4
+        ? `aduan`
+        : `<span style="text-decoration: line-through;">aduan</span>`;
+
+      // Perkara (ii) untuk Lampiran Saman
+      const perkara2List = dataSf.perkara2List || [];
+      const lampiranPerkara2HTML =
+        dataSf.chk2 && perkara2List.length > 0
+          ? `
+            <div style="margin-bottom: 14px;">
+              <div style="font-weight: bold; margin-bottom: 6px;">Perkara-perkara siasatan di bawah Seksyen 79(ii) Akta Kerja 1955:</div>
+              <table style="margin-left: 24px; width: calc(100% - 24px); border-collapse: collapse; font-size: 10pt;">
+                ${perkara2List
+                  .map(
+                    (p, i) => `
+                    <tr>
+                      <td style="width: 32px; vertical-align: top; padding: 3px 0;">(${i + 1})</td>
+                      <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${p}</td>
+                    </tr>
+                  `
+                  )
+                  .join("")}
+              </table>
+            </div>
+          `
+          : "";
+
+      // Dokumen Lampiran Saman
+      const dokumenList = dataSf.dokumenList || [];
+      const dokumenIkutPekerjaFlags = Array.isArray(dataSf.dokumenIkutPekerjaFlags)
+        ? dataSf.dokumenIkutPekerjaFlags
+        : dokumenList.map(() => true);
+      const indeksIkutPekerja = [];
+
+      const lampiranDokumenRowsHTML = dokumenList
+        .map((teks, idx) => {
+          if (dokumenIkutPekerjaFlags[idx]) indeksIkutPekerja.push(idx + 1);
+          let bersih = teks.trim().replace(/(;\s*dan|[;.])+$/i, "");
+          const tandaAkhir =
+            idx === dokumenList.length - 1
+              ? "."
+              : idx === dokumenList.length - 2
+              ? "; dan"
+              : ";";
+          return `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">1.${idx + 1}</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${bersih}${tandaAkhir}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const teksJulatLampiran = formatJulatNomborPerkara4(indeksIkutPekerja).replace(/4\./g, "1.");
+      const ayatBilPekerjaLampiranHTML = teksJulatLampiran
+        ? `<div style="margin-left: 34px; margin-top: 8px; text-align: justify;">
+             Dokumen atau maklumat di perkara ${teksJulatLampiran} hendaklah disediakan untuk <strong>${dataSf.bilPekerja} orang pekerja</strong>.
+           </div>`
+        : "";
+
+      // MUKA SURAT MEMO (JIKA LUAR KAWASAN DIPILIH)
+      let halamanMemoHTML = "";
+      if (dataSf.gunaMemo) {
+        const alamatPtkPenerimaHTML = (dataSf.memoAlamatPtk || "")
+          .split(/\r?\n/)
+          .map((s) => s.trim().toUpperCase())
+          .filter(Boolean)
+          .join("<br />");
+
+        halamanMemoHTML = `
+          <!-- MUKA SURAT 1: MEMO PENYERAHAN SAMAN LUAR KAWASAN -->
+          <div style="page-break-after: always; break-after: page;">
+            <div class="pmk-header-wrap" style="padding: 1.25cm 1.25cm 0 1.25cm;">
+              <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 14px;">
+                <tr>
+                  <td style="width: 140px; vertical-align: top; text-align: left; padding: 0 10px 6px 0;">
+                    <img
+                      src="jata-negara1.jpg"
+                      onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';"
+                      alt="Jata Negara"
+                      style="width: 125px; height: auto; display: block;"
+                    />
+                  </td>
+                  <td style="vertical-align: top; padding: 0 6px 6px 0; line-height: 1.25;">
+                    <div style="font-size: 11pt; font-weight: bold;">${namaPtkRaw}</div>
+                    <div style="font-size: 9pt; font-weight: bold; font-style: italic;">${namaPtkEng}</div>
+                    <div style="font-size: 9pt; font-weight: bold;">${namaKsmBm}</div>
+                    <div style="font-size: 9pt; font-weight: bold; font-style: italic;">${namaKsmEng}</div>
+                    <div style="font-size: 9.5pt; font-weight: bold; margin-top: 2px;">${jalanPtkRaw}</div>
+                    <div style="font-size: 9.5pt; font-weight: bold;">${poskodBandarPtkRaw}</div>
+                    <div style="font-size: 9.5pt; font-weight: bold;">${negeriPtkRaw}</div>
+                  </td>
+                  <td style="width: 245px; vertical-align: bottom; padding: 0 0 6px 4px; font-size: 8.5pt; line-height: 1.35;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
+                      <tr>
+                        <td style="width: 78px; text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telefon</td>
+                        <td style="width: 10px; text-align: center; padding: 1px 0;">:</td>
+                        <td style="padding: 1px 0; white-space: nowrap;">${valTelefon}</td>
+                      </tr>
+                      <tr>
+                        <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telekerja</td>
+                        <td style="text-align: center; padding: 1px 0;">:</td>
+                        <td style="padding: 1px 0; white-space: nowrap;">${valTelekerja}</td>
+                      </tr>
+                      <tr>
+                        <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">E-mel</td>
+                        <td style="text-align: center; padding: 1px 0;">:</td>
+                        <td style="padding: 1px 0; white-space: nowrap;">${valEmel}</td>
+                      </tr>
+                      <tr>
+                        <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Portal rasmi</td>
+                        <td style="text-align: center; padding: 1px 0;">:</td>
+                        <td style="padding: 1px 0; white-space: nowrap;">${valPortal}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
+              <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
+                <tr>
+                  <td style="width: 100%;"></td>
+                  <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Ruj Kami:</td>
+                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataSf.memoRujukan}</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
+                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataSf.tarikhSaman)}</td>
+                </tr>
+              </table>
+
+              <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.25;">
+                ${alamatPtkPenerimaHTML}
+              </div>
+
+              <div style="margin-bottom: 12px;">Tuan,</div>
+
+              <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.25;">
+                BORANG F, SAMAN TERHADAP ${namaMajikan}
+              </div>
+
+              <div style="margin-bottom: 15px; text-align: justify;">
+                Adalah saya dengan hormatnya merujuk kepada yang tersebut di atas.
+              </div>
+
+              <div style="margin-bottom: 15px; text-align: justify;">
+                <span style="display: inline-block; width: 34px;">2.</span>Bersama-sama ini dilampirkan BORANG F, SAMAN terhadap <strong>${namaMajikan}</strong> yang ${frasaKedudukanHTML} di <strong>${alamatMajikanSebaris}</strong>. Sukacita sekiranya tuan/puan dapat menyerahkan saman tersebut dan kembalikan sesalinan saman tersebut ke pejabat ini pada atau sebelum <strong>${formatTarikhPenuhMY(dataSf.memoTarikhAkhir)}</strong> bersama-sama afidavit penyampaian.
+              </div>
+
+              <div style="margin-bottom: 15px; text-align: justify;">
+                <span style="display: inline-block; width: 34px;">3.</span>Perhatian dan kerjasama tuan di dalam perkara ini amatlah kami hargai.
+              </div>
+
+              <div style="page-break-inside: avoid; break-inside: avoid;">
+                <div style="margin-bottom: 14px;">Sekian, terima kasih.</div>
+
+                <div style="font-weight: bold; margin-bottom: 14px; line-height: 1.25;">
+                  “MALAYSIA MADANI”<br />
+                  “BERKHIDMAT UNTUK NEGARA”<br />
+                  ‘Pekerja Kesuma Bangsa’
+                </div>
+
+                <div style="position: relative;">
+                  <div style="margin-bottom: 42px; position: relative; z-index: 1;">Saya yang menjalankan amanah,</div>
+
+                  ${
+                    dataSf.gunaTandatangan
+                      ? `<img
+                          src="TT.png"
+                          onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';"
+                          alt="Tandatangan Pegawai"
+                          style="position: absolute; top: -6px; left: 4px; width: 180px; height: auto; pointer-events: none; z-index: 2; mix-blend-mode: multiply;"
+                        />`
+                      : ""
+                  }
+
+                  <div style="line-height: 1.25; position: relative; z-index: 1;">
+                    <strong>(${namaPegawai})</strong><br />
+                    b.p Ketua Pejabat<br />
+                    ${namaPtkTitle}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="kertas-borang-aduan saman-borang-f-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #000000;">
+          ${halamanMemoHTML}
+
+          <!-- MUKA SURAT BORANG F: SAMAN -->
+          <div class="saman-page-wrap" style="padding: 1.5cm 2cm; page-break-after: always; break-after: page;">
+            <div style="text-align: center; font-weight: bold; font-size: 11pt; line-height: 1.35; margin-bottom: 14px;">
+              BORANG F<br />
+              DALAM NEGERI ${negeriSaman}<br />
+              SAMAN<br />
+              <span style="font-weight: normal; font-size: 10pt;">(Di bawah seksyen 79 Akta Kerja 1955)</span>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 55%; vertical-align: top;">Ketua Pengarah Tenaga Kerja</td>
+                <td style="width: 45%; vertical-align: top; text-align: right;">Kes Saman No. <strong>${dataSf.noSaman}</strong></td>
+              </tr>
+            </table>
+
+            <div style="margin-bottom: 12px; text-align: justify;">
+              Kepada <strong>${namaMajikan}</strong>${noPendMajikan} yang ${frasaKedudukanHTML} di <strong>${alamatMajikanSebaris}</strong>.
+            </div>
+
+            <div style="margin-bottom: 10px; text-align: justify;">
+              Bahawasanya, saya <strong>${namaPegawai}</strong> b.p Ketua Pengarah Tenaga Kerja:—
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 38px; vertical-align: top; padding: 4px 0;">(i)</td>
+                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">
+                  <span style="${style1}">ada sebab-sebab yang munasabah untuk mensyaki bahawa satu kesalahan di bawah Akta Kerja 1955, telah dilakukan;*</span>
+                  ${huraian1HTML}
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align: top; padding: 4px 0;">(ii)</td>
+                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">
+                  <span style="${style2}">ingin menyiasat perkara yang berikut yang diuruskan oleh Akta Kerja 1955;*</span>
+                  ${sub2HTML}
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align: top; padding: 4px 0;">(iii)</td>
+                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">
+                  <span style="${style3}">ingin menyiasat darihal kematian/kecederaan seorang ${isi3HTML}</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align: top; padding: 4px 0;">(iv)</td>
+                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">
+                  <span style="${style4}">telah menerima aduan tentang peruntukan-peruntukan berikut dari Akta Kerja 1955 (di sini bentangkan butir-butir pelanggaran);*</span> dan
+                  ${huraian4HTML}
+                </td>
+              </tr>
+            </table>
+
+            <div style="margin-bottom: 12px; text-align: justify;">
+              Bahawasanya saya ada sebab untuk mempercayai bahawa kamu boleh memberi maklumat berkenaan ${pKesalahan}/${pSiasatan}/${pAduan}*;
+            </div>
+
+            <div style="margin-bottom: 12px; text-align: justify;">
+              Kamu adalah dengan ini disaman untuk hadir di <strong>${alamatPtkSebaris}</strong> pukul <strong>${formatMasaMY(dataSf.masaHadir)}</strong> pada <strong>${formatTarikhHaribulanMY(dataSf.tarikhHadir)}</strong> untuk memberi keterangan.
+            </div>
+
+            <div style="margin-bottom: 16px; text-align: justify;">
+              Dan sila ambil perhatian selanjutnya bahawa walau apa pun peruntukan yang terdahulu, jika kamu gagal mematuhi saman-saman yang di atas, maka menurut seksyen-seksyen 80 dan 101 Akta Kerja 1955, kamu boleh didakwa bagi suatu kesalahan di bawah Bab X Kanun Keseksaan dan boleh dihukum di bawahnya.
+            </div>
+
+            <div style="margin-bottom: 42px;">
+              Bertarikh pada <strong>${formatTarikhHaribulanMY(dataSf.tarikhSaman)}</strong>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 45%;"></td>
+                <td style="width: 55%; text-align: center;">
+                  ${blokTandatanganTengahHTML}<br />
+                  Ketua Pengarah Tenaga Kerja
+                </td>
+              </tr>
+            </table>
+
+            <div style="font-size: 9pt; font-style: italic; border-top: 1px solid #000000; padding-top: 4px;">
+              *Potong yang mana tidak sesuai.
+            </div>
+          </div>
+
+          <!-- MUKA SURAT LAMPIRAN SAMAN BORANG F -->
+          <div class="saman-page-wrap" style="padding: 1.5cm 2cm;">
+            <div style="text-align: center; font-weight: bold; font-size: 11pt; text-decoration: underline; margin-bottom: 16px;">
+              LAMPIRAN
+            </div>
+
+            <div style="margin-bottom: 12px; font-size: 10pt;">
+              <strong>Kes Saman No.:</strong> ${dataSf.noSaman}<br />
+              <strong>Terhadap:</strong> ${namaMajikan}
+            </div>
+
+            ${lampiranPerkara2HTML}
+
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 28px; font-weight: bold;">1.</span>Rekod-rekod berikut hendaklah disediakan untuk pemeriksaan pegawai berkenaan:
+            </div>
+            <table style="margin-left: 28px; width: calc(100% - 28px); border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
+              ${lampiranDokumenRowsHTML}
+            </table>
+            ${ayatBilPekerjaLampiranHTML}
+
+            <div style="margin-top: 24px; margin-bottom: 42px;">
+              Bertarikh pada <strong>${formatTarikhHaribulanMY(dataSf.tarikhSaman)}</strong>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 45%;"></td>
+                <td style="width: 55%; text-align: center;">
+                  ${blokTandatanganTengahHTML}<br />
+                  Ketua Pengarah Tenaga Kerja
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function bukaPreviewDokumenTindakan(htmlDokumen, tajukBar = "📄 Preview Surat Rasmi", idxLog = -1) {
       indexLogSejarahSemasa = idxLog;
       const toolbarTitle = document.querySelector("#modalPreviewBorangAduan .preview-toolbar > div:first-child");
@@ -8701,6 +9552,134 @@ Portal rasmi : jtksm.mohr.gov.my
         document.getElementById("modalTindakanPengurusan").style.display = "none";
         bukaPaparanLaporan(indexLaporanSemasa);
         bukaPreviewDokumenTindakan(htmlSuratPmk, "📄 Preview Surat PMK Aduan", idxLogTerkini);
+        return;
+      }
+
+      if (jenis === "Saman (Borang F)") {
+        const noSaman = document.getElementById("sfNoSaman").value.trim();
+        const negeriSaman = document.getElementById("sfNegeriSaman").value.trim().toUpperCase();
+        const tarikhSaman = document.getElementById("sfTarikhSaman").value;
+        const tarikhHadir = document.getElementById("sfTarikhHadir").value;
+        const masaHadir = document.getElementById("sfMasaHadir").value;
+        const bilPekerja = parseInt(document.getElementById("sfBilPekerja").value, 10) || 3;
+
+        const statusBermastautin = !!document.getElementById("sfStatusBermastautin")?.checked;
+        const statusPerniagaan = !!document.getElementById("sfStatusPerniagaan")?.checked;
+        const statusBekerja = !!document.getElementById("sfStatusBekerja")?.checked;
+
+        const chk1 = !!document.getElementById("sfChk1")?.checked;
+        const teks1 = document.getElementById("sfTeks1").value.trim();
+        const chk2 = !!document.getElementById("sfChk2")?.checked;
+        const perkara2List = Array.from(document.querySelectorAll("#senaraiInputSamanFPerkara2 .input-sf-perkara2"))
+          .map((inp) => inp.value.trim())
+          .filter(Boolean);
+        const chk3 = !!document.getElementById("sfChk3")?.checked;
+        const teks3 = document.getElementById("sfTeks3").value.trim();
+        const chk4 = !!document.getElementById("sfChk4")?.checked;
+        const teks4 = document.getElementById("sfTeks4").value.trim();
+
+        const dokumenList = [];
+        const dokumenIkutPekerjaFlags = [];
+        const semuaDokumen = [];
+        document.querySelectorAll("#senaraiInputSamanFDokumen > div").forEach((row) => {
+          const chk = row.querySelector(".chk-sf-dokumen");
+          const chkPekerja = row.querySelector(".chk-sf-ikut-pekerja");
+          const inp = row.querySelector(".input-sf-dokumen");
+          const teksDok = inp ? inp.value.trim() : "";
+          if (teksDok) {
+            const isChecked = !!(chk && chk.checked);
+            const isIkutPekerja = !!(chkPekerja && chkPekerja.checked);
+            semuaDokumen.push({ teks: teksDok, checked: isChecked, ikutBilPekerja: isIkutPekerja });
+            if (isChecked) {
+              dokumenList.push(teksDok);
+              dokumenIkutPekerjaFlags.push(isIkutPekerja);
+            }
+          }
+        });
+
+        const gunaMemo = !!document.getElementById("sfGunaMemo")?.checked;
+        const memoRujukan = document.getElementById("sfMemoRujukan").value.trim();
+        const memoTarikhAkhir = document.getElementById("sfMemoTarikhAkhir").value;
+        const memoAlamatPtk = document.getElementById("sfMemoAlamatPtk").value.trim();
+        const gunaTandatangan = !!document.getElementById("sfGunaTandatangan")?.checked;
+
+        if (!noSaman || !tarikhSaman || !tarikhHadir || !masaHadir) {
+          alert("Sila lengkapkan No. Kes Saman, Tarikh Saman, Tarikh Hadir, dan Masa Hadir.");
+          return;
+        }
+        if (!chk1 && !chk2 && !chk3 && !chk4) {
+          alert("Sila pilih sekurang-kurangnya satu (1) alasan saman (i) hingga (iv).");
+          return;
+        }
+        if (gunaMemo && (!memoRujukan || !memoTarikhAkhir || !memoAlamatPtk)) {
+          alert("Sila lengkapkan Rujukan Memo, Tarikh Akhir Serahan, dan Alamat Pejabat Tenaga Kerja Penerima.");
+          return;
+        }
+
+        const dataSamanF = {
+          noSaman,
+          negeriSaman,
+          tarikhSaman,
+          tarikhHadir,
+          masaHadir,
+          bilPekerja,
+          statusBermastautin,
+          statusPerniagaan,
+          statusBekerja,
+          chk1,
+          teks1,
+          chk2,
+          perkara2List,
+          chk3,
+          teks3,
+          chk4,
+          teks4,
+          dokumenList,
+          dokumenIkutPekerjaFlags,
+          semuaDokumen,
+          gunaMemo,
+          memoRujukan,
+          memoTarikhAkhir,
+          memoAlamatPtk,
+          gunaTandatangan
+        };
+
+        const htmlDokumenSamanF = binaHtmlDokumenSamanBorangF(rekod, dataSamanF);
+        const ringkasanCatatan = `Kes Saman No: ${noSaman} | Hadir pada ${formatTarikhMY(tarikhHadir)} jam ${formatMasaMY(masaHadir)}${gunaMemo ? " (Disertakan Memo Luar Kawasan)" : ""}.`;
+
+        if (!Array.isArray(rekod.sejarahTindakan)) rekod.sejarahTindakan = [];
+
+        let idxLogTerkini = 0;
+        if (indexLogSejarahSemasa >= 0 && rekod.sejarahTindakan[indexLogSejarahSemasa]) {
+          rekod.sejarahTindakan[indexLogSejarahSemasa] = {
+            tarikh: tarikhSaman,
+            status: "Saman (Borang F)",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            htmlDokumen: htmlDokumenSamanF,
+            dataSamanF
+          };
+          idxLogTerkini = indexLogSejarahSemasa;
+        } else {
+          rekod.sejarahTindakan.unshift({
+            tarikh: tarikhSaman,
+            status: "Saman (Borang F)",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            htmlDokumen: htmlDokumenSamanF,
+            dataSamanF
+          });
+          idxLogTerkini = 0;
+        }
+
+        indexLogSejarahSemasa = -1;
+        rekod.tarikhTindakan = tarikhSaman;
+        rekod.catatanKes = `Saman (Borang F): ${ringkasanCatatan}`;
+
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        document.getElementById("modalTindakanPengurusan").style.display = "none";
+        bukaPaparanLaporan(indexLaporanSemasa);
+        bukaPreviewDokumenTindakan(htmlDokumenSamanF, "📄 Preview Saman (Borang F)", idxLogTerkini);
         return;
       }
 
