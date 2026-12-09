@@ -9178,11 +9178,23 @@ Portal rasmi : jtksm.mohr.gov.my
       `;
 
       // Alasan (i) hingga (iv) dengan strikethrough jika tidak dipilih
+      const binaPerengganKesalahanHTML = (teksMentah) => {
+        if (!teksMentah) return "";
+        const senaraiPerenggan = teksMentah
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        return senaraiPerenggan
+          .map(
+            (baris) =>
+              `<div style="margin-top: 6px; font-weight: bold; text-align: justify;">${baris}</div>`
+          )
+          .join("");
+      };
+
       const style1 = dataSf.chk1 ? "" : "text-decoration: line-through;";
       const huraian1HTML =
-        dataSf.chk1 && dataSf.teks1
-          ? `<div style="margin-top: 4px; font-weight: bold; text-align: justify;">${dataSf.teks1}</div>`
-          : "";
+        dataSf.chk1 && dataSf.teks1 ? binaPerengganKesalahanHTML(dataSf.teks1) : "";
 
       const style2 = dataSf.chk2 ? "" : "text-decoration: line-through;";
       const sub2HTML = dataSf.chk2
@@ -9197,9 +9209,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
       const style4 = dataSf.chk4 ? "" : "text-decoration: line-through;";
       const huraian4HTML =
-        dataSf.chk4 && dataSf.teks4
-          ? `<div style="margin-top: 4px; font-weight: bold; text-align: justify;">${dataSf.teks4}</div>`
-          : "";
+        dataSf.chk4 && dataSf.teks4 ? binaPerengganKesalahanHTML(dataSf.teks4) : "";
 
       // Potongan ayat bawah "...berkenaan kesalahan tersebut/hal perkara siasatan tersebut/aduan*"
       const pKesalahan = dataSf.chk1
