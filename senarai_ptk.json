@@ -1,0 +1,202 @@
+[
+  {
+    "negeri": "Wilayah Persekutuan",
+    "nama": "PTK Kuala Lumpur",
+    "alamat": "Pejabat Tenaga Kerja Kuala Lumpur,\nTingkat 9, Menara PERKESO,\n281 Jalan Ampang,\n50532 WP Kuala Lumpur."
+  },
+  {
+    "negeri": "Wilayah Persekutuan",
+    "nama": "JTK Wilayah Persekutuan Labuan",
+    "alamat": "Jabatan Tenaga Kerja Wilayah Persekutuan Labuan,\nTingkat 6, Blok 4,\nKompleks Ujana Kewangan,\nJalan Merdeka,\n87000 Wilayah Persekutuan Labuan."
+  },
+  {
+    "negeri": "Johor",
+    "nama": "PTK Johor Bahru",
+    "alamat": "Pejabat Tenaga Kerja Johor Bahru,\nTingkat 9 & 10, Menara Ansar,\n65, Jalan Trus,\n80000 Johor Bahru, Johor."
+  },
+  {
+    "negeri": "Johor",
+    "nama": "PTK Kluang",
+    "alamat": "Pejabat Tenaga Kerja Kluang,\nJalan Pejabat Kerajaan,\n86000 Kluang, Johor."
+  },
+  {
+    "negeri": "Johor",
+    "nama": "PTK Segamat",
+    "alamat": "Pejabat Tenaga Kerja Segamat,\nNo 856, Jalan Gudang Ubat,\n85000 Segamat, Johor."
+  },
+  {
+    "negeri": "Johor",
+    "nama": "PTK Muar",
+    "alamat": "Pejabat Tenaga Kerja Muar,\nBangunan Kementerian Sumber Manusia,\nJln Othman,\n84000 Muar, Johor."
+  },
+  {
+    "negeri": "Johor",
+    "nama": "PTK Batu Pahat",
+    "alamat": "Pejabat Tenaga Kerja Batu Pahat,\nAras 1, Bangunan Gunasama Persekutuan,\nJalan Bakau Condong,\n83000 Batu Pahat, Johor."
+  },
+  {
+    "negeri": "Kedah",
+    "nama": "PTK Sg Petani",
+    "alamat": "Pejabat Tenaga Kerja Sg Petani,\nLot 11, Jalan Petani,\nSungai Petani,\n08000 Sungai Petani, Kedah."
+  },
+  {
+    "negeri": "Kedah",
+    "nama": "PTK Alor Setar",
+    "alamat": "Pejabat Tenaga Kerja Alor Setar,\nAras 5, Zon A, Wisma Persekutuan,\nPusat Pent. Kerajaan Persekutuan,\n06550 Bandar Muadzam Shah,\nAnak Bukit, Kedah."
+  },
+  {
+    "negeri": "Kedah",
+    "nama": "PTK Kulim",
+    "alamat": "Pejabat Tenaga Kerja Kulim,\nLot 3, Seksyen 39,\nJln Pondok Labu,\n09000 Kulim, Kedah."
+  },
+  {
+    "negeri": "Kedah",
+    "nama": "PTK Langkawi",
+    "alamat": "Pejabat Tenaga Kerja Langkawi,\nUnit 32G & 33G, Langkawi Bkvd,\nJalan Mahawangsa 1,\n07000 Langkawi,\nKedah Darul Aman."
+  },
+  {
+    "negeri": "Kelantan",
+    "nama": "PTK Kota Bharu",
+    "alamat": "Pejabat Tenaga Kerja Kota Bharu,\nTingkat 11, Bangunan Persekutuan,\nJalan Bayam,\n15200 Kota Bharu, Kelantan."
+  },
+  {
+    "negeri": "Kelantan",
+    "nama": "PTK Kuala Krai",
+    "alamat": "Pejabat Tenaga Kerja Kuala Krai,\nTingkat 3, Bangunan Kerajaan Persekutuan,\n18000 Kuala Krai, Kelantan."
+  },
+  {
+    "negeri": "Melaka",
+    "nama": "PTK Melaka",
+    "alamat": "Pejabat Tenaga Kerja Melaka,\nAras 4, Menara Persekutuan,\nJln Persekutuan,\nMITC Ayer Keroh,\n75450 Melaka."
+  },
+  {
+    "negeri": "Negeri Sembilan",
+    "nama": "PTK Seremban",
+    "alamat": "Pejabat Tenaga Kerja Seremban,\nTingkat 3, Wisma Persekutuan,\nJalan Dato' Abdul Kadir,\n70000 Seremban, Negeri Sembilan."
+  },
+  {
+    "negeri": "Negeri Sembilan",
+    "nama": "PTK Kuala Pilah",
+    "alamat": "Pejabat Tenaga Kerja Kuala Pilah,\n564, Tingkat 2,\nWisma Kuala Pilah,\nJalan Pepatih,\n72000 Kuala Pilah, Negeri Sembilan."
+  },
+  {
+    "negeri": "Pahang",
+    "nama": "PTK Kuantan",
+    "alamat": "Pejabat Tenaga Kerja Kuantan,\nTingkat 2, Bangunan Persekutuan,\nJalan Gambut,\n25532 Kuantan, Pahang."
+  },
+  {
+    "negeri": "Pahang",
+    "nama": "PTK Bentong",
+    "alamat": "Pejabat Tenaga Kerja Bentong,\nBangunan Pejabat Tenaga Kerja Bentong,\nWisma Sri Bentong, Jalan Tras,\n28700 Bentong, Pahang Darul Makmur."
+  },
+  {
+    "negeri": "Pahang",
+    "nama": "PTK Raub",
+    "alamat": "Pejabat Tenaga Kerja Raub,\nTingkat 2, Bangunan Gunasama Persekutuan,\nJalan Tengku Abd Samad, Bukit Koman,\n27600 Raub, Pahang."
+  },
+  {
+    "negeri": "Pahang",
+    "nama": "PTK Temerloh",
+    "alamat": "Pejabat Tenaga Kerja Temerloh,\nTingkat 4, Bangunan Persekutuan,\nJalan Merdeka,\n28000 Temerloh, Pahang."
+  },
+  {
+    "negeri": "Pahang",
+    "nama": "PTK Pekan",
+    "alamat": "Pejabat Tenaga Kerja Pekan,\nNo. 12 Tingkat Atas,\nBangunan Arked Komersil,\n26600 Pekan,\nPahang Darul Makmur."
+  },
+  {
+    "negeri": "Pulau Pinang",
+    "nama": "PTK Georgetown",
+    "alamat": "Pejabat Tenaga Kerja Georgetown,\nTingkat 2, Bangunan Tuanku Syed Putra,\nLebuh Downing, 10300 Pulau Pinang."
+  },
+  {
+    "negeri": "Pulau Pinang",
+    "nama": "PTK Butterworth",
+    "alamat": "Pejabat Tenaga Kerja Butterworth,\nAras 2, Anjung B,\nWisma Persekutuan Seberang Perai Utara,\nJln Bertam, 13200 Kepala Batas."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Taiping",
+    "alamat": "Pejabat Tenaga Kerja Taiping,\nTingkat 3, Wisma Persekutuan Taiping,\nJalan Istana Larut,\n34009 Taiping, Perak."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Tapah",
+    "alamat": "Pejabat Tenaga Kerja Tapah,\nJln Kelab,\n35000 Tapah, Perak."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Teluk Intan",
+    "alamat": "Pejabat Tenaga Kerja Teluk Intan,\nTingkat 1, Blok B,\nBangunan Persekutuan,\nJln Changkat Jong,\n36000 Teluk Intan, Perak."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Sitiawan",
+    "alamat": "Pejabat Tenaga Kerja Sitiawan,\nTingkat 1, Bangunan Persekutuan Sri Manjung,\nJalan Kayu Manis,\n32040 Sitiawan, Perak."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Grik",
+    "alamat": "Pejabat Tenaga Kerja Grik,\nTingkat Bawah Bangunan Persekutuan,\nJalan Intan,\n33300 Grik, Perak."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Ipoh",
+    "alamat": "Pejabat Tenaga Kerja Ipoh,\nNo. 2A3, 2A4, Tingkat 2 Blok A,\nBangunan Persekutuan Greentown,\n30430, Ipoh, Perak."
+  },
+  {
+    "negeri": "Perak",
+    "nama": "PTK Kuala Kangsar",
+    "alamat": "Pejabat Tenaga Kerja Kuala Kangsar,\nNo.9 & 10, Persiaran Putra 1,\nJalan Taiping, 33000 Kuala Kangsar,\nPerak."
+  },
+  {
+    "negeri": "Perlis",
+    "nama": "PTK Kangar",
+    "alamat": "Pejabat Tenaga Kerja Kangar,\nTingkat 1, Bangunan Tun Abd Razak,\n01000 Kangar, Perlis."
+  },
+  {
+    "negeri": "Selangor",
+    "nama": "PTK Subang Jaya",
+    "alamat": "Pejabat Tenaga Kerja Subang Jaya,\nLot B210 & C208, Tingkat 2 East Wing,\nWisma Consplant 2,\nNo. 7 Jln SS16/1,\n47509 Subang Jaya, Selangor."
+  },
+  {
+    "negeri": "Selangor",
+    "nama": "PTK Pelabuhan Klang",
+    "alamat": "Pejabat Tenaga Kerja Pelabuhan Klang,\nPersiaran Raja Muda Musa,\n42000 Pelabuhan Kelang, Selangor."
+  },
+  {
+    "negeri": "Selangor",
+    "nama": "PTK Rawang",
+    "alamat": "Pejabat Tenaga Kerja Rawang,\nLot 3, Jln RP 4/1,\nTaman Rawang Perdana,\n48000 Rawang, Selangor."
+  },
+  {
+    "negeri": "Selangor",
+    "nama": "PTK Kuala Selangor",
+    "alamat": "Pejabat Tenaga Kerja Kuala Selangor,\nTingkat 7, Kompleks PKNS,\n45000 Kuala Selangor,\nSelangor Darul Ehsan."
+  },
+  {
+    "negeri": "Selangor",
+    "nama": "PTK Cyberjaya",
+    "alamat": "Pejabat Tenaga Kerja Cyberjaya,\nUnit W001 CoPlace 12, Blok 3440,\nJalan Teknokrat 3,\n63000 Cyberjaya\nSelangor Darul Ehsan."
+  },
+  {
+    "negeri": "Terengganu",
+    "nama": "PTK Kuala Terengganu",
+    "alamat": "Pejabat Tenaga Kerja Kuala Terengganu,\nJalan Air Jernih,\n20300 Kuala Terengganu, Terengganu."
+  },
+  {
+    "negeri": "Terengganu",
+    "nama": "PTK Dungun",
+    "alamat": "Pejabat Tenaga Kerja Dungun,\nJKR 488, Jalan Pejabat,\n23000 Dungun, Terengganu."
+  },
+  {
+    "negeri": "Terengganu",
+    "nama": "PTK Kemaman",
+    "alamat": "Pejabat Tenaga Kerja Kemaman,\nTingkat 2, Bangunan Persekutuan,\nJalan Melur,\n24000 Kemaman, Terengganu."
+  },
+  {
+    "negeri": "Terengganu",
+    "nama": "PTK Setiu",
+    "alamat": "Pejabat Tenaga Kerja Setiu,\nLot 100, Jln Besar,\n22000 Jerteh, Terengganu."
+  }
+]
