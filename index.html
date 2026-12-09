@@ -9311,85 +9311,79 @@ Portal rasmi : jtksm.mohr.gov.my
         <div class="kertas-borang-aduan saman-borang-f-print" style="background: transparent; box-shadow: none; padding: 0; min-height: auto; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #000000;">
           ${halamanMemoHTML}
 
-          <!-- MUKA SURAT BORANG F: SAMAN (FORMAT ASAL TIMES NEW ROMAN & MARGIN 2CM/2.5CM) -->
-          <div class="helaian-a4-berasingan saman-page-wrap" style="padding: 2cm 2.5cm; page-break-after: always; break-after: page; font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.35; color: #000000; display: flex; flex-direction: column; justify-content: space-between;">
-            <div style="font-family: 'Times New Roman', Times, serif;">
-              <div style="text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.45; margin-bottom: 16px;">
+          <!-- MUKA SURAT BORANG F: SAMAN (FORMAT ASAL TIMES NEW ROMAN 12PT & MARGIN 2CM/2.5CM) -->
+          <div class="helaian-a4-berasingan saman-page-wrap" style="padding: 2cm 2.5cm; page-break-after: always; break-after: page; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.35; color: #000000; display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt;">
+              <div style="text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.4; margin-bottom: 14px;">
                 <div style="font-weight: bold;">BORANG F</div>
                 <div>DALAM NEGERI ${dataSf.negeriSaman || "JOHOR DARUL TAKZIM"}</div>
                 <div style="font-weight: bold;">SAMAN</div>
-                <div style="font-size: 10.5pt;">(Di bawah seksyen 79 Akta Kerja 1955)</div>
+                <div>(Di bawah seksyen 79 Akta Kerja 1955)</div>
               </div>
 
-              <div style="text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 11pt; margin-bottom: 18px;">
-                <span>Ketua Pengarah Tenaga Kerja</span>
-                <span style="display: inline-block; width: 22px;"></span>
-                <span>Kes Saman No. ${dataSf.noSaman}</span>
+              <div style="text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 12pt; margin-bottom: 16px;">
+                Ketua Pengarah Tenaga Kerja Kes Saman No. ${dataSf.noSaman}
               </div>
 
-              <div style="font-family: 'Times New Roman', Times, serif; text-indent: 32px; margin-bottom: 4px; text-align: justify;">
-                Kepada <strong>${namaMajikan}</strong>
+              <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; text-indent: 32px; margin-bottom: 12px; text-align: justify; line-height: 1.38;">
+                Kepada <strong>${namaMajikan}</strong>${noPendMajikan ? ` <strong>${noPendMajikan.trim()}</strong>` : ""} yang ${frasaKedudukanHTML} di <strong>${alamatMajikanSebaris}</strong>.
               </div>
 
-              <div style="font-family: 'Times New Roman', Times, serif; margin-bottom: 14px; text-align: justify; line-height: 1.38;">
-                ${noPendMajikan ? `<strong>${noPendMajikan.trim()}</strong> ` : ""}yang ${frasaKedudukanHTML} di <strong>${alamatMajikanSebaris}</strong>.
+              <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; text-indent: 32px; margin-bottom: 10px; text-align: justify;">
+                Bahawasanya, saya ${namaPegawai} Ketua Pengarah Tenaga Kerja:—
               </div>
 
-              <div style="font-family: 'Times New Roman', Times, serif; text-indent: 32px; margin-bottom: 10px; text-align: justify;">
-                Bahawasanya, saya ${namaPegawai} b.p Ketua Pengarah Tenaga Kerja:—
-              </div>
-
-              <table style="margin-left: 36px; width: calc(100% - 36px); border-collapse: collapse; margin-bottom: 12px; font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.38;">
+              <table style="margin-left: 36px; width: calc(100% - 36px); border-collapse: collapse; margin-bottom: 12px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.38;">
                 <tr>
-                  <td style="width: 34px; vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif;">(i)</td>
-                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif;">
+                  <td style="width: 34px; vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">(i)</td>
+                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">
                     <span style="${style1}">ada sebab-sebab yang munasabah untuk mensyaki bahawa satu kesalahan di bawah Akta Kerja 1955, telah dilakukan;*</span>
                     ${huraian1HTML}
                   </td>
                 </tr>
                 <tr>
-                  <td style="vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif;">(ii)</td>
-                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif;">
+                  <td style="vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">(ii)</td>
+                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">
                     <span style="${style2}">ingin menyiasat perkara yang berikut yang diuruskan oleh Akta Kerja 1955;*</span>
                     ${sub2HTML}
                   </td>
                 </tr>
                 <tr>
-                  <td style="vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif;">(iii)</td>
-                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif;">
+                  <td style="vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">(iii)</td>
+                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">
                     <span style="${style3}">ingin menyiasat darihal kematian/kecederaan seorang ${
                       dataSf.chk3 && dataSf.teks3
                         ? `<span style="font-weight: bold; text-decoration: underline;">${dataSf.teks3}</span>;*`
-                        : `..............................................<br />...........................................................................................................................*`
+                        : `........................................<br />...................................................................................................................*`
                     }</span>
                   </td>
                 </tr>
                 <tr>
-                  <td style="vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif;">(iv)</td>
-                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif;">
+                  <td style="vertical-align: top; padding: 3px 0; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">(iv)</td>
+                  <td style="vertical-align: top; padding: 3px 0; text-align: justify; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">
                     <span style="${style4}">telah menerima aduan tentang peruntukan-peruntukan berikut dari Akta Kerja 1955 (di sini bentangkan butir-butir pelanggaran);*</span> dan
                     ${huraian4HTML}
                   </td>
                 </tr>
               </table>
 
-              <div style="font-family: 'Times New Roman', Times, serif; text-indent: 32px; margin-bottom: 10px; text-align: justify;">
+              <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; text-indent: 32px; margin-bottom: 10px; text-align: justify;">
                 Bahawasanya saya ada sebab untuk mempercayai bahawa kamu boleh memberi maklumat berkenaan ${pKesalahan}/${pSiasatan}/${pAduan}*;
               </div>
 
-              <div style="font-family: 'Times New Roman', Times, serif; text-indent: 32px; margin-bottom: 10px; text-align: justify;">
+              <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; text-indent: 32px; margin-bottom: 10px; text-align: justify;">
                 Kamu adalah dengan ini disaman untuk hadir di <strong>${alamatPtkSebaris}</strong> pukul <strong>${formatMasaMY(dataSf.masaHadir)}</strong> pada <strong>${formatTarikhHaribulanMY(dataSf.tarikhHadir)}</strong> untuk memberi keterangan.
               </div>
 
-              <div style="font-family: 'Times New Roman', Times, serif; text-indent: 32px; margin-bottom: 18px; text-align: justify;">
+              <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; text-indent: 32px; margin-bottom: 16px; text-align: justify;">
                 Dan sila ambil perhatian selanjutnya bahawa walau apa pun peruntukan yang terdahulu, jika kamu gagal mematuhi saman-saman yang di atas, maka menurut seksyen-seksyen 80 dan 101 Akta Kerja 1955, kamu boleh didakwa bagi suatu kesalahan di bawah Bab X Kanun Keseksaan dan boleh dihukum di bawahnya.
               </div>
 
-              <div style="font-family: 'Times New Roman', Times, serif; text-indent: 32px; margin-bottom: 44px;">
+              <div style="font-family: 'Times New Roman', Times, serif; font-size: 12pt; text-indent: 32px; margin-bottom: 40px;">
                 Bertarikh pada ${formatTarikhHaribulanMY(dataSf.tarikhSaman)}
               </div>
 
-              <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px; font-family: 'Times New Roman', Times, serif; font-size: 10.5pt;">
+              <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">
                 <tr>
                   <td style="width: 48%;"></td>
                   <td style="width: 52%; text-align: center; font-family: 'Times New Roman', Times, serif;">
