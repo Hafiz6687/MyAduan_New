@@ -9442,11 +9442,37 @@ Portal rasmi : jtksm.mohr.gov.my
       bukaModalTindakanPengurusan(log.status || "PMK Aduan", indexLogSejarahSemasa);
     }
 
+    function simpanSenaraiAduanSelamat() {
+      try {
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      } catch (err) {
+        console.warn("Ruang localStorage penuh, membuang cache HTML lama:", err);
+        senaraiAduanDidaftarkan.forEach((r) => {
+          if (Array.isArray(r.sejarahTindakan)) {
+            r.sejarahTindakan.forEach((l) => delete l.htmlDokumen);
+          }
+        });
+        try {
+          localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        } catch (e2) {
+          console.error("Gagal menyimpan ke localStorage:", e2);
+        }
+      }
+    }
+
     function janaDokumenDariSejarah(idxRekod, idxLog) {
       const rekod = senaraiAduanDidaftarkan[idxRekod];
       if (!rekod) return;
       const log = Array.isArray(rekod.sejarahTindakan) ? rekod.sejarahTindakan[idxLog] : null;
-      if (log && log.htmlDokumen) {
+      if (!log) return;
+
+      if (log.dataSamanF) {
+        const htmlFresh = binaHtmlDokumenSamanBorangF(rekod, log.dataSamanF);
+        bukaPreviewDokumenTindakan(htmlFresh, "📄 Preview Saman (Borang F)", idxLog);
+      } else if (log.dataPmk) {
+        const htmlFresh = binaHtmlSuratPmkAduan(rekod, log.dataPmk);
+        bukaPreviewDokumenTindakan(htmlFresh, "📄 Preview Surat PMK Aduan", idxLog);
+      } else if (log.htmlDokumen) {
         bukaPreviewDokumenTindakan(log.htmlDokumen, `📄 Preview ${log.status}`, idxLog);
       } else {
         paparRekodAduan(idxRekod);
@@ -9528,7 +9554,6 @@ Portal rasmi : jtksm.mohr.gov.my
             status: "PMK Aduan",
             catatan: ringkasanCatatan,
             pegawai: namaPegawai,
-            htmlDokumen: htmlSuratPmk,
             dataPmk
           };
           idxLogTerkini = indexLogSejarahSemasa;
@@ -9538,7 +9563,6 @@ Portal rasmi : jtksm.mohr.gov.my
             status: "PMK Aduan",
             catatan: ringkasanCatatan,
             pegawai: namaPegawai,
-            htmlDokumen: htmlSuratPmk,
             dataPmk
           });
           idxLogTerkini = 0;
@@ -9548,7 +9572,7 @@ Portal rasmi : jtksm.mohr.gov.my
         rekod.tarikhTindakan = tarikhSurat;
         rekod.catatanKes = `PMK Aduan: ${ringkasanCatatan}`;
 
-        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        simpanSenaraiAduanSelamat();
         document.getElementById("modalTindakanPengurusan").style.display = "none";
         bukaPaparanLaporan(indexLaporanSemasa);
         bukaPreviewDokumenTindakan(htmlSuratPmk, "📄 Preview Surat PMK Aduan", idxLogTerkini);
@@ -9656,7 +9680,6 @@ Portal rasmi : jtksm.mohr.gov.my
             status: "Saman (Borang F)",
             catatan: ringkasanCatatan,
             pegawai: namaPegawai,
-            htmlDokumen: htmlDokumenSamanF,
             dataSamanF
           };
           idxLogTerkini = indexLogSejarahSemasa;
@@ -9666,7 +9689,6 @@ Portal rasmi : jtksm.mohr.gov.my
             status: "Saman (Borang F)",
             catatan: ringkasanCatatan,
             pegawai: namaPegawai,
-            htmlDokumen: htmlDokumenSamanF,
             dataSamanF
           });
           idxLogTerkini = 0;
@@ -9676,7 +9698,7 @@ Portal rasmi : jtksm.mohr.gov.my
         rekod.tarikhTindakan = tarikhSaman;
         rekod.catatanKes = `Saman (Borang F): ${ringkasanCatatan}`;
 
-        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        simpanSenaraiAduanSelamat();
         document.getElementById("modalTindakanPengurusan").style.display = "none";
         bukaPaparanLaporan(indexLaporanSemasa);
         bukaPreviewDokumenTindakan(htmlDokumenSamanF, "📄 Preview Saman (Borang F)", idxLogTerkini);
