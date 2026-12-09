@@ -4358,6 +4358,15 @@ Portal rasmi : jtksm.mohr.gov.my
               .map(
                 (log, i) => `
                 <tr>
+                  <td style="text-align: center; width: 40px;">
+                    <input
+                      type="checkbox"
+                      class="chk-sejarah-item"
+                      value="${i}"
+                      onchange="kemaskiniButangHapusSejarahPukal()"
+                      style="width: 15px; height: 15px; cursor: pointer; accent-color: #ef4444;"
+                    />
+                  </td>
                   <td style="text-align: center;">${sejarahList.length - i}</td>
                   <td style="font-weight: 600; white-space: nowrap;">${formatTarikhMY(log.tarikh)}</td>
                   <td><span style="color: #2563eb; font-weight: 700;">${log.status}</span></td>
@@ -4370,7 +4379,7 @@ Portal rasmi : jtksm.mohr.gov.my
               `
               )
               .join("")
-          : '<tr><td colspan="5" class="empty-row">Tiada sejarah tindakan direkodkan.</td></tr>';
+          : '<tr><td colspan="6" class="empty-row">Tiada sejarah tindakan direkodkan.</td></tr>';
 
       // Jadual Cadangan
       const cadanganRowsHTML =
@@ -5098,14 +5107,33 @@ Portal rasmi : jtksm.mohr.gov.my
                   <span class="drag-handle-badge" title="Heret untuk susun kedudukan bahagian">⋮⋮</span>
                   <span>Sejarah Tindakan</span>
                 </div>
+                <button
+                  type="button"
+                  id="btnHapusSejarahPukal"
+                  class="btn-sm-del"
+                  style="display: none; padding: 6px 12px; font-size: 12px;"
+                  onclick="hapusLogSejarahPukal()"
+                >
+                  🗑️ Hapus Dipilih (0)
+                </button>
               </div>
               <div class="laporan-section-body">
                 <table class="aduan-table" style="margin-top: 0;">
                   <thead>
                     <tr>
+                      <th style="width: 40px; text-align: center;">
+                        <input
+                          type="checkbox"
+                          id="chkPilihSemuaSejarah"
+                          onchange="togolPilihSemuaSejarah(this)"
+                          title="Pilih Semua"
+                          style="width: 15px; height: 15px; cursor: pointer; accent-color: #ef4444;"
+                          ${sejarahList.length === 0 ? "disabled" : ""}
+                        />
+                      </th>
                       <th style="width: 55px; text-align: center;">Bil.</th>
                       <th style="width: 14%;">Tarikh Rekod</th>
-                      <th style="width: 24%;">Jenis Tindakan</th>
+                      <th style="width: 22%;">Jenis Tindakan</th>
                       <th>Butiran Lanjut</th>
                       <th style="width: 120px; text-align: center;">Jana Dokumen</th>
                     </tr>
@@ -8698,6 +8726,54 @@ Portal rasmi : jtksm.mohr.gov.my
       localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
       document.getElementById("modalTindakanPengurusan").style.display = "none";
       bukaPaparanLaporan(indexLaporanSemasa);
+    }
+
+    function togolPilihSemuaSejarah(masterChk) {
+      document.querySelectorAll(".chk-sejarah-item").forEach((chk) => {
+        chk.checked = masterChk.checked;
+      });
+      kemaskiniButangHapusSejarahPukal();
+    }
+
+    function kemaskiniButangHapusSejarahPukal() {
+      const semuaChk = Array.from(document.querySelectorAll(".chk-sejarah-item"));
+      const dipilih = semuaChk.filter((c) => c.checked);
+      const btnPukal = document.getElementById("btnHapusSejarahPukal");
+      const masterChk = document.getElementById("chkPilihSemuaSejarah");
+
+      if (masterChk) {
+        masterChk.checked = semuaChk.length > 0 && dipilih.length === semuaChk.length;
+        masterChk.indeterminate = dipilih.length > 0 && dipilih.length < semuaChk.length;
+      }
+
+      if (btnPukal) {
+        if (dipilih.length > 0) {
+          btnPukal.style.display = "inline-block";
+          btnPukal.textContent = `🗑️ Hapus Dipilih (${dipilih.length})`;
+        } else {
+          btnPukal.style.display = "none";
+        }
+      }
+    }
+
+    function hapusLogSejarahPukal() {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod || !Array.isArray(rekod.sejarahTindakan)) return;
+
+      const indeksDipilih = Array.from(document.querySelectorAll(".chk-sejarah-item:checked"))
+        .map((chk) => parseInt(chk.value, 10))
+        .filter((num) => !isNaN(num))
+        .sort((a, b) => b - a); // Susun menurun supaya splice indeks tidak lari
+
+      if (indeksDipilih.length === 0) return;
+
+      if (confirm(`Adakah anda pasti ingin memadam ${indeksDipilih.length} rekod sejarah tindakan yang dipilih?`)) {
+        indeksDipilih.forEach((idx) => {
+          rekod.sejarahTindakan.splice(idx, 1);
+        });
+        localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+        bukaPaparanLaporan(indexLaporanSemasa);
+      }
     }
 
     function hapusLogSejarahLaporan(idxLog) {
