@@ -738,6 +738,13 @@
       @page laporanSiasatan:first {
         margin: 0.75cm 0.5cm 2cm 0.5cm;
       }
+      @page pmkAduan {
+        size: A4 portrait;
+        margin: 2cm 0.75cm;
+      }
+      @page pmkAduan:first {
+        margin: 1.25cm 0.75cm 2cm 0.75cm;
+      }
       body {
         background: #ffffff;
       }
@@ -766,6 +773,15 @@
       }
       .laporan-siasatan-print .ls-content-wrap {
         padding: 0 2cm !important;
+      }
+      .kertas-borang-aduan.pmk-aduan-print {
+        page: pmkAduan;
+      }
+      .pmk-aduan-print .pmk-header-wrap {
+        padding: 0 !important;
+      }
+      .pmk-aduan-print .pmk-content-wrap {
+        padding: 0 1.75cm !important;
       }
     }
     /* =======================================================================
@@ -8293,17 +8309,17 @@ Portal rasmi : jtksm.mohr.gov.my
       const rujukanAkhir4 = dokumenList.length > 0 ? `4.${dokumenList.length}` : "4.9";
 
       return `
-        <div class="kertas-borang-aduan laporan-siasatan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
-          <!-- BAHAGIAN HEADER RASMI KERAJAAN (MARGIN 0.75CM ATAS & 0.5CM KIRI/KANAN SAMA SEPERTI LAPORAN SIASATAN) -->
-          <div class="ls-header-wrap" style="padding: 0.75cm 0.5cm 0 0.5cm;">
-            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 16px;">
+        <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.15; color: #000000;">
+          <!-- BAHAGIAN HEADER RASMI KERAJAAN (MARGIN 1.25CM ATAS & 0.75CM KIRI/KANAN) -->
+          <div class="pmk-header-wrap" style="padding: 1.25cm 0.75cm 0 0.75cm;">
+            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 14px;">
               <tr>
-                <td style="width: 112px; vertical-align: middle; text-align: center; padding: 0 8px 6px 4px;">
+                <td style="width: 118px; vertical-align: middle; text-align: center; padding: 0 8px 6px 4px;">
                   <img
                     src="jata-negara1.jpg"
                     onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';"
                     alt="Jata Negara"
-                    style="width: 92px; height: auto;"
+                    style="width: 100px; height: auto;"
                   />
                 </td>
                 <td style="vertical-align: top; padding: 0 6px 6px 4px; line-height: 1.25;">
@@ -8343,10 +8359,10 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
           </div>
 
-          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN & 2CM BAWAH SAMA SEPERTI LAPORAN SIASATAN) -->
-          <div class="ls-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10.5pt; line-height: 1.45;">
+          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 10PT, LINE-HEIGHT 1.15) -->
+          <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.15;">
             <!-- RUJUKAN & TARIKH KANAN ATAS -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
               <tr>
                 <td style="width: 54%;"></td>
                 <td style="width: 15%; vertical-align: top; padding: 2px 0;">Ruj. Kami</td>
@@ -8362,7 +8378,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
 
             <!-- ALAMAT PENERIMA (MAJIKAN) -->
-            <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.4;">
+            <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.15;">
               ${namaMajikan}<br />
               ${alamatMajikanHTML}
             </div>
@@ -8370,7 +8386,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div style="margin-bottom: 12px;">Tuan,</div>
 
             <!-- TAJUK SURAT -->
-            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.4;">
+            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.15;">
               PEMBERITAHUAN PEMERIKSAAN KE ATAS ADUAN TERHADAP ${namaMajikan}
             </div>
 
@@ -8379,7 +8395,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <!-- PERENGGAN 2 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
               <tr>
                 <td style="width: 34px; vertical-align: top; padding: 0;">2.</td>
                 <td style="vertical-align: top; padding: 0; text-align: justify;">
@@ -8387,12 +8403,12 @@ Portal rasmi : jtksm.mohr.gov.my
                 </td>
               </tr>
             </table>
-            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt;">
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
               ${perkaraRowsHTML}
             </table>
 
             <!-- PERENGGAN 3 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
               <tr>
                 <td style="width: 34px; vertical-align: top; padding: 0;">3.</td>
                 <td style="vertical-align: top; padding: 0; text-align: justify;">
@@ -8400,7 +8416,7 @@ Portal rasmi : jtksm.mohr.gov.my
                 </td>
               </tr>
             </table>
-            <table style="margin-left: 68px; width: calc(100% - 68px); border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt;">
+            <table style="margin-left: 68px; width: calc(100% - 68px); border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
               <tr>
                 <td style="width: 90px; font-weight: bold; padding: 3px 0;">Tarikh</td>
                 <td style="width: 18px; font-weight: bold; padding: 3px 0;">:</td>
@@ -8414,7 +8430,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
 
             <!-- PERENGGAN 4 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
               <tr>
                 <td style="width: 34px; vertical-align: top; padding: 0;">4.</td>
                 <td style="vertical-align: top; padding: 0; text-align: justify;">
@@ -8422,7 +8438,7 @@ Portal rasmi : jtksm.mohr.gov.my
                 </td>
               </tr>
             </table>
-            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
               ${dokumenRowsHTML}
             </table>
             <div style="margin-left: 34px; margin-bottom: 12px; text-align: justify;">
@@ -8430,7 +8446,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <!-- PERENGGAN 5 HINGGA 8 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
               <tr>
                 <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.</td>
                 <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sila bawa bersama cop syarikat (beralamat).</td>
