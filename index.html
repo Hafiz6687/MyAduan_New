@@ -8217,23 +8217,40 @@ Portal rasmi : jtksm.mohr.gov.my
       }
       const alamatMajikanHTML = alamatMajikanLines.map((l) => l.toUpperCase()).join("<br />");
 
-      // Maklumat Pejabat Tenaga Kerja daripada Sidebar
+      // Ekstrak Maklumat Pejabat Tenaga Kerja daripada Sidebar
       const elInfoPejabat = document.getElementById("infoPejabatSidebar");
       const barisPejabat = elInfoPejabat
         ? elInfoPejabat.innerText.split("\n").map((s) => s.trim()).filter(Boolean)
         : [];
-      const namaPtkRaw = barisPejabat[0] || "PEJABAT TENAGA KERJA KLUANG";
+      const namaPtkRaw = (barisPejabat[0] || "PEJABAT TENAGA KERJA KLUANG").toUpperCase();
+      const namaPtkEng = barisPejabat[1] || "(KLUANG LABOUR OFFICE)";
+      const namaKsmBm = barisPejabat[2] || "(KEMENTERIAN SUMBER MANUSIA)";
+      const namaKsmEng = barisPejabat[3] || "(MINISTRY OF HUMAN RESOURCES)";
+      const jalanPtkRaw = (barisPejabat[4] || "JALAN PEJABAT KERAJAAN").toUpperCase();
+      const poskodBandarPtkRaw = (barisPejabat[5] || "86000 KLUANG").toUpperCase();
+      const negeriPtkRaw = (barisPejabat[6] || "JOHOR DARUL TAKZIM").toUpperCase();
+
+      const barisTelefon = barisPejabat.find((b) => /^Telefon\s*:/i.test(b)) || "Telefon : 07-772 1646/2646";
+      const barisTelekerja = barisPejabat.find((b) => /^Telekerja\s*:/i.test(b)) || "Telekerja : 07-7737111";
+      const barisEmel = barisPejabat.find((b) => /^E-mel\s*:/i.test(b)) || "E-mel : jtkdkluang@mohr.gov.my";
+      const barisPortal = barisPejabat.find((b) => /^Portal rasmi\s*:/i.test(b)) || "Portal rasmi : jtksm.mohr.gov.my";
+
+      const valTelefon = barisTelefon.split(":")[1]?.trim() || "07-772 1646/2646";
+      const valTelekerja = barisTelekerja.split(":")[1]?.trim() || "07-7737111";
+      const valEmel = barisEmel.split(":")[1]?.trim() || "jtkdkluang@mohr.gov.my";
+      const valPortal = barisPortal.split(":")[1]?.trim() || "jtksm.mohr.gov.my";
+
       const namaPtkTitle = toTitleCaseNama(namaPtkRaw);
-      const jalanPtk = toTitleCaseNama(barisPejabat[4] || "Jalan Pejabat Kerajaan");
-      const poskodBandarPtk = toTitleCaseNama(barisPejabat[5] || "86000 Kluang");
-      const negeriPtk = (barisPejabat[6] || "Johor").toUpperCase().includes("JOHOR") ? "Johor" : toTitleCaseNama(barisPejabat[6] || "Johor");
+      const jalanPtkTitle = toTitleCaseNama(jalanPtkRaw);
+      const poskodBandarPtkTitle = toTitleCaseNama(poskodBandarPtkRaw);
+      const negeriPtkTitle = negeriPtkRaw.includes("JOHOR") ? "Johor" : toTitleCaseNama(negeriPtkRaw);
 
       const namaPegawai = (
         document.getElementById("namaPegawaiSidebar")?.textContent.trim() ||
         "MOHAMAD HAFIZ BIN ABU BAKAR"
       ).toUpperCase();
 
-      // Senarai Perkara 2.1, 2.2...
+      // Senarai Perkara 2.1, 2.2... (spacing ikut format Laporan Siasatan)
       const perkaraList = dataPmk.perkaraList || [];
       const perkaraRowsHTML = perkaraList
         .map((teks, idx) => {
@@ -8246,14 +8263,14 @@ Portal rasmi : jtksm.mohr.gov.my
               : ";";
           return `
             <tr>
-              <td style="width: 44px; vertical-align: top; padding: 3px 0;">2.${idx + 1}</td>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">2.${idx + 1}</td>
               <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${bersih}${tandaAkhir}</td>
             </tr>
           `;
         })
         .join("");
 
-      // Senarai Dokumen 4.1, 4.2...
+      // Senarai Dokumen 4.1, 4.2... (spacing ikut format Laporan Siasatan)
       const dokumenList = dataPmk.dokumenList || [];
       const dokumenRowsHTML = dokumenList
         .map((teks, idx) => {
@@ -8266,7 +8283,7 @@ Portal rasmi : jtksm.mohr.gov.my
               : ";";
           return `
             <tr>
-              <td style="width: 44px; vertical-align: top; padding: 3px 0;">4.${idx + 1}</td>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">4.${idx + 1}</td>
               <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${bersih}${tandaAkhir}</td>
             </tr>
           `;
@@ -8276,15 +8293,65 @@ Portal rasmi : jtksm.mohr.gov.my
       const rujukanAkhir4 = dokumenList.length > 0 ? `4.${dokumenList.length}` : "4.9";
 
       return `
-        <div class="kertas-borang-aduan laporan-siasatan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.45; color: #000000;">
-          <div class="ls-content-wrap" style="padding: 2cm 2.5cm;">
-            <!-- RUJUKAN & TARIKH KANAN ATAS -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 10.5pt;">
+        <div class="kertas-borang-aduan laporan-siasatan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000000;">
+          <!-- BAHAGIAN HEADER RASMI KERAJAAN (MARGIN 0.75CM ATAS & 0.5CM KIRI/KANAN SAMA SEPERTI LAPORAN SIASATAN) -->
+          <div class="ls-header-wrap" style="padding: 0.75cm 0.5cm 0 0.5cm;">
+            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 16px;">
               <tr>
-                <td style="width: 52%;"></td>
-                <td style="width: 16%; vertical-align: top; padding: 2px 0;">Ruj. Kami</td>
+                <td style="width: 112px; vertical-align: middle; text-align: center; padding: 0 8px 6px 4px;">
+                  <img
+                    src="jata-negara1.jpg"
+                    onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';"
+                    alt="Jata Negara"
+                    style="width: 92px; height: auto;"
+                  />
+                </td>
+                <td style="vertical-align: top; padding: 0 6px 6px 4px; line-height: 1.25;">
+                  <div style="font-size: 11pt; font-weight: bold; color: #000000;">${namaPtkRaw}</div>
+                  <div style="font-size: 9pt; font-weight: bold; font-style: italic; color: #000000;">${namaPtkEng}</div>
+                  <div style="font-size: 9pt; font-weight: bold; color: #000000;">${namaKsmBm}</div>
+                  <div style="font-size: 9pt; font-weight: bold; font-style: italic; color: #000000;">${namaKsmEng}</div>
+                  <div style="font-size: 9.5pt; font-weight: bold; color: #000000; margin-top: 2px;">${jalanPtkRaw}</div>
+                  <div style="font-size: 9.5pt; font-weight: bold; color: #000000;">${poskodBandarPtkRaw}</div>
+                  <div style="font-size: 9.5pt; font-weight: bold; color: #000000;">${negeriPtkRaw}</div>
+                </td>
+                <td style="width: 245px; vertical-align: bottom; padding: 0 4px 6px 4px; font-size: 8.5pt; line-height: 1.35;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
+                    <tr>
+                      <td style="width: 78px; text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telefon</td>
+                      <td style="width: 10px; text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valTelefon}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telekerja</td>
+                      <td style="text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valTelekerja}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">E-mel</td>
+                      <td style="text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valEmel}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Portal rasmi</td>
+                      <td style="text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valPortal}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN & 2CM BAWAH SAMA SEPERTI LAPORAN SIASATAN) -->
+          <div class="ls-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10.5pt; line-height: 1.45;">
+            <!-- RUJUKAN & TARIKH KANAN ATAS -->
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt;">
+              <tr>
+                <td style="width: 54%;"></td>
+                <td style="width: 15%; vertical-align: top; padding: 2px 0;">Ruj. Kami</td>
                 <td style="width: 3%; vertical-align: top; padding: 2px 0;">:</td>
-                <td style="width: 29%; vertical-align: top; padding: 2px 0; font-weight: bold;">${dataPmk.noRujukan}</td>
+                <td style="width: 28%; vertical-align: top; padding: 2px 0; font-weight: bold;">${dataPmk.noRujukan}</td>
               </tr>
               <tr>
                 <td></td>
@@ -8295,7 +8362,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
 
             <!-- ALAMAT PENERIMA (MAJIKAN) -->
-            <div style="margin-bottom: 16px; font-weight: bold; line-height: 1.4;">
+            <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.4;">
               ${namaMajikan}<br />
               ${alamatMajikanHTML}
             </div>
@@ -8303,7 +8370,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div style="margin-bottom: 12px;">Tuan,</div>
 
             <!-- TAJUK SURAT -->
-            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 14px; text-align: justify; line-height: 1.4;">
+            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.4;">
               PEMBERITAHUAN PEMERIKSAAN KE ATAS ADUAN TERHADAP ${namaMajikan}
             </div>
 
@@ -8312,73 +8379,73 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <!-- PERENGGAN 2 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 0;">2.</td>
+                <td style="width: 34px; vertical-align: top; padding: 0;">2.</td>
                 <td style="vertical-align: top; padding: 0; text-align: justify;">
                   Berhubung dengan perkara tersebut, Jabatan Tenaga Kerja Semenanjung Malaysia telah menerima suatu aduan berkaitan tempat pekerjaan tuan berhubung perkara-perkara berikut:
                 </td>
               </tr>
             </table>
-            <table style="margin-left: 28px; width: calc(100% - 28px); border-collapse: collapse; margin-bottom: 12px;">
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt;">
               ${perkaraRowsHTML}
             </table>
 
             <!-- PERENGGAN 3 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 0;">3.</td>
+                <td style="width: 34px; vertical-align: top; padding: 0;">3.</td>
                 <td style="vertical-align: top; padding: 0; text-align: justify;">
-                  Oleh itu, sila hadir di <strong>${namaPtkTitle} (Kementerian Sumber Manusia), ${jalanPtk}, ${poskodBandarPtk}, ${negeriPtk}</strong> bagi membantu siasatan pada ketetapan berikut :-
+                  Oleh itu, sila hadir di <strong>${namaPtkTitle} (Kementerian Sumber Manusia), ${jalanPtkTitle}, ${poskodBandarPtkTitle}, ${negeriPtkTitle}</strong> bagi membantu siasatan pada ketetapan berikut :-
                 </td>
               </tr>
             </table>
-            <table style="margin-left: 52px; width: calc(100% - 52px); border-collapse: collapse; margin-bottom: 12px;">
+            <table style="margin-left: 68px; width: calc(100% - 68px); border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt;">
               <tr>
-                <td style="width: 90px; font-weight: bold; padding: 2px 0;">Tarikh</td>
-                <td style="width: 18px; font-weight: bold; padding: 2px 0;">:</td>
-                <td style="font-weight: bold; padding: 2px 0;">${formatTarikhPenuhMY(dataPmk.tarikhHadir)}</td>
+                <td style="width: 90px; font-weight: bold; padding: 3px 0;">Tarikh</td>
+                <td style="width: 18px; font-weight: bold; padding: 3px 0;">:</td>
+                <td style="font-weight: bold; padding: 3px 0;">${formatTarikhPenuhMY(dataPmk.tarikhHadir)}</td>
               </tr>
               <tr>
-                <td style="font-weight: bold; padding: 2px 0;">Masa</td>
-                <td style="font-weight: bold; padding: 2px 0;">:</td>
-                <td style="font-weight: bold; padding: 2px 0;">${formatMasaMY(dataPmk.masaHadir)}</td>
+                <td style="font-weight: bold; padding: 3px 0;">Masa</td>
+                <td style="font-weight: bold; padding: 3px 0;">:</td>
+                <td style="font-weight: bold; padding: 3px 0;">${formatMasaMY(dataPmk.masaHadir)}</td>
               </tr>
             </table>
 
             <!-- PERENGGAN 4 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 0;">4.</td>
+                <td style="width: 34px; vertical-align: top; padding: 0;">4.</td>
                 <td style="vertical-align: top; padding: 0; text-align: justify;">
                   Sila kemukakan perkara-perkara berikut untuk tujuan penyiasatan :-
                 </td>
               </tr>
             </table>
-            <table style="margin-left: 28px; width: calc(100% - 28px); border-collapse: collapse; margin-bottom: 6px;">
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
               ${dokumenRowsHTML}
             </table>
-            <div style="margin-left: 28px; margin-bottom: 12px; text-align: justify;">
+            <div style="margin-left: 34px; margin-bottom: 12px; text-align: justify;">
               Dokumen atau maklumat di perkara 4.1 sehingga ${rujukanAkhir4} hendaklah disediakan untuk <strong>${dataPmk.bilPekerja} orang pekerja</strong>.
             </div>
 
             <!-- PERENGGAN 5 HINGGA 8 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt;">
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 4px 0;">5.</td>
-                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">Sila bawa bersama cop syarikat (beralamat).</td>
+                <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.</td>
+                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sila bawa bersama cop syarikat (beralamat).</td>
               </tr>
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 4px 0;">6.</td>
-                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">Sila lengkapkan maklumat di Lampiran A yang disertakan bersama ini dan serahkan pada masa pemeriksaan.</td>
+                <td style="width: 34px; vertical-align: top; padding: 3px 0;">6.</td>
+                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sila lengkapkan maklumat di Lampiran A yang disertakan bersama ini dan serahkan pada masa pemeriksaan.</td>
               </tr>
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 4px 0;">7.</td>
-                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">Sekiranya wakil yang hadir, sila kemukakan surat wakil kuasa dan salinan KWSP yang menunjukkan wakil adalah pekerja di syarikat tuan.</td>
+                <td style="width: 34px; vertical-align: top; padding: 3px 0;">7.</td>
+                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sekiranya wakil yang hadir, sila kemukakan surat wakil kuasa dan salinan KWSP yang menunjukkan wakil adalah pekerja di syarikat tuan.</td>
               </tr>
               <tr>
-                <td style="width: 28px; vertical-align: top; padding: 4px 0;">8.</td>
-                <td style="vertical-align: top; padding: 4px 0; text-align: justify;">
+                <td style="width: 34px; vertical-align: top; padding: 3px 0;">8.</td>
+                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">
                   Tuan adalah diingatkan, <strong>SAMAN</strong> akan dikeluarkan sekiranya pihak tuan gagal hadir pada tarikh dan masa yang ditetapkan di atas.
                 </td>
               </tr>
