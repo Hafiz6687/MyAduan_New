@@ -740,10 +740,10 @@
       }
       @page pmkAduan {
         size: A4 portrait;
-        margin: 2cm 0.75cm;
+        margin: 2cm 1.25cm;
       }
       @page pmkAduan:first {
-        margin: 1.25cm 0.75cm 2cm 0.75cm;
+        margin: 1.25cm 1.25cm 2cm 1.25cm;
       }
       body {
         background: #ffffff;
@@ -781,7 +781,7 @@
         padding: 0 !important;
       }
       .pmk-aduan-print .pmk-content-wrap {
-        padding: 0 1.75cm !important;
+        padding: 0 1.25cm !important;
       }
     }
     /* =======================================================================
@@ -8309,20 +8309,20 @@ Portal rasmi : jtksm.mohr.gov.my
       const rujukanAkhir4 = dokumenList.length > 0 ? `4.${dokumenList.length}` : "4.9";
 
       return `
-        <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.15; color: #000000;">
-          <!-- BAHAGIAN HEADER RASMI KERAJAAN (MARGIN 1.25CM ATAS & 0.75CM KIRI/KANAN) -->
-          <div class="pmk-header-wrap" style="padding: 1.25cm 0.75cm 0 0.75cm;">
+        <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.25; color: #000000;">
+          <!-- BAHAGIAN HEADER RASMI KERAJAAN (MARGIN 1.25CM ATAS & 1.25CM KIRI/KANAN) -->
+          <div class="pmk-header-wrap" style="padding: 1.25cm 1.25cm 0 1.25cm;">
             <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 14px;">
               <tr>
-                <td style="width: 118px; vertical-align: middle; text-align: center; padding: 0 8px 6px 4px;">
+                <td style="width: 140px; vertical-align: top; text-align: left; padding: 0 10px 6px 0;">
                   <img
                     src="jata-negara1.jpg"
                     onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';"
                     alt="Jata Negara"
-                    style="width: 100px; height: auto;"
+                    style="width: 125px; height: auto; display: block;"
                   />
                 </td>
-                <td style="vertical-align: top; padding: 0 6px 6px 4px; line-height: 1.25;">
+                <td style="vertical-align: top; padding: 0 6px 6px 0; line-height: 1.25;">
                   <div style="font-size: 11pt; font-weight: bold; color: #000000;">${namaPtkRaw}</div>
                   <div style="font-size: 9pt; font-weight: bold; font-style: italic; color: #000000;">${namaPtkEng}</div>
                   <div style="font-size: 9pt; font-weight: bold; color: #000000;">${namaKsmBm}</div>
@@ -8331,7 +8331,7 @@ Portal rasmi : jtksm.mohr.gov.my
                   <div style="font-size: 9.5pt; font-weight: bold; color: #000000;">${poskodBandarPtkRaw}</div>
                   <div style="font-size: 9.5pt; font-weight: bold; color: #000000;">${negeriPtkRaw}</div>
                 </td>
-                <td style="width: 245px; vertical-align: bottom; padding: 0 4px 6px 4px; font-size: 8.5pt; line-height: 1.35;">
+                <td style="width: 245px; vertical-align: bottom; padding: 0 0 6px 4px; font-size: 8.5pt; line-height: 1.35;">
                   <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
                     <tr>
                       <td style="width: 78px; text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telefon</td>
@@ -8359,8 +8359,8 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
           </div>
 
-          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 10PT, LINE-HEIGHT 1.15) -->
-          <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.15;">
+          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 10PT, LINE-HEIGHT 1.25) -->
+          <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
             <!-- RUJUKAN & TARIKH KANAN ATAS -->
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
               <tr>
@@ -8378,7 +8378,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
 
             <!-- ALAMAT PENERIMA (MAJIKAN) -->
-            <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.15;">
+            <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.25;">
               ${namaMajikan}<br />
               ${alamatMajikanHTML}
             </div>
@@ -8386,7 +8386,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div style="margin-bottom: 12px;">Tuan,</div>
 
             <!-- TAJUK SURAT -->
-            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.15;">
+            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.25;">
               PEMBERITAHUAN PEMERIKSAAN KE ATAS ADUAN TERHADAP ${namaMajikan}
             </div>
 
@@ -8471,7 +8471,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div style="page-break-inside: avoid; break-inside: avoid;">
               <div style="margin-bottom: 14px;">Sekian, terima kasih.</div>
 
-              <div style="font-weight: bold; margin-bottom: 14px; line-height: 1.4;">
+              <div style="font-weight: bold; margin-bottom: 14px; line-height: 1.25;">
                 “MALAYSIA MADANI”<br />
                 “BERKHIDMAT UNTUK NEGARA”<br />
                 ‘Pekerja Kesuma Bangsa’
@@ -8479,7 +8479,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
               <div style="margin-bottom: 42px;">Saya yang menjalankan amanah,</div>
 
-              <div style="line-height: 1.4;">
+              <div style="line-height: 1.25;">
                 <strong>(${namaPegawai})</strong><br />
                 b.p Ketua Pejabat<br />
                 ${namaPtkTitle}
