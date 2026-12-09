@@ -8364,16 +8364,14 @@ Portal rasmi : jtksm.mohr.gov.my
             <!-- RUJUKAN & TARIKH KANAN ATAS -->
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
               <tr>
-                <td style="width: 54%;"></td>
-                <td style="width: 15%; vertical-align: top; padding: 2px 0;">Ruj. Kami</td>
-                <td style="width: 3%; vertical-align: top; padding: 2px 0;">:</td>
-                <td style="width: 28%; vertical-align: top; padding: 2px 0; font-weight: bold;">${dataPmk.noRujukan}</td>
+                <td style="width: 100%;"></td>
+                <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Ruj Kami:</td>
+                <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataPmk.noRujukan}</td>
               </tr>
               <tr>
                 <td></td>
-                <td style="vertical-align: top; padding: 2px 0;">Tarikh</td>
-                <td style="vertical-align: top; padding: 2px 0;">:</td>
-                <td style="vertical-align: top; padding: 2px 0;">${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</td>
+                <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
+                <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</td>
               </tr>
             </table>
 
@@ -8395,27 +8393,17 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <!-- PERENGGAN 2 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 0;">2.</td>
-                <td style="vertical-align: top; padding: 0; text-align: justify;">
-                  Berhubung dengan perkara tersebut, Jabatan Tenaga Kerja Semenanjung Malaysia telah menerima suatu aduan berkaitan tempat pekerjaan tuan berhubung perkara-perkara berikut:
-                </td>
-              </tr>
-            </table>
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">2.</span>Berhubung dengan perkara tersebut, Jabatan Tenaga Kerja Semenanjung Malaysia telah menerima suatu aduan berkaitan tempat pekerjaan tuan berhubung perkara-perkara berikut:
+            </div>
             <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
               ${perkaraRowsHTML}
             </table>
 
             <!-- PERENGGAN 3 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 0;">3.</td>
-                <td style="vertical-align: top; padding: 0; text-align: justify;">
-                  Oleh itu, sila hadir di <strong>${namaPtkTitle} (Kementerian Sumber Manusia), ${jalanPtkTitle}, ${poskodBandarPtkTitle}, ${negeriPtkTitle}</strong> bagi membantu siasatan pada ketetapan berikut :-
-                </td>
-              </tr>
-            </table>
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">3.</span>Oleh itu, sila hadir di <strong>${namaPtkTitle} (Kementerian Sumber Manusia), ${jalanPtkTitle}, ${poskodBandarPtkTitle}, ${negeriPtkTitle}</strong> bagi membantu siasatan pada ketetapan berikut :-
+            </div>
             <table style="margin-left: 68px; width: calc(100% - 68px); border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
               <tr>
                 <td style="width: 90px; font-weight: bold; padding: 3px 0;">Tarikh</td>
@@ -8430,14 +8418,9 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
 
             <!-- PERENGGAN 4 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 0;">4.</td>
-                <td style="vertical-align: top; padding: 0; text-align: justify;">
-                  Sila kemukakan perkara-perkara berikut untuk tujuan penyiasatan :-
-                </td>
-              </tr>
-            </table>
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">4.</span>Sila kemukakan perkara-perkara berikut untuk tujuan penyiasatan :-
+            </div>
             <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
               ${dokumenRowsHTML}
             </table>
@@ -8446,26 +8429,18 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <!-- PERENGGAN 5 HINGGA 8 -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">5.</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sila bawa bersama cop syarikat (beralamat).</td>
-              </tr>
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">6.</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sila lengkapkan maklumat di Lampiran A yang disertakan bersama ini dan serahkan pada masa pemeriksaan.</td>
-              </tr>
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">7.</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">Sekiranya wakil yang hadir, sila kemukakan surat wakil kuasa dan salinan KWSP yang menunjukkan wakil adalah pekerja di syarikat tuan.</td>
-              </tr>
-              <tr>
-                <td style="width: 34px; vertical-align: top; padding: 3px 0;">8.</td>
-                <td style="vertical-align: top; padding: 3px 0; text-align: justify;">
-                  Tuan adalah diingatkan, <strong>SAMAN</strong> akan dikeluarkan sekiranya pihak tuan gagal hadir pada tarikh dan masa yang ditetapkan di atas.
-                </td>
-              </tr>
-            </table>
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">5.</span>Sila bawa bersama cop syarikat (beralamat).
+            </div>
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">6.</span>Sila lengkapkan maklumat di Lampiran A yang disertakan bersama ini dan serahkan pada masa pemeriksaan.
+            </div>
+            <div style="margin-bottom: 6px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">7.</span>Sekiranya wakil yang hadir, sila kemukakan surat wakil kuasa dan salinan KWSP yang menunjukkan wakil adalah pekerja di syarikat tuan.
+            </div>
+            <div style="margin-bottom: 14px; text-align: justify;">
+              <span style="display: inline-block; width: 34px;">8.</span>Tuan adalah diingatkan, <strong>SAMAN</strong> akan dikeluarkan sekiranya pihak tuan gagal hadir pada tarikh dan masa yang ditetapkan di atas.
+            </div>
 
             <!-- PENUTUP & TANDATANGAN (ELAK TERPOTONG MUKA SURAT) -->
             <div style="page-break-inside: avoid; break-inside: avoid;">
