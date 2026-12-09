@@ -9251,16 +9251,18 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
-              <table style="margin-left: auto; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
-                <tr>
-                  <td style="vertical-align: top; padding: 1px 10px 1px 0; text-align: right; white-space: nowrap;">Ruj. Kami:</td>
-                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataSf.memoRujukan}</td>
-                </tr>
-                <tr>
-                  <td style="vertical-align: top; padding: 1px 10px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
-                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataSf.tarikhSaman)}</td>
-                </tr>
-              </table>
+              <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 14px;">
+                <table style="border-collapse: collapse; font-size: 10pt; width: auto;">
+                  <tr>
+                    <td style="vertical-align: top; padding: 1px 8px 1px 0; text-align: right; white-space: nowrap;">Ruj. Kami:</td>
+                    <td style="vertical-align: top; padding: 1px 0; text-align: right; white-space: nowrap;">${dataSf.memoRujukan}</td>
+                  </tr>
+                  <tr>
+                    <td style="vertical-align: top; padding: 1px 8px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
+                    <td style="vertical-align: top; padding: 1px 0; text-align: right; white-space: nowrap;">${formatTarikhPenuhMY(dataSf.tarikhSaman)}</td>
+                  </tr>
+                </table>
+              </div>
 
               <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.25;">
                 ${alamatPtkPenerimaHTML}
