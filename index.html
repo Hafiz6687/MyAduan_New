@@ -9133,39 +9133,35 @@ Portal rasmi : jtksm.mohr.gov.my
         ? `aduan`
         : `<span style="text-decoration: line-through;">aduan</span>`;
 
-      // Perkara (ii) untuk Lampiran Saman
-      const perkara2List = dataSf.perkara2List || [];
-      const lampiranPerkara2HTML =
-        dataSf.chk2 && perkara2List.length > 0
-          ? `
-            <div style="margin-bottom: 14px;">
-              <div style="font-weight: bold; margin-bottom: 6px;">Perkara-perkara siasatan di bawah Seksyen 79(ii) Akta Kerja 1955:</div>
-              <table style="margin-left: 24px; width: calc(100% - 24px); border-collapse: collapse; font-size: 10pt;">
-                ${perkara2List
-                  .map(
-                    (p, i) => `
-                    <tr>
-                      <td style="width: 32px; vertical-align: top; padding: 3px 0;">(${i + 1})</td>
-                      <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${p}</td>
-                    </tr>
-                  `
-                  )
-                  .join("")}
-              </table>
-            </div>
-          `
-          : "";
+      // Fungsi bantuan huruf abjad a), b), c)...
+      const indeksKeHuruf = (n) => {
+        let s = "";
+        let num = n;
+        while (num >= 0) {
+          s = String.fromCharCode((num % 26) + 97) + s;
+          num = Math.floor(num / 26) - 1;
+        }
+        return s;
+      };
 
-      // Dokumen Lampiran Saman
+      const formatSenaraiHurufLampiran = (senaraiHuruf) => {
+        if (!Array.isArray(senaraiHuruf) || senaraiHuruf.length === 0) return "";
+        if (senaraiHuruf.length === 1) return senaraiHuruf[0];
+        if (senaraiHuruf.length === 2) return `${senaraiHuruf[0]} dan ${senaraiHuruf[1]}`;
+        return `${senaraiHuruf.slice(0, -1).join(", ")} dan ${senaraiHuruf[senaraiHuruf.length - 1]}`;
+      };
+
+      // Dokumen Lampiran Saman (Butiran 1: a), b), c)...)
       const dokumenList = dataSf.dokumenList || [];
       const dokumenIkutPekerjaFlags = Array.isArray(dataSf.dokumenIkutPekerjaFlags)
         ? dataSf.dokumenIkutPekerjaFlags
         : dokumenList.map(() => true);
-      const indeksIkutPekerja = [];
+      const hurufIkutPekerja = [];
 
       const lampiranDokumenRowsHTML = dokumenList
         .map((teks, idx) => {
-          if (dokumenIkutPekerjaFlags[idx]) indeksIkutPekerja.push(idx + 1);
+          const kodHuruf = `${indeksKeHuruf(idx)})`;
+          if (dokumenIkutPekerjaFlags[idx]) hurufIkutPekerja.push(kodHuruf);
           let bersih = teks.trim().replace(/(;\s*dan|[;.])+$/i, "");
           const tandaAkhir =
             idx === dokumenList.length - 1
@@ -9175,19 +9171,54 @@ Portal rasmi : jtksm.mohr.gov.my
               : ";";
           return `
             <tr>
-              <td style="width: 34px; vertical-align: top; padding: 3px 0;">1.${idx + 1}</td>
-              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${bersih}${tandaAkhir}</td>
+              <td style="width: 30px; vertical-align: top; padding: 2px 0; font-size: 12pt;">${kodHuruf}</td>
+              <td style="vertical-align: top; padding: 2px 0; text-align: justify; font-size: 12pt;">${bersih}${tandaAkhir}</td>
             </tr>
           `;
         })
         .join("");
 
-      const teksJulatLampiran = formatJulatNomborPerkara4(indeksIkutPekerja).replace(/4\./g, "1.");
-      const ayatBilPekerjaLampiranHTML = teksJulatLampiran
-        ? `<div style="margin-left: 34px; margin-top: 8px; text-align: justify;">
-             Dokumen atau maklumat di perkara ${teksJulatLampiran} hendaklah disediakan untuk <strong>${dataSf.bilPekerja} orang pekerja</strong>.
+      const teksHurufLampiran = formatSenaraiHurufLampiran(hurufIkutPekerja);
+      const ayatBilPekerjaLampiranHTML = teksHurufLampiran
+        ? `<div style="margin-left: 30px; margin-top: 6px; text-align: justify; font-size: 12pt;">
+             Dokumen atau maklumat di perkara <strong>${teksHurufLampiran}</strong> hendaklah disediakan untuk <strong>${dataSf.bilPekerja} orang pekerja</strong>.
            </div>`
         : "";
+
+      // Perkara (ii) untuk Lampiran Saman (Butiran 2 jika dipilih)
+      const perkara2List = dataSf.perkara2List || [];
+      const lampiranPerkara2HTML =
+        dataSf.chk2 && perkara2List.length > 0
+          ? `
+            <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12pt; line-height: 1.38;">
+              <tr>
+                <td style="width: 34px; vertical-align: top; padding: 2px 0; font-size: 12pt;">2.</td>
+                <td style="vertical-align: top; padding: 2px 0; text-align: justify; font-size: 12pt;">
+                  Perkara-perkara siasatan di bawah Seksyen 79(ii) Akta Kerja 1955:
+                  <table style="width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12pt;">
+                    ${perkara2List
+                      .map((p, i) => {
+                        let bersihP = p.trim().replace(/(;\s*dan|[;.])+$/i, "");
+                        const tandaP =
+                          i === perkara2List.length - 1
+                            ? "."
+                            : i === perkara2List.length - 2
+                            ? "; dan"
+                            : ";";
+                        return `
+                          <tr>
+                            <td style="width: 30px; vertical-align: top; padding: 2px 0; font-size: 12pt;">${indeksKeHuruf(i)})</td>
+                            <td style="vertical-align: top; padding: 2px 0; text-align: justify; font-size: 12pt;">${bersihP}${tandaP}</td>
+                          </tr>
+                        `;
+                      })
+                      .join("")}
+                  </table>
+                </td>
+              </tr>
+            </table>
+          `
+          : "";
 
       // MUKA SURAT MEMO (JIKA LUAR KAWASAN DIPILIH)
       let halamanMemoHTML = "";
@@ -9416,37 +9447,48 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
           </div>
 
-          <!-- MUKA SURAT LAMPIRAN SAMAN BORANG F -->
-          <div class="helaian-a4-berasingan saman-page-wrap" style="padding: 1.5cm 2cm;">
-            <div style="text-align: center; font-weight: bold; font-size: 11pt; text-decoration: underline; margin-bottom: 16px;">
-              LAMPIRAN
+          <!-- MUKA SURAT LAMPIRAN SAMAN BORANG F (FORMAT ASAL ATTACHMENT 1) -->
+          <div class="helaian-a4-berasingan saman-page-wrap saman-borang-f-page" style="padding: 2cm 2.5cm; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.35; color: #000000;">
+            <div style="text-align: center; font-size: 12pt; line-height: 1.4; margin-bottom: 14px;">
+              <div style="font-weight: bold;">LAMPIRAN</div>
+              <div style="font-weight: bold; margin-top: 8px;">BORANG F</div>
+              <div style="margin-top: 6px;">DALAM NEGERI ${dataSf.negeriSaman || "JOHOR DARUL TAKZIM"}</div>
+              <div style="font-weight: bold; margin-top: 6px;">SAMAN</div>
+              <div style="margin-top: 4px;">(Di bawah seksyen 79 Akta Kerja 1955)</div>
+              <div>Ketua Pengarah Tenaga Kerja Kes Saman No. ${dataSf.noSaman}</div>
             </div>
 
-            <div style="margin-bottom: 12px; font-size: 10pt;">
-              <strong>Kes Saman No.:</strong> ${dataSf.noSaman}<br />
-              <strong>Terhadap:</strong> ${namaMajikan}
+            <div style="text-align: center; font-size: 12pt; line-height: 1.38; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid #000000;">
+              <div>${namaMajikan}</div>
+              ${noPendMajikan ? `<div>${noPendMajikan.trim()}</div>` : ""}
+              <div>${alamatMajikanSebaris}</div>
             </div>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 12pt; line-height: 1.38;">
+              <tr>
+                <td style="width: 34px; vertical-align: top; padding: 2px 0; font-size: 12pt;">1.</td>
+                <td style="vertical-align: top; padding: 2px 0; text-align: justify; font-size: 12pt;">
+                  Rekod-rekod berikut hendaklah disediakan untuk pemeriksaan pegawai berkenaan:
+                  <table style="width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12pt;">
+                    ${lampiranDokumenRowsHTML}
+                  </table>
+                  ${ayatBilPekerjaLampiranHTML}
+                </td>
+              </tr>
+            </table>
 
             ${lampiranPerkara2HTML}
 
-            <div style="margin-bottom: 6px; text-align: justify;">
-              <span style="display: inline-block; width: 28px; font-weight: bold;">1.</span>Rekod-rekod berikut hendaklah disediakan untuk pemeriksaan pegawai berkenaan:
-            </div>
-            <table style="margin-left: 28px; width: calc(100% - 28px); border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
-              ${lampiranDokumenRowsHTML}
-            </table>
-            ${ayatBilPekerjaLampiranHTML}
-
-            <div style="margin-top: 24px; margin-bottom: 42px;">
-              Bertarikh pada <strong>${formatTarikhHaribulanMY(dataSf.tarikhSaman)}</strong>
+            <div style="margin-top: 24px; margin-bottom: 40px; font-size: 12pt;">
+              Bertarikh pada ${formatTarikhHaribulanMY(dataSf.tarikhSaman)}
             </div>
 
-            <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 12pt;">
               <tr>
-                <td style="width: 45%;"></td>
-                <td style="width: 55%; text-align: center;">
+                <td style="width: 48%;"></td>
+                <td style="width: 52%; text-align: center;">
                   ${blokTandatanganTengahHTML}<br />
-                  Ketua Pengarah Tenaga Kerja
+                  <span style="font-weight: bold;">Ketua Pengarah Tenaga Kerja</span>
                 </td>
               </tr>
             </table>
