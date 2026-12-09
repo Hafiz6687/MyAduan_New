@@ -8752,18 +8752,18 @@ Portal rasmi : jtksm.mohr.gov.my
           <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 10PT, LINE-HEIGHT 1.25) -->
           <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
             <!-- RUJUKAN & TARIKH KANAN ATAS -->
-            <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
-              <tr>
-                <td style="width: 100%;"></td>
-                <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Ruj Kami:</td>
-                <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataPmk.noRujukan}</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
-                <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</td>
-              </tr>
-            </table>
+            <div style="display: flex; justify-content: flex-end; width: 100%; margin-bottom: 14px;">
+              <table style="border-collapse: collapse; font-size: 10pt; width: auto;">
+                <tr>
+                  <td style="vertical-align: top; padding: 1px 6px 1px 0; text-align: right; white-space: nowrap;">Ruj. Kami:</td>
+                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataPmk.noRujukan}</td>
+                </tr>
+                <tr>
+                  <td style="vertical-align: top; padding: 1px 6px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
+                  <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</td>
+                </tr>
+              </table>
+            </div>
 
             <!-- ALAMAT PENERIMA (MAJIKAN) -->
             <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.25;">
