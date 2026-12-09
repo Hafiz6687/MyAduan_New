@@ -8999,12 +8999,12 @@ Portal rasmi : jtksm.mohr.gov.my
         ? `bermastautin`
         : `<span style="text-decoration: line-through;">bermastautin</span>`;
       const s2 = dataSf.statusPerniagaan
-        ? `mempunyai tempat perniagaannya`
-        : `<span style="text-decoration: line-through;">mempunyai tempat perniagaannya</span>`;
+        ? `atau mempunyai tempat perniagaannya`
+        : `<span style="text-decoration: line-through;">atau mempunyai tempat perniagaannya</span>`;
       const s3 = dataSf.statusBekerja
-        ? `bekerja`
-        : `<span style="text-decoration: line-through;">bekerja</span>`;
-      return `${s1} (atau ${s2} atau ${s3})`;
+        ? `atau bekerja`
+        : `<span style="text-decoration: line-through;">atau bekerja</span>`;
+      return `${s1} (${s2} ${s3})`;
     }
 
     function binaHtmlDokumenSamanBorangF(rekod, dataSf) {
@@ -9013,12 +9013,16 @@ Portal rasmi : jtksm.mohr.gov.my
       const namaMajikan = (rekod.namaMajikan || "-").toUpperCase();
       const noPendMajikan = !isTelekerja && d.noPendMajikan ? ` (No. Pendaftaran: ${d.noPendMajikan.toUpperCase()})` : "";
 
-      // Alamat Majikan sebaris
+      // Alamat Majikan sebaris (buang semua tag HTML/baris baharu supaya mengalir dalam perenggan)
       let alamatMajikanLines = [];
       if (rekod.customAlamatMajikanHTML !== undefined) {
-        alamatMajikanLines = rekod.customAlamatMajikanHTML
-          .split(/<br\s*\/?>/i)
-          .map((s) => s.trim())
+        const tempDivAlamat = document.createElement("div");
+        tempDivAlamat.innerHTML = rekod.customAlamatMajikanHTML
+          .replace(/<(br|div|p)[^>]*>/gi, "\n")
+          .replace(/<\/(div|p)>/gi, "\n");
+        alamatMajikanLines = (tempDivAlamat.textContent || "")
+          .split(/\r?\n/)
+          .map((s) => s.replace(/,+$/, "").trim())
           .filter(Boolean);
       } else if (isTelekerja) {
         alamatMajikanLines = [
@@ -9027,7 +9031,9 @@ Portal rasmi : jtksm.mohr.gov.my
           d.tkAlamatKerja3,
           [d.tkPoskodKerja, d.tkBandarKerja].filter(Boolean).join(" "),
           d.tkNegeriKerja
-        ].filter(Boolean);
+        ]
+          .map((s) => (s || "").replace(/,+$/, "").trim())
+          .filter(Boolean);
       } else {
         alamatMajikanLines = [
           d.alamatMajikan1,
@@ -9035,7 +9041,9 @@ Portal rasmi : jtksm.mohr.gov.my
           d.alamatMajikan3,
           [d.poskodMajikan, d.bandarMajikan].filter(Boolean).join(" "),
           d.negeriMajikan
-        ].filter(Boolean);
+        ]
+          .map((s) => (s || "").replace(/,+$/, "").trim())
+          .filter(Boolean);
       }
       const alamatMajikanSebaris = alamatMajikanLines.map((l) => l.toUpperCase()).join(", ");
 
@@ -9246,12 +9254,12 @@ Portal rasmi : jtksm.mohr.gov.my
               <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10pt;">
                 <tr>
                   <td style="width: 100%;"></td>
-                  <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Ruj Kami:</td>
+                  <td style="vertical-align: top; padding: 1px 8px 1px 0; text-align: right; white-space: nowrap;">Ruj. Kami:</td>
                   <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${dataSf.memoRujukan}</td>
                 </tr>
                 <tr>
                   <td></td>
-                  <td style="vertical-align: top; padding: 1px 12px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
+                  <td style="vertical-align: top; padding: 1px 8px 1px 0; text-align: right; white-space: nowrap;">Tarikh:</td>
                   <td style="vertical-align: top; padding: 1px 0; text-align: left; white-space: nowrap;">${formatTarikhPenuhMY(dataSf.tarikhSaman)}</td>
                 </tr>
               </table>
@@ -9262,7 +9270,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
               <div style="margin-bottom: 12px;">Tuan,</div>
 
-              <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.25;">
+              <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 4px; border-bottom: 1.5px solid #000000; text-align: justify; line-height: 1.25;">
                 BORANG F, SAMAN TERHADAP ${namaMajikan}
               </div>
 
