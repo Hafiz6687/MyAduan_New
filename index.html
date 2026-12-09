@@ -2311,12 +2311,23 @@ Portal rasmi : jtksm.mohr.gov.my
         </div>
 
         <!-- SENARAI DOKUMEN DIKEMUKAKAN (PERENGGAN 4) -->
-        <div>
+        <div style="margin-bottom: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
             <label style="font-size: 12.5px; font-weight: 600; margin: 0;">Dokumen Perlu Dikemukakan (Perenggan 4.1, 4.2...):</label>
             <button type="button" class="btn-primary" style="padding: 3px 9px; font-size: 11.5px;" onclick="tambahBarisPmkDokumen()">+ Dokumen</button>
           </div>
           <div id="senaraiInputPmkDokumen" style="display: flex; flex-direction: column; gap: 6px; max-height: 175px; overflow-y: auto; padding: 6px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc;"></div>
+        </div>
+
+        <!-- PILIHAN TANDATANGAN DIGITAL -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #1e293b; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="pmkGunaTandatangan" style="width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;" />
+            <span>✍️ Sertakan Tandatangan Digital Pegawai</span>
+          </label>
+          <div style="font-size: 11px; color: #64748b; margin-left: 24px; margin-top: 2px;">
+            *Tandakan jika surat ini hendak dijana/dicetak terus bersama tandatangan digital pegawai.
+          </div>
         </div>
       </div>
 
@@ -8185,6 +8196,7 @@ Portal rasmi : jtksm.mohr.gov.my
         document.getElementById("pmkTarikhHadir").value = dataPmkLama?.tarikhHadir || hadirIso;
         document.getElementById("pmkMasaHadir").value = dataPmkLama?.masaHadir || "10:30";
         document.getElementById("pmkBilPekerja").value = dataPmkLama?.bilPekerja || 3;
+        document.getElementById("pmkGunaTandatangan").checked = !!dataPmkLama?.gunaTandatangan;
 
         // Isi senarai perkara aduan (dari data lama jika mod kemaskini, atau dari Maklumat Tuntutan)
         const boxPerkara = document.getElementById("senaraiInputPmkPerkara");
@@ -8489,12 +8501,25 @@ Portal rasmi : jtksm.mohr.gov.my
                 ‘Pekerja Kesuma Bangsa’
               </div>
 
-              <div style="margin-bottom: 42px;">Saya yang menjalankan amanah,</div>
+              <div style="position: relative;">
+                <div style="margin-bottom: 42px; position: relative; z-index: 1;">Saya yang menjalankan amanah,</div>
 
-              <div style="line-height: 1.25;">
-                <strong>(${namaPegawai})</strong><br />
-                b.p Ketua Pejabat<br />
-                ${namaPtkTitle}
+                ${
+                  dataPmk.gunaTandatangan
+                    ? `<img
+                        src="TT.png"
+                        onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';"
+                        alt="Tandatangan Pegawai"
+                        style="position: absolute; top: -10px; left: 6px; width: 145px; height: auto; pointer-events: none; z-index: 2; mix-blend-mode: multiply;"
+                      />`
+                    : ""
+                }
+
+                <div style="line-height: 1.25; position: relative; z-index: 1;">
+                  <strong>(${namaPegawai})</strong><br />
+                  b.p Ketua Pejabat<br />
+                  ${namaPtkTitle}
+                </div>
               </div>
             </div>
           </div>
@@ -8565,6 +8590,7 @@ Portal rasmi : jtksm.mohr.gov.my
         const tarikhHadir = document.getElementById("pmkTarikhHadir").value;
         const masaHadir = document.getElementById("pmkMasaHadir").value;
         const bilPekerja = parseInt(document.getElementById("pmkBilPekerja").value, 10) || 3;
+        const gunaTandatangan = !!document.getElementById("pmkGunaTandatangan")?.checked;
 
         const perkaraList = Array.from(document.querySelectorAll("#senaraiInputPmkPerkara .input-pmk-perkara"))
           .map((inp) => inp.value.trim())
@@ -8604,6 +8630,7 @@ Portal rasmi : jtksm.mohr.gov.my
           tarikhHadir,
           masaHadir,
           bilPekerja,
+          gunaTandatangan,
           perkaraList,
           dokumenList,
           dokumenIkutPekerjaFlags,
