@@ -2447,11 +2447,11 @@ Portal rasmi : jtksm.mohr.gov.my
               <span>(i) ada sebab-sebab yang munasabah untuk mensyaki bahawa satu kesalahan di bawah Akta Kerja 1955, telah dilakukan;*</span>
             </label>
             <div id="sfSub1" style="display: none; margin-top: 8px; padding-left: 23px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
                 <label style="font-size: 11.5px; font-weight: 600; color: #1e40af; margin: 0;">Huraian Kesalahan Disyaki (i):</label>
-                <button type="button" class="btn-primary" style="padding: 2px 8px; font-size: 11px;" onclick="bukaModalKesalahanLain('saman-1')">⚖️ Pilih Kesalahan</button>
+                <button type="button" class="btn-primary" style="padding: 3px 9px; font-size: 11px;" onclick="bukaModalKesalahanLain('saman-1')">⚖️ Pilih Kesalahan</button>
               </div>
-              <textarea id="sfTeks1" rows="3" class="form-control" style="font-size: 12.5px;" placeholder="Nyatakan seksyen dan butiran kesalahan yang disyaki dilakukan di bawah Akta Kerja 1955..."></textarea>
+              <div id="senaraiPaparanSf1" style="display: none; flex-direction: column; gap: 5px; margin-top: 6px;"></div>
             </div>
           </div>
 
@@ -2489,11 +2489,11 @@ Portal rasmi : jtksm.mohr.gov.my
               <span>(iv) telah menerima aduan tentang peruntukan-peruntukan berikut dari Akta Kerja 1955;*</span>
             </label>
             <div id="sfSub4" style="display: none; margin-top: 8px; padding-left: 23px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
                 <label style="font-size: 11.5px; font-weight: 600; color: #1e40af; margin: 0;">Bentangkan Butir-butir Pelanggaran (iv):</label>
-                <button type="button" class="btn-primary" style="padding: 2px 8px; font-size: 11px;" onclick="bukaModalKesalahanLain('saman-4')">⚖️ Pilih Kesalahan</button>
+                <button type="button" class="btn-primary" style="padding: 3px 9px; font-size: 11px;" onclick="bukaModalKesalahanLain('saman-4')">⚖️ Pilih Kesalahan</button>
               </div>
-              <textarea id="sfTeks4" rows="3" class="form-control" style="font-size: 12.5px;" placeholder="Bentangkan butir-butir pelanggaran peruntukan Akta Kerja 1955..."></textarea>
+              <div id="senaraiPaparanSf4" style="display: none; flex-direction: column; gap: 5px; margin-top: 6px;"></div>
             </div>
           </div>
         </div>
@@ -7792,6 +7792,38 @@ Portal rasmi : jtksm.mohr.gov.my
 
     let indeksKesalahanDipilih = new Set();
     let targetModKesalahan = "laporan"; // "laporan" | "saman-1" | "saman-4"
+    let senaraiKesalahanSaman1 = [];
+    let senaraiKesalahanSaman4 = [];
+
+    function renderSenaraiKesalahanSaman(nombor) {
+      const box = document.getElementById(`senaraiPaparanSf${nombor}`);
+      if (!box) return;
+      const list = nombor === 1 ? senaraiKesalahanSaman1 : senaraiKesalahanSaman4;
+
+      if (list.length === 0) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+
+      box.style.display = "flex";
+      box.innerHTML = list
+        .map(
+          (teks, idx) => `
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 6px 8px; background: #ffffff; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 12px; color: #1e293b; line-height: 1.35;">
+            <span><strong>${idx + 1}.</strong> ${teks}</span>
+            <button type="button" class="btn-sm-del" style="padding: 2px 6px; font-size: 11px; flex-shrink: 0;" onclick="hapusItemKesalahanSaman(${nombor}, ${idx})" title="Buang">🗑️</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function hapusItemKesalahanSaman(nombor, idx) {
+      const list = nombor === 1 ? senaraiKesalahanSaman1 : senaraiKesalahanSaman4;
+      list.splice(idx, 1);
+      renderSenaraiKesalahanSaman(nombor);
+    }
 
     function bukaModalKesalahanLain(modTarget = "laporan") {
       targetModKesalahan = modTarget;
@@ -7943,33 +7975,31 @@ Portal rasmi : jtksm.mohr.gov.my
         return;
       }
 
-      // Jika dibuka daripada Alasan Saman (i) atau (iv), masukkan ke dalam textarea berkenaan
+      // Jika dibuka daripada Alasan Saman (i) atau (iv), masukkan ke dalam senarai ringkas berkenaan
       if (targetModKesalahan === "saman-1" || targetModKesalahan === "saman-4") {
-        const senaraiTerpilih = [];
+        const senaraiTarget =
+          targetModKesalahan === "saman-1" ? senaraiKesalahanSaman1 : senaraiKesalahanSaman4;
+
         Array.from(indeksKesalahanDipilih)
           .sort((a, b) => a - b)
           .forEach((idxAsal) => {
             const item = SENARAI_KESALAHAN_AKTA[idxAsal];
             if (item) {
-              senaraiTerpilih.push(`${item.seksyen} – ${item.perihal}`);
+              const teksItem = `${item.seksyen} – ${item.perihal}`;
+              if (!senaraiTarget.includes(teksItem)) {
+                senaraiTarget.push(teksItem);
+              }
             }
           });
 
         if (seksyenManual && perihalManual) {
-          senaraiTerpilih.push(`${seksyenManual} – ${perihalManual}`);
+          const teksManual = `${seksyenManual} – ${perihalManual}`;
+          if (!senaraiTarget.includes(teksManual)) {
+            senaraiTarget.push(teksManual);
+          }
         }
 
-        const targetTextarea = document.getElementById(
-          targetModKesalahan === "saman-1" ? "sfTeks1" : "sfTeks4"
-        );
-        if (targetTextarea && senaraiTerpilih.length > 0) {
-          const teksSediaAda = targetTextarea.value.trim();
-          const teksGabungan = senaraiTerpilih.join("\n");
-          targetTextarea.value = teksSediaAda
-            ? `${teksSediaAda}\n${teksGabungan}`
-            : teksGabungan;
-        }
-
+        renderSenaraiKesalahanSaman(targetModKesalahan === "saman-1" ? 1 : 4);
         indeksKesalahanDipilih.clear();
         targetModKesalahan = "laporan";
         document.getElementById("modalKesalahanLain").style.display = "none";
@@ -8561,7 +8591,10 @@ Portal rasmi : jtksm.mohr.gov.my
 
         // Pulihkan alasan (i) hingga (iv)
         document.getElementById("sfChk1").checked = !!dataSfLama?.chk1;
-        document.getElementById("sfTeks1").value = dataSfLama?.teks1 || "";
+        senaraiKesalahanSaman1 = dataSfLama?.teks1
+          ? dataSfLama.teks1.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+          : [];
+        renderSenaraiKesalahanSaman(1);
         togolMedanAlasanSamanF(1);
 
         document.getElementById("sfChk2").checked = dataSfLama ? !!dataSfLama.chk2 : true;
@@ -8587,7 +8620,10 @@ Portal rasmi : jtksm.mohr.gov.my
         togolMedanAlasanSamanF(3);
 
         document.getElementById("sfChk4").checked = !!dataSfLama?.chk4;
-        document.getElementById("sfTeks4").value = dataSfLama?.teks4 || "";
+        senaraiKesalahanSaman4 = dataSfLama?.teks4
+          ? dataSfLama.teks4.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+          : [];
+        renderSenaraiKesalahanSaman(4);
         togolMedanAlasanSamanF(4);
 
         // Pulihkan senarai dokumen Lampiran Saman
@@ -9727,7 +9763,7 @@ Portal rasmi : jtksm.mohr.gov.my
         const statusBekerja = !!document.getElementById("sfStatusBekerja")?.checked;
 
         const chk1 = !!document.getElementById("sfChk1")?.checked;
-        const teks1 = document.getElementById("sfTeks1").value.trim();
+        const teks1 = senaraiKesalahanSaman1.join("\n");
         const chk2 = !!document.getElementById("sfChk2")?.checked;
         const perkara2List = Array.from(document.querySelectorAll("#senaraiInputSamanFPerkara2 .input-sf-perkara2"))
           .map((inp) => inp.value.trim())
@@ -9735,7 +9771,7 @@ Portal rasmi : jtksm.mohr.gov.my
         const chk3 = !!document.getElementById("sfChk3")?.checked;
         const teks3 = document.getElementById("sfTeks3").value.trim();
         const chk4 = !!document.getElementById("sfChk4")?.checked;
-        const teks4 = document.getElementById("sfTeks4").value.trim();
+        const teks4 = senaraiKesalahanSaman4.join("\n");
 
         const dokumenList = [];
         const dokumenIkutPekerjaFlags = [];
