@@ -783,6 +783,13 @@
       .pmk-aduan-print .pmk-content-wrap {
         padding: 0 1.25cm !important;
       }
+      @page notisPematuhan {
+        size: A4 portrait;
+        margin: 1.2cm 1.5cm;
+      }
+      .kertas-borang-aduan.notis-pematuhan-print {
+        page: notisPematuhan;
+      }
       @page samanBorangF {
         size: A4 portrait;
         margin: 2cm 2.5cm;
@@ -2603,6 +2610,103 @@ Portal rasmi : jtksm.mohr.gov.my
           <div style="font-size: 11px; color: #64748b; margin-left: 24px; margin-top: 2px;">
             *Tandakan jika dokumen Saman / Lampiran / Memo hendak dijana bersama tandatangan digital pegawai.
           </div>
+        </div>
+      </div>
+
+      <!-- BORANG KHUSUS NOTIS PEMATUHAN -->
+      <div id="borangNotisPematuhanWrap" style="display: none;">
+        <!-- 1. TARIKH & MASA SIASATAN + TEMPAT PEKERJAAN -->
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #1e40af; margin-bottom: 8px;">📅 Butiran Pemeriksaan / Siasatan:</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tarikh Pemeriksaan <span class="req">*</span></label>
+              <input type="date" id="npTarikhSiasatan" class="form-control" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Masa Pemeriksaan <span class="req">*</span></label>
+              <input type="time" id="npMasaSiasatan" class="form-control" value="10:30" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tempoh Pematuhan (Hari)</label>
+              <input type="number" id="npTempohHari" class="form-control" value="14" min="1" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SENARAI KESALAHAN BAHAGIAN A & BAHAGIAN B -->
+        <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: #ffffff;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label style="font-size: 12.5px; font-weight: 700; color: #1e293b; margin: 0;">⚖️ Kesalahan-kesalahan Dikesan (Bahagian A &amp; Bahagian B):</label>
+            <button type="button" class="btn-primary" style="padding: 4px 10px; font-size: 11.5px;" onclick="bukaModalKesalahanLain('notis-pematuhan')">⚖️ Pilih Kesalahan</button>
+          </div>
+          <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">
+            *Pelanggaran <strong>Akta Kerja 1955 &amp; Peraturan Kerja</strong> automatik masuk ke <strong>Bahagian A</strong>; pelanggaran <strong>akta-akta lain</strong> masuk ke <strong>Bahagian B</strong>.
+          </div>
+
+          <div style="font-size: 12px; font-weight: 700; color: #1e40af; margin-bottom: 4px;">BAHAGIAN A (Akta Kerja 1955 &amp; Peraturan-peraturan Kerja):</div>
+          <div id="senaraiPaparanNpA" style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px;"></div>
+
+          <div style="font-size: 12px; font-weight: 700; color: #7c3aed; margin-bottom: 4px;">BAHAGIAN B (Akta-akta Lain):</div>
+          <div id="senaraiPaparanNpB" style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px;"></div>
+
+          <!-- 3. PILIHAN TUNGGAKAN BAGI KESALAHAN NOMBOR (BAHAGIAN A) -->
+          <div style="background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 6px; padding: 8px 10px;">
+            <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 4px;">
+              💰 2. Sila bayar tunggakan bagi kesalahan nombor (Tandakan nombor kesalahan Bahagian A):
+            </div>
+            <div id="senaraiCheckboxTunggakanNp" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px;"></div>
+          </div>
+        </div>
+
+        <!-- 4. PENERIMA NOTIS (DARI MAKLUMAT PIHAK DITEMUDUGA ATAU MANUAL) -->
+        <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: #f8fafc;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">✍️ Tandatangan Penerima Notis (Pilih Wakil Majikan):</div>
+          <div id="senaraiPilihanPenerimaNp" style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px;"></div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Nama Penerima Notis</label>
+              <input type="text" id="npPenerimaNama" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Nama penuh penerima" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">No. KP / Pasport</label>
+              <input type="text" id="npPenerimaNoKp" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Contoh: 610302-05-5348" />
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Jawatan</label>
+              <input type="text" id="npPenerimaJawatan" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Contoh: PEMILIK / PENGURUS" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Tarikh Terima Notis</label>
+              <input type="date" id="npPenerimaTarikh" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Masa Terima Notis</label>
+              <input type="time" id="npPenerimaMasa" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" value="11:30" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. JAWATAN PEGAWAI PEMERIKSA, CATATAN & TANDATANGAN DIGITAL -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Jawatan Pegawai Pemeriksa</label>
+            <input type="text" id="npPegawaiJawatan" class="form-control" style="font-size: 12.5px;" value="Penolong Pengarah Tenaga Kerja" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Catatan Pegawai Pemeriksa</label>
+            <input type="text" id="npCatatanPegawai" class="form-control" style="font-size: 12.5px;" placeholder="Contoh: hafizabubakar@mohr.gov.my" />
+          </div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #1e293b; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="npGunaTandatangan" style="width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;" />
+            <span>✍️ Sertakan Tandatangan Digital Pegawai Pemeriksa</span>
+          </label>
         </div>
       </div>
 
@@ -8067,6 +8171,40 @@ Portal rasmi : jtksm.mohr.gov.my
         return;
       }
 
+      // Jika dibuka daripada Notis Pematuhan, asingkan automatik ke Bahagian A (Akta Kerja 1955) & Bahagian B (Akta lain)
+      if (targetModKesalahan === "notis-pematuhan") {
+        const tambahKeBahagianNp = (seksyenTeks, perihalTeks) => {
+          const isAktaKerja =
+            /akta\s+kerja\s+1955|peraturan-peraturan\s+kerja/i.test(seksyenTeks) &&
+            !/akta\s+446|akta\s+732|akta\s+753|akta\s+246|akta\s+350|akta\s+872/i.test(seksyenTeks);
+          const ringkasPerihal = perihalTeks.replace(/\.+$/, "").trim();
+          const teksGabung = `${ringkasPerihal} (${seksyenTeks})`;
+          const sasaran = isAktaKerja ? senaraiKesalahanNpA : senaraiKesalahanNpB;
+          if (!sasaran.includes(teksGabung)) {
+            sasaran.push(teksGabung);
+          }
+        };
+
+        Array.from(indeksKesalahanDipilih)
+          .sort((a, b) => a - b)
+          .forEach((idxAsal) => {
+            const item = SENARAI_KESALAHAN_AKTA[idxAsal];
+            if (item) {
+              tambahKeBahagianNp(item.seksyen, item.perihal);
+            }
+          });
+
+        if (seksyenManual && perihalManual) {
+          tambahKeBahagianNp(seksyenManual, perihalManual);
+        }
+
+        renderSenaraiKesalahanNotisPematuhan();
+        indeksKesalahanDipilih.clear();
+        targetModKesalahan = "laporan";
+        document.getElementById("modalKesalahanLain").style.display = "none";
+        return;
+      }
+
       // Jika dibuka daripada Alasan Saman (i) atau (iv), masukkan ke dalam senarai ringkas berkenaan
       if (targetModKesalahan === "saman-1" || targetModKesalahan === "saman-4") {
         const senaraiTarget =
@@ -8863,10 +9001,12 @@ Portal rasmi : jtksm.mohr.gov.my
       document.getElementById("jenisTindakanPengurusanDipilih").value = jenisTindakan;
       const wrapPmk = document.getElementById("borangPmkAduanWrap");
       const wrapSamanF = document.getElementById("borangSamanFWrap");
+      const wrapNotisPematuhan = document.getElementById("borangNotisPematuhanWrap");
       const wrapStd = document.getElementById("borangTindakanStandardWrap");
 
       if (wrapPmk) wrapPmk.style.display = "none";
       if (wrapSamanF) wrapSamanF.style.display = "none";
+      if (wrapNotisPematuhan) wrapNotisPematuhan.style.display = "none";
       if (wrapStd) wrapStd.style.display = "none";
 
       if (jenisTindakan === "PMK Aduan") {
@@ -9032,6 +9172,62 @@ Portal rasmi : jtksm.mohr.gov.my
         togolMemoSamanF();
 
         document.getElementById("sfGunaTandatangan").checked = !!dataSfLama?.gunaTandatangan;
+      } else if (jenisTindakan === "Notis Pematuhan") {
+        document.getElementById("tajukModalTindakanPengurusan").textContent =
+          idxLogEdit >= 0
+            ? "✏️ Kemaskini Notis Pematuhan"
+            : "⚠️ Tindakan: Notis Pematuhan";
+        wrapNotisPematuhan.style.display = "block";
+
+        const logSediaAda =
+          idxLogEdit >= 0 && Array.isArray(rekod?.sejarahTindakan)
+            ? rekod.sejarahTindakan[idxLogEdit]
+            : null;
+        const dataNpLama = logSediaAda?.dataNotisPematuhan || null;
+
+        // Tarik tarikh & masa hadir majikan daripada rekod PMK Aduan terkini (jika ada)
+        const logPmkTerkini = Array.isArray(rekod?.sejarahTindakan)
+          ? rekod.sejarahTindakan.find((l) => l && l.dataPmk)
+          : null;
+        const tarikhDefaultNp =
+          dataNpLama?.tarikhSiasatan || logPmkTerkini?.dataPmk?.tarikhHadir || todayIso;
+        const masaDefaultNp =
+          dataNpLama?.masaSiasatan || logPmkTerkini?.dataPmk?.masaHadir || "10:30";
+
+        document.getElementById("npTarikhSiasatan").value = tarikhDefaultNp;
+        document.getElementById("npMasaSiasatan").value = masaDefaultNp;
+        document.getElementById("npTempohHari").value = dataNpLama?.tempohHari || 14;
+
+        // Pulihkan senarai kesalahan Bahagian A & B (atau tarik daripada rekod kesalahanLain jika mod baharu)
+        if (dataNpLama) {
+          senaraiKesalahanNpA = Array.isArray(dataNpLama.kesalahanA) ? [...dataNpLama.kesalahanA] : [];
+          senaraiKesalahanNpB = Array.isArray(dataNpLama.kesalahanB) ? [...dataNpLama.kesalahanB] : [];
+          indeksTunggakanNpDipilih = new Set(dataNpLama.nomborTunggakan || []);
+        } else {
+          senaraiKesalahanNpA = [];
+          senaraiKesalahanNpB = [];
+          indeksTunggakanNpDipilih = new Set();
+          if (Array.isArray(rekod?.kesalahanLain)) {
+            rekod.kesalahanLain.forEach((k) => {
+              const isAktaKerja =
+                /akta\s+kerja\s+1955|peraturan-peraturan\s+kerja/i.test(k.seksyen) &&
+                !/akta\s+446|akta\s+732|akta\s+753|akta\s+246|akta\s+350|akta\s+872/i.test(k.seksyen);
+              const teksGabung = `${k.perihal.replace(/\.+$/, "").trim()} (${k.seksyen})`;
+              if (isAktaKerja) senaraiKesalahanNpA.push(teksGabung);
+              else senaraiKesalahanNpB.push(teksGabung);
+            });
+          }
+        }
+        renderSenaraiKesalahanNotisPematuhan();
+
+        // Paparkan pilihan penerima daripada Maklumat Pihak Ditemuduga
+        renderPilihanPenerimaNotisPematuhan(rekod, dataNpLama);
+
+        document.getElementById("npPegawaiJawatan").value =
+          dataNpLama?.pegawaiJawatan || "Penolong Pengarah Tenaga Kerja";
+        document.getElementById("npCatatanPegawai").value =
+          dataNpLama?.catatanPegawai || "hafizabubakar@mohr.gov.my";
+        document.getElementById("npGunaTandatangan").checked = !!dataNpLama?.gunaTandatangan;
       } else {
         document.getElementById("tajukModalTindakanPengurusan").textContent = `Tindakan: ${jenisTindakan}`;
         wrapStd.style.display = "block";
@@ -10026,13 +10222,476 @@ Portal rasmi : jtksm.mohr.gov.my
       }
     }
 
+    let senaraiKesalahanNpA = [];
+    let senaraiKesalahanNpB = [];
+    let indeksTunggakanNpDipilih = new Set();
+
+    function renderSenaraiKesalahanNotisPematuhan() {
+      const boxA = document.getElementById("senaraiPaparanNpA");
+      const boxB = document.getElementById("senaraiPaparanNpB");
+      const boxTunggakan = document.getElementById("senaraiCheckboxTunggakanNp");
+      if (!boxA || !boxB || !boxTunggakan) return;
+
+      if (senaraiKesalahanNpA.length === 0) {
+        boxA.innerHTML =
+          '<div style="font-size: 11.5px; color: #64748b; font-style: italic; padding: 4px 6px;">Tiada kesalahan Bahagian A dipilih. Klik "⚖️ Pilih Kesalahan" di atas.</div>';
+      } else {
+        boxA.innerHTML = senaraiKesalahanNpA
+          .map(
+            (teks, idx) => `
+            <div style="display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+              <span style="font-weight: 700; font-size: 12px; color: #1e40af; min-width: 22px;">${idx + 1})</span>
+              <input
+                type="text"
+                class="form-control"
+                style="padding: 4px 8px; font-size: 12px; background: #ffffff;"
+                value="${teks.replace(/"/g, "&quot;")}"
+                oninput="senaraiKesalahanNpA[${idx}] = this.value; renderCheckboxTunggakanNotisPematuhan();"
+              />
+              <button type="button" class="btn-sm-del" style="padding: 4px 7px; font-size: 11px;" onclick="hapusItemKesalahanNp('A', ${idx})" title="Hapus">🗑️</button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      if (senaraiKesalahanNpB.length === 0) {
+        boxB.innerHTML =
+          '<div style="font-size: 11.5px; color: #64748b; font-style: italic; padding: 4px 6px;">Tiada kesalahan Bahagian B dipilih.</div>';
+      } else {
+        boxB.innerHTML = senaraiKesalahanNpB
+          .map(
+            (teks, idx) => `
+            <div style="display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+              <span style="font-weight: 700; font-size: 12px; color: #7c3aed; min-width: 22px;">${idx + 1})</span>
+              <input
+                type="text"
+                class="form-control"
+                style="padding: 4px 8px; font-size: 12px; background: #ffffff;"
+                value="${teks.replace(/"/g, "&quot;")}"
+                oninput="senaraiKesalahanNpB[${idx}] = this.value;"
+              />
+              <button type="button" class="btn-sm-del" style="padding: 4px 7px; font-size: 11px;" onclick="hapusItemKesalahanNp('B', ${idx})" title="Hapus">🗑️</button>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      renderCheckboxTunggakanNotisPematuhan();
+    }
+
+    function renderCheckboxTunggakanNotisPematuhan() {
+      const boxTunggakan = document.getElementById("senaraiCheckboxTunggakanNp");
+      if (!boxTunggakan) return;
+
+      if (senaraiKesalahanNpA.length === 0) {
+        boxTunggakan.innerHTML =
+          '<span style="font-size: 11.5px; color: #64748b; font-style: italic;">Pilih kesalahan Bahagian A terlebih dahulu untuk menanda nombor tunggakan.</span>';
+        return;
+      }
+
+      boxTunggakan.innerHTML = senaraiKesalahanNpA
+        .map((teks, idx) => {
+          const nombor = idx + 1;
+          const isChecked = indeksTunggakanNpDipilih.has(nombor);
+          const ringkas = teks.length > 42 ? teks.slice(0, 42) + "..." : teks;
+          return `
+            <label style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 6px; border: 1px solid ${isChecked ? "#2563eb" : "#cbd5e1"}; background: ${isChecked ? "#dbeafe" : "#ffffff"}; cursor: pointer; font-size: 11.5px;">
+              <input
+                type="checkbox"
+                ${isChecked ? "checked" : ""}
+                onchange="togolTunggakanNp(${nombor}, this.checked)"
+                style="width: 14px; height: 14px; accent-color: #2563eb;"
+              />
+              <span><strong>${nombor})</strong> ${ringkas}</span>
+            </label>
+          `;
+        })
+        .join("");
+    }
+
+    function togolTunggakanNp(nombor, checked) {
+      if (checked) indeksTunggakanNpDipilih.add(nombor);
+      else indeksTunggakanNpDipilih.delete(nombor);
+      renderCheckboxTunggakanNotisPematuhan();
+    }
+
+    function hapusItemKesalahanNp(bahagian, idx) {
+      if (bahagian === "A") {
+        senaraiKesalahanNpA.splice(idx, 1);
+        const setBaru = new Set();
+        indeksTunggakanNpDipilih.forEach((n) => {
+          if (n <= senaraiKesalahanNpA.length) setBaru.add(n);
+        });
+        indeksTunggakanNpDipilih = setBaru;
+      } else {
+        senaraiKesalahanNpB.splice(idx, 1);
+      }
+      renderSenaraiKesalahanNotisPematuhan();
+    }
+
+    function renderPilihanPenerimaNotisPematuhan(rekod, dataNpLama) {
+      const box = document.getElementById("senaraiPilihanPenerimaNp");
+      if (!box) return;
+
+      const senaraiTemuduga = Array.isArray(rekod?.pihakDitemuduga) ? rekod.pihakDitemuduga : [];
+      const tarikhSiasatanVal = document.getElementById("npTarikhSiasatan").value;
+      const masaSiasatanVal = document.getElementById("npMasaSiasatan").value || "10:30";
+      const [hhStr, mmStr] = masaSiasatanVal.split(":");
+      const masaTerimaDefault = `${String((parseInt(hhStr || "10", 10) + 1) % 24).padStart(2, "0")}:${mmStr || "30"}`;
+
+      if (senaraiTemuduga.length === 0) {
+        box.innerHTML =
+          '<div style="font-size: 11.5px; color: #64748b; font-style: italic;">Tiada rekod dalam Maklumat Pihak Ditemuduga. Sila isi butiran penerima di bawah secara manual.</div>';
+      } else {
+        box.innerHTML = senaraiTemuduga
+          .map(
+            (p, idx) => `
+            <label style="display: flex; align-items: center; gap: 7px; padding: 5px 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; cursor: pointer;">
+              <input
+                type="radio"
+                name="radioPenerimaNp"
+                value="${idx}"
+                ${!dataNpLama && idx === 0 ? "checked" : ""}
+                onchange="pilihPenerimaDariTemudugaNp(${idx})"
+                style="accent-color: #2563eb;"
+              />
+              <span><strong>${p.nama}</strong> (${p.jawatan || "-"}${p.noId ? ` | No. KP: ${p.noId}` : ""})</span>
+            </label>
+          `
+          )
+          .join("");
+      }
+
+      if (dataNpLama) {
+        document.getElementById("npPenerimaNama").value = dataNpLama.penerimaNama || "";
+        document.getElementById("npPenerimaNoKp").value = dataNpLama.penerimaNoKp || "";
+        document.getElementById("npPenerimaJawatan").value = dataNpLama.penerimaJawatan || "";
+        document.getElementById("npPenerimaTarikh").value = dataNpLama.penerimaTarikh || tarikhSiasatanVal;
+        document.getElementById("npPenerimaMasa").value = dataNpLama.penerimaMasa || masaTerimaDefault;
+      } else if (senaraiTemuduga.length > 0) {
+        pilihPenerimaDariTemudugaNp(0);
+      } else {
+        document.getElementById("npPenerimaNama").value = "";
+        document.getElementById("npPenerimaNoKp").value = "";
+        document.getElementById("npPenerimaJawatan").value = "";
+        document.getElementById("npPenerimaTarikh").value = tarikhSiasatanVal;
+        document.getElementById("npPenerimaMasa").value = masaTerimaDefault;
+      }
+    }
+
+    function pilihPenerimaDariTemudugaNp(idx) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      const p = rekod?.pihakDitemuduga?.[idx];
+      if (!p) return;
+
+      const tarikhSiasatanVal = document.getElementById("npTarikhSiasatan").value;
+      const masaSiasatanVal = document.getElementById("npMasaSiasatan").value || "10:30";
+      const [hhStr, mmStr] = masaSiasatanVal.split(":");
+      const masaTerimaDefault = `${String((parseInt(hhStr || "10", 10) + 1) % 24).padStart(2, "0")}:${mmStr || "30"}`;
+
+      document.getElementById("npPenerimaNama").value = (p.nama || "").toUpperCase();
+      document.getElementById("npPenerimaNoKp").value = (p.noId || "").toUpperCase();
+      document.getElementById("npPenerimaJawatan").value = (p.jawatan || "").toUpperCase();
+      document.getElementById("npPenerimaTarikh").value = p.tarikh || tarikhSiasatanVal;
+      document.getElementById("npPenerimaMasa").value = masaTerimaDefault;
+    }
+
+    function formatSenaraiNomborTunggakan(arrNum) {
+      if (!Array.isArray(arrNum) || arrNum.length === 0) return "";
+      const sorted = [...arrNum].sort((a, b) => a - b);
+      if (sorted.length === 1) return `${sorted[0]}`;
+      if (sorted.length === 2) return `${sorted[0]} dan ${sorted[1]}`;
+      return `${sorted.slice(0, -1).join(", ")} dan ${sorted[sorted.length - 1]}`;
+    }
+
+    function binaHtmlNotisPematuhan(rekod, dataNp) {
+      const d = rekod.dataMentah || {};
+      const isTelekerja = d.modBorang === "TELEKERJA";
+      const namaMajikan = (rekod.namaMajikan || "-").toUpperCase();
+
+      // Alamat Majikan
+      let alamatMajikanLines = [];
+      if (rekod.customAlamatMajikanHTML !== undefined) {
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = rekod.customAlamatMajikanHTML
+          .replace(/<(br|div|p)[^>]*>/gi, "\n")
+          .replace(/<\/(div|p)>/gi, "\n");
+        alamatMajikanLines = (tempDiv.textContent || "")
+          .split(/\r?\n/)
+          .map((s) => s.replace(/,+$/, "").trim())
+          .filter(Boolean);
+      } else if (isTelekerja) {
+        alamatMajikanLines = [
+          d.tkAlamatKerja1,
+          d.tkAlamatKerja2,
+          d.tkAlamatKerja3,
+          [d.tkPoskodKerja, d.tkBandarKerja].filter(Boolean).join(" "),
+          d.tkNegeriKerja
+        ].filter(Boolean);
+      } else {
+        alamatMajikanLines = [
+          d.alamatMajikan1,
+          d.alamatMajikan2,
+          d.alamatMajikan3,
+          [d.poskodMajikan, d.bandarMajikan].filter(Boolean).join(" "),
+          d.negeriMajikan
+        ].filter(Boolean);
+      }
+      const alamatMajikanSebaris = alamatMajikanLines.map((l) => l.toUpperCase()).join(", ");
+
+      // No. Fail PMK & No. Fail Majikan dari rekod kes
+      const noFailPmk = (rekod.noFailPmk || "").trim();
+      const noFailMajikan = (rekod.noFailMajikan || "").trim();
+
+      // Nama Pejabat Tenaga Kerja dari Sidebar (Title Case)
+      const elInfoPejabat = document.getElementById("infoPejabatSidebar");
+      const barisPertamaPejabat = elInfoPejabat
+        ? (elInfoPejabat.innerText.split("\n")[0] || "").trim()
+        : "PEJABAT TENAGA KERJA KLUANG";
+      const namaPtkTitle = toTitleCaseNama(barisPertamaPejabat || "PEJABAT TENAGA KERJA KLUANG");
+
+      const namaPegawai = (
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() ||
+        "MOHAMAD HAFIZ BIN ABU BAKAR"
+      ).toUpperCase();
+
+      // Bahagian A: minimum 3 baris bergaris
+      const senaraiA = Array.isArray(dataNp.kesalahanA) ? dataNp.kesalahanA : [];
+      const bilBarisA = Math.max(3, senaraiA.length);
+      let barisAHTML = "";
+      for (let i = 0; i < bilBarisA; i++) {
+        const teksA = senaraiA[i] || "&nbsp;";
+        barisAHTML += `
+          <tr>
+            <td style="width: 28px; padding: 3px 0; vertical-align: bottom;">${i + 1})</td>
+            <td style="border-bottom: 1px solid #000000; padding: 3px 4px; vertical-align: bottom;">${teksA}</td>
+          </tr>
+        `;
+      }
+
+      // Bahagian B: minimum 1 baris bergaris
+      const senaraiB = Array.isArray(dataNp.kesalahanB) ? dataNp.kesalahanB : [];
+      const bilBarisB = Math.max(1, senaraiB.length);
+      let barisBHTML = "";
+      for (let i = 0; i < bilBarisB; i++) {
+        const teksB = senaraiB[i] || "&nbsp;";
+        barisBHTML += `
+          <tr>
+            <td style="width: 28px; padding: 3px 0; vertical-align: bottom;">${i + 1})</td>
+            <td style="border-bottom: 1px solid #000000; padding: 3px 4px; vertical-align: bottom;">${teksB}</td>
+          </tr>
+        `;
+      }
+
+      const teksNomborTunggakan = formatSenaraiNomborTunggakan(dataNp.nomborTunggakan || []);
+      const tarikhSiasatanSlash = formatTarikhMY(dataNp.tarikhSiasatan) || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+      const masaSiasatanTeks = formatMasaMY(dataNp.masaSiasatan) || "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+
+      const tarikhTerimaSlash = dataNp.penerimaTarikh ? formatTarikhMY(dataNp.penerimaTarikh) : "";
+      const masaTerimaTeks = dataNp.penerimaMasa ? formatMasaMY(dataNp.penerimaMasa) : "";
+      const tarikhDanMasaTerima =
+        tarikhTerimaSlash && masaTerimaTeks
+          ? `${tarikhTerimaSlash} @ ${masaTerimaTeks}`
+          : tarikhTerimaSlash || masaTerimaTeks || "&nbsp;";
+
+      return `
+        <div class="kertas-borang-aduan notis-pematuhan-print" style="padding: 1.2cm 1.5cm; font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.32; color: #000000;">
+          <!-- PENJURU KANAN ATAS: NO. FAIL PMK & NO. FAIL MAJIKAN -->
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 2px;">
+            <tr>
+              <td style="width: 62%;"></td>
+              <td style="width: 38%; vertical-align: top;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
+                  <tr>
+                    <td style="width: 95px; padding: 1px 4px 1px 0; white-space: nowrap;">No. Fail PMK</td>
+                    <td style="width: 10px; padding: 1px 0;">:</td>
+                    <td style="border-bottom: 1px solid #000000; padding: 1px 4px; font-weight: bold;">${noFailPmk || "&nbsp;"}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 2px 4px 1px 0; white-space: nowrap;">No. Fail Majikan</td>
+                    <td style="padding: 2px 0;">:</td>
+                    <td style="border-bottom: 1px solid #000000; padding: 2px 4px; font-weight: bold;">${noFailMajikan || "&nbsp;"}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <!-- HEADER JATA NEGARA & TAJUK NOTIS PEMATUHAN -->
+          <div style="text-align: center; margin-bottom: 12px;">
+            <img
+              src="jata-negara1.jpg"
+              onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';"
+              alt="Jata Negara"
+              style="width: 92px; height: auto; margin-bottom: 4px;"
+            />
+            <div style="font-size: 10.5pt; font-weight: bold; text-transform: uppercase; line-height: 1.3;">
+              JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA<br />
+              KEMENTERIAN SUMBER MANUSIA
+            </div>
+            <div style="background-color: #0284c7; color: #ffffff; font-weight: bold; font-size: 10.5pt; letter-spacing: 0.5px; padding: 3px 10px; margin-top: 6px; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact;">
+              NOTIS PEMATUHAN
+            </div>
+          </div>
+
+          <!-- NAMA & ALAMAT MAJIKAN -->
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 9.5pt;">
+            <tr>
+              <td style="width: 175px; font-weight: bold; vertical-align: top; padding: 2px 0;">NAMA &amp; ALAMAT MAJIKAN</td>
+              <td style="width: 14px; font-weight: bold; vertical-align: top; padding: 2px 0;">:</td>
+              <td style="vertical-align: top; padding: 0;">
+                <div style="border-bottom: 1px solid #000000; font-weight: bold; padding: 2px 4px;">${namaMajikan}</div>
+                <div style="border-bottom: 1px solid #000000; padding: 2px 4px; min-height: 18px;">${alamatMajikanSebaris || "&nbsp;"}</div>
+                <div style="border-bottom: 1px solid #000000; padding: 2px 4px; min-height: 18px;">&nbsp;</div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- BAHAGIAN A -->
+          <div style="font-weight: bold; margin-bottom: 8px; font-size: 9.5pt;">
+            BAHAGIAN A : Pelanggaran di bawah Akta Kerja 1955 dan Peraturan-peraturan Kerja
+          </div>
+
+          <div style="text-align: justify; margin-bottom: 8px; line-height: 1.4;">
+            Dalam menjalankan kuasa-kuasa di bawah Seksyen 65 dan 67 Akta Kerja 1955 dan pemeriksaan yang dijalankan pada tarikh <span style="display: inline-block; min-width: 75px; border-bottom: 1px solid #000000; text-align: center; font-weight: bold;">${tarikhSiasatanSlash}</span> jam <span style="display: inline-block; min-width: 75px; border-bottom: 1px solid #000000; text-align: center; font-weight: bold;">${masaSiasatanTeks}</span> ke atas tempat pekerjaan tuan, didapati tuan telah melakukan pelanggaran di bawah Akta Kerja 1955 seperti berikut :
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt;">
+            ${barisAHTML}
+          </table>
+
+          <div style="margin-bottom: 12px; font-size: 9.5pt;">
+            2. Sila bayar tunggakan bagi kesalahan nombor <span style="display: inline-block; min-width: 240px; border-bottom: 1px solid #000000; text-align: center; font-weight: bold; padding: 0 6px;">${teksNomborTunggakan || "&nbsp;"}</span> di atas.
+          </div>
+
+          <div style="font-weight: bold; text-align: justify; margin-bottom: 14px; font-size: 9pt; line-height: 1.35;">
+            SILA AMBIL PERHATIAN, kegagalan mematuhi notis pematuhan ini dalam tempoh yang ditetapkan membolehkan setiap kesalahan dikompaun sebagaimana peruntukan Seksyen 101A Akta Kerja 1955 ATAU didakwa di Mahkamah yang mana jika sabit kesalahan boleh didenda sehingga RM50,000.00 mengikut Seksyen 99A Akta Kerja 1955.
+          </div>
+
+          <!-- BAHAGIAN B -->
+          <div style="font-weight: bold; margin-bottom: 6px; font-size: 9.5pt;">
+            BAHAGIAN B: Pelanggaran di bawah akta-akta lain
+          </div>
+          <div style="margin-bottom: 6px; font-size: 9.5pt;">
+            Di dalam pemeriksaan yang sama, terdapat pelanggaran di bawah akta-akta berkaitan seperti berikut :
+          </div>
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 9.5pt;">
+            ${barisBHTML}
+          </table>
+          <div style="font-size: 8.5pt; margin-bottom: 14px;">
+            * Sila rujuk jenis-jenis kesalahan di bawah Akta Kerja 1955 dan akta-akta lain di belakang
+          </div>
+
+          <!-- BAHAGIAN C -->
+          <div style="font-weight: bold; margin-bottom: 6px; font-size: 9.5pt;">
+            BAHAGIAN C: Bukti Pematuhan
+          </div>
+          <div style="text-align: justify; margin-bottom: 26px; font-size: 9.5pt; line-height: 1.4;">
+            Tuan dikehendaki mengemukakan kepada ${namaPtkTitle} sebagai bukti pematuhan Bahagian A dan B yang telah dilaksanakan bagi semua kesalahan di atas dalam tempoh <strong>${dataNp.tempohHari || 14} hari</strong> dari Tarikh notis ini.
+          </div>
+
+          <!-- BLOK TANDATANGAN PEGAWAI PEMERIKSA & PENERIMA NOTIS -->
+          <div style="page-break-inside: avoid; break-inside: avoid;">
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 9pt;">
+              <tr>
+                <!-- KIRI: TANDATANGAN PEGAWAI PEMERIKSA -->
+                <td style="width: 47%; vertical-align: top; padding-right: 16px;">
+                  <div style="position: relative; padding-top: 24px;">
+                    ${
+                      dataNp.gunaTandatangan
+                        ? `<img
+                            src="TT.png"
+                            onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';"
+                            alt="Tandatangan Pegawai"
+                            style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 155px; height: auto; pointer-events: none; z-index: 2; mix-blend-mode: multiply;"
+                          />`
+                        : ""
+                    }
+                    <div style="border-top: 1px solid #000000; text-align: center; font-weight: bold; padding-top: 3px; margin-bottom: 8px; position: relative; z-index: 1;">
+                      TANDATANGAN PEGAWAI PEMERIKSA
+                    </div>
+                  </div>
+                  <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
+                    <tr>
+                      <td style="width: 58px; padding: 3px 0;">Nama</td>
+                      <td style="width: 10px; padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px; font-weight: bold;">${namaPegawai}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 3px 0;">Jawatan</td>
+                      <td style="padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px;">${dataNp.pegawaiJawatan || "&nbsp;"}</td>
+                    </tr>
+                  </table>
+                </td>
+
+                <td style="width: 6%;"></td>
+
+                <!-- KANAN: TANDATANGAN PENERIMA NOTIS -->
+                <td style="width: 47%; vertical-align: top;">
+                  <div style="padding-top: 24px;">
+                    <div style="border-top: 1px solid #000000; text-align: center; font-weight: bold; padding-top: 3px; margin-bottom: 8px;">
+                      TANDATANGAN PENERIMA NOTIS
+                    </div>
+                  </div>
+                  <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
+                    <tr>
+                      <td style="width: 82px; padding: 3px 0; white-space: nowrap;">Nama</td>
+                      <td style="width: 10px; padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px; font-weight: bold;">${(dataNp.penerimaNama || "").toUpperCase() || "&nbsp;"}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 3px 0; white-space: nowrap;">No.KP</td>
+                      <td style="padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px;">${(dataNp.penerimaNoKp || "").toUpperCase() || "&nbsp;"}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 3px 0; white-space: nowrap;">Jawatan</td>
+                      <td style="padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px;">${(dataNp.penerimaJawatan || "").toUpperCase() || "&nbsp;"}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 3px 0; white-space: nowrap;">Tarikh &amp; masa</td>
+                      <td style="padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px;">${tarikhDanMasaTerima}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 3px 0; white-space: nowrap;">Cop Syarikat</td>
+                      <td style="padding: 3px 0;">:</td>
+                      <td style="border-bottom: 1px solid #000000; padding: 3px 4px;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- CATATAN PEGAWAI PEMERIKSA -->
+            <table style="width: 100%; border-collapse: collapse; font-size: 9pt;">
+              <tr>
+                <td style="width: 165px; vertical-align: bottom; padding: 3px 0; white-space: nowrap;">Catatan Pegawai Pemeriksa :</td>
+                <td style="border-bottom: 1px solid #000000; padding: 3px 6px;">${dataNp.catatanPegawai || "&nbsp;"}</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="border-bottom: 1px solid #000000; height: 22px;">&nbsp;</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
     function janaDokumenDariSejarah(idxRekod, idxLog) {
       const rekod = senaraiAduanDidaftarkan[idxRekod];
       if (!rekod) return;
       const log = Array.isArray(rekod.sejarahTindakan) ? rekod.sejarahTindakan[idxLog] : null;
       if (!log) return;
 
-      if (log.dataSamanF) {
+      if (log.dataNotisPematuhan) {
+        const htmlFresh = binaHtmlNotisPematuhan(rekod, log.dataNotisPematuhan);
+        bukaPreviewDokumenTindakan(htmlFresh, "📄 Preview Notis Pematuhan", idxLog);
+      } else if (log.dataSamanF) {
         const htmlFresh = binaHtmlDokumenSamanBorangF(rekod, log.dataSamanF);
         bukaPreviewDokumenTindakan(htmlFresh, "📄 Preview Saman (Borang F)", idxLog);
       } else if (log.dataPmk) {
@@ -10270,6 +10929,88 @@ Portal rasmi : jtksm.mohr.gov.my
         document.getElementById("modalTindakanPengurusan").style.display = "none";
         bukaPaparanLaporan(indexLaporanSemasa);
         bukaPreviewDokumenTindakan(htmlDokumenSamanF, "📄 Preview Saman (Borang F)", idxLogTerkini);
+        return;
+      }
+
+      if (jenis === "Notis Pematuhan") {
+        const tarikhSiasatan = document.getElementById("npTarikhSiasatan").value;
+        const masaSiasatan = document.getElementById("npMasaSiasatan").value;
+        const tempohHari = parseInt(document.getElementById("npTempohHari").value, 10) || 14;
+
+        const kesalahanA = senaraiKesalahanNpA.map((s) => s.trim()).filter(Boolean);
+        const kesalahanB = senaraiKesalahanNpB.map((s) => s.trim()).filter(Boolean);
+        const nomborTunggakan = Array.from(indeksTunggakanNpDipilih).sort((a, b) => a - b);
+
+        const penerimaNama = document.getElementById("npPenerimaNama").value.trim();
+        const penerimaNoKp = document.getElementById("npPenerimaNoKp").value.trim();
+        const penerimaJawatan = document.getElementById("npPenerimaJawatan").value.trim();
+        const penerimaTarikh = document.getElementById("npPenerimaTarikh").value;
+        const penerimaMasa = document.getElementById("npPenerimaMasa").value;
+
+        const pegawaiJawatan = document.getElementById("npPegawaiJawatan").value.trim();
+        const catatanPegawai = document.getElementById("npCatatanPegawai").value.trim();
+        const gunaTandatangan = !!document.getElementById("npGunaTandatangan")?.checked;
+
+        if (!tarikhSiasatan || !masaSiasatan) {
+          alert("Sila lengkapkan Tarikh Pemeriksaan dan Masa Pemeriksaan.");
+          return;
+        }
+        if (kesalahanA.length === 0 && kesalahanB.length === 0) {
+          alert("Sila pilih sekurang-kurangnya satu (1) kesalahan untuk Bahagian A atau Bahagian B.");
+          return;
+        }
+
+        const dataNotisPematuhan = {
+          tarikhSiasatan,
+          masaSiasatan,
+          tempohHari,
+          kesalahanA,
+          kesalahanB,
+          nomborTunggakan,
+          penerimaNama,
+          penerimaNoKp,
+          penerimaJawatan,
+          penerimaTarikh,
+          penerimaMasa,
+          pegawaiJawatan,
+          catatanPegawai,
+          gunaTandatangan
+        };
+
+        const htmlNotisPematuhan = binaHtmlNotisPematuhan(rekod, dataNotisPematuhan);
+        const ringkasanCatatan = `Pemeriksaan pada ${formatTarikhMY(tarikhSiasatan)} jam ${formatMasaMY(masaSiasatan)} | Tempoh pematuhan ${tempohHari} hari.`;
+
+        if (!Array.isArray(rekod.sejarahTindakan)) rekod.sejarahTindakan = [];
+
+        let idxLogTerkini = 0;
+        if (indexLogSejarahSemasa >= 0 && rekod.sejarahTindakan[indexLogSejarahSemasa]) {
+          rekod.sejarahTindakan[indexLogSejarahSemasa] = {
+            tarikh: tarikhSiasatan,
+            status: "Notis Pematuhan",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            dataNotisPematuhan
+          };
+          idxLogTerkini = indexLogSejarahSemasa;
+        } else {
+          rekod.sejarahTindakan.unshift({
+            tarikh: tarikhSiasatan,
+            status: "Notis Pematuhan",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            dataNotisPematuhan
+          });
+          idxLogTerkini = 0;
+        }
+
+        indexLogSejarahSemasa = -1;
+        rekod.tarikhTindakan = tarikhSiasatan;
+        rekod.catatanKes = `Notis Pematuhan: ${ringkasanCatatan}`;
+
+        simpanSenaraiAduanSelamat();
+        document.getElementById("modalTindakanPengurusan").style.display = "none";
+        bukaPaparanLaporan(indexLaporanSemasa);
+        bukaPreviewDokumenTindakan(htmlNotisPematuhan, "📄 Preview Notis Pematuhan", idxLogTerkini);
         return;
       }
 
