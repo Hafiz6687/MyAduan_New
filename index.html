@@ -8506,14 +8506,97 @@ Portal rasmi : jtksm.mohr.gov.my
       { teks: "Lampiran A (disertakan untuk dilengkapkan dan dikembalikan).", ikutBilPekerja: false }
     ];
 
+    function aktifkanDragDropSenaraiPmk(container) {
+      if (!container || container.dataset.dndAktif === "true") return;
+      container.dataset.dndAktif = "true";
+      let barisSedangDiheret = null;
+
+      container.addEventListener("dragstart", (e) => {
+        const row = e.target.closest(".pmk-draggable-row");
+        if (!row || !container.contains(row)) return;
+        barisSedangDiheret = row;
+        row.style.opacity = "0.45";
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", "");
+      });
+
+      container.addEventListener("dragend", (e) => {
+        const row = e.target.closest(".pmk-draggable-row");
+        if (row) {
+          row.style.opacity = "1";
+          row.removeAttribute("draggable");
+        }
+        container.querySelectorAll(".pmk-draggable-row").forEach((el) => {
+          el.style.borderTop = "";
+          el.style.borderBottom = "";
+        });
+        barisSedangDiheret = null;
+      });
+
+      container.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        if (!barisSedangDiheret) return;
+        const targetRow = e.target.closest(".pmk-draggable-row");
+        if (!targetRow || targetRow === barisSedangDiheret || !container.contains(targetRow)) return;
+
+        const rect = targetRow.getBoundingClientRect();
+        const separuhTinggi = rect.top + rect.height / 2;
+        targetRow.style.borderTop = "";
+        targetRow.style.borderBottom = "";
+
+        if (e.clientY < separuhTinggi) {
+          targetRow.style.borderTop = "2px dashed #2563eb";
+        } else {
+          targetRow.style.borderBottom = "2px dashed #2563eb";
+        }
+      });
+
+      container.addEventListener("dragleave", (e) => {
+        const targetRow = e.target.closest(".pmk-draggable-row");
+        if (targetRow) {
+          targetRow.style.borderTop = "";
+          targetRow.style.borderBottom = "";
+        }
+      });
+
+      container.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (!barisSedangDiheret) return;
+        const targetRow = e.target.closest(".pmk-draggable-row");
+        if (!targetRow || targetRow === barisSedangDiheret || !container.contains(targetRow)) return;
+
+        const rect = targetRow.getBoundingClientRect();
+        const separuhTinggi = rect.top + rect.height / 2;
+        if (e.clientY < separuhTinggi) {
+          container.insertBefore(barisSedangDiheret, targetRow);
+        } else {
+          container.insertBefore(barisSedangDiheret, targetRow.nextSibling);
+        }
+
+        targetRow.style.borderTop = "";
+        targetRow.style.borderBottom = "";
+      });
+    }
+
     function tambahBarisPmkPerkara(nilai = "") {
       const container = document.getElementById("senaraiInputPmkPerkara");
       if (!container) return;
+      aktifkanDragDropSenaraiPmk(container);
+
       const row = document.createElement("div");
+      row.className = "pmk-draggable-row";
       row.style.display = "flex";
       row.style.gap = "6px";
       row.style.alignItems = "center";
+      row.style.padding = "2px 0";
       row.innerHTML = `
+        <span
+          class="drag-handle-badge"
+          style="margin-right: 0; flex-shrink: 0;"
+          onmousedown="this.parentElement.setAttribute('draggable', 'true')"
+          onmouseup="this.parentElement.removeAttribute('draggable')"
+          title="Heret atas/bawah untuk susun keutamaan"
+        >⋮⋮</span>
         <input type="text" class="form-control input-pmk-perkara" style="padding: 6px 10px; font-size: 12.5px;" placeholder="Contoh: Gagal membayar kadar upah kerja lebih masa (OT) kepada pekerja" value="${nilai.replace(/"/g, "&quot;")}" />
         <button type="button" class="btn-sm-del" style="padding: 6px 9px;" onclick="this.parentElement.remove()" title="Hapus">🗑️</button>
       `;
@@ -8523,12 +8606,23 @@ Portal rasmi : jtksm.mohr.gov.my
     function tambahBarisPmkDokumen(nilai = "", checked = true, ikutBilPekerja = true) {
       const container = document.getElementById("senaraiInputPmkDokumen");
       if (!container) return;
+      aktifkanDragDropSenaraiPmk(container);
+
       const row = document.createElement("div");
+      row.className = "pmk-draggable-row";
       row.style.display = "flex";
       row.style.gap = "8px";
       row.style.alignItems = "center";
+      row.style.padding = "2px 0";
       row.innerHTML = `
-        <input type="checkbox" class="chk-pmk-dokumen" ${checked ? "checked" : ""} style="width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;" title="Sertakan dalam surat" />
+        <span
+          class="drag-handle-badge"
+          style="margin-right: 0; flex-shrink: 0;"
+          onmousedown="this.parentElement.setAttribute('draggable', 'true')"
+          onmouseup="this.parentElement.removeAttribute('draggable')"
+          title="Heret atas/bawah untuk susun keutamaan"
+        >⋮⋮</span>
+        <input type="checkbox" class="chk-pmk-dokumen" ${checked ? "checked" : ""} style="width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb; flex-shrink: 0;" title="Sertakan dalam surat" />
         <input type="text" class="form-control input-pmk-dokumen" style="padding: 6px 10px; font-size: 12.5px;" value="${nilai.replace(/"/g, "&quot;")}" />
         <label style="display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; padding: 4px 8px; border-radius: 6px; border: 1px solid ${ikutBilPekerja ? "#93c5fd" : "#cbd5e1"}; background: ${ikutBilPekerja ? "#eff6ff" : "#f1f5f9"}; color: ${ikutBilPekerja ? "#1d4ed8" : "#64748b"}; cursor: pointer; user-select: none;" title="Tandakan jika dokumen ini perlu disediakan mengikut bilangan pekerja sampel">
           <input type="checkbox" class="chk-pmk-ikut-pekerja" ${ikutBilPekerja ? "checked" : ""} onchange="this.parentElement.style.borderColor = this.checked ? '#93c5fd' : '#cbd5e1'; this.parentElement.style.background = this.checked ? '#eff6ff' : '#f1f5f9'; this.parentElement.style.color = this.checked ? '#1d4ed8' : '#64748b';" style="width: 13px; height: 13px; accent-color: #2563eb; cursor: pointer;" />
