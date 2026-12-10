@@ -10237,6 +10237,12 @@ Portal rasmi : jtksm.mohr.gov.my
     let senaraiKesalahanNpB = [];
     let indeksTunggakanNpDipilih = new Set();
 
+    function autoResizeTextareaNp(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = Math.max(36, el.scrollHeight) + "px";
+    }
+
     function renderSenaraiKesalahanNotisPematuhan() {
       const boxA = document.getElementById("senaraiPaparanNpA");
       const boxB = document.getElementById("senaraiPaparanNpB");
@@ -10250,16 +10256,17 @@ Portal rasmi : jtksm.mohr.gov.my
         boxA.innerHTML = senaraiKesalahanNpA
           .map(
             (teks, idx) => `
-            <div style="display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
-              <span style="font-weight: 700; font-size: 12px; color: #1e40af; min-width: 22px;">${idx + 1})</span>
-              <input
-                type="text"
-                class="form-control"
-                style="padding: 4px 8px; font-size: 12px; background: #ffffff;"
-                value="${teks.replace(/"/g, "&quot;")}"
-                oninput="senaraiKesalahanNpA[${idx}] = this.value; renderCheckboxTunggakanNotisPematuhan();"
-              />
-              <button type="button" class="btn-sm-del" style="padding: 4px 7px; font-size: 11px;" onclick="hapusItemKesalahanNp('A', ${idx})" title="Hapus">🗑️</button>
+            <div style="display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+              <span style="font-weight: 700; font-size: 12px; color: #1e40af; min-width: 22px; padding-top: 6px;">${idx + 1})</span>
+              <textarea
+                rows="1"
+                spellcheck="false"
+                class="form-control textarea-np-item"
+                style="flex: 1; padding: 6px 9px; font-size: 12.5px; line-height: 1.4; background: #ffffff; resize: none; overflow: hidden; min-height: 36px;"
+                oninput="senaraiKesalahanNpA[${idx}] = this.value; autoResizeTextareaNp(this); renderCheckboxTunggakanNotisPematuhan();"
+                placeholder="Nyatakan butiran kesalahan Bahagian A..."
+              >${teks}</textarea>
+              <button type="button" class="btn-sm-del" style="padding: 6px 8px; font-size: 11px; flex-shrink: 0;" onclick="hapusItemKesalahanNp('A', ${idx})" title="Hapus">🗑️</button>
             </div>
           `
           )
@@ -10273,21 +10280,25 @@ Portal rasmi : jtksm.mohr.gov.my
         boxB.innerHTML = senaraiKesalahanNpB
           .map(
             (teks, idx) => `
-            <div style="display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
-              <span style="font-weight: 700; font-size: 12px; color: #7c3aed; min-width: 22px;">${idx + 1})</span>
-              <input
-                type="text"
-                class="form-control"
-                style="padding: 4px 8px; font-size: 12px; background: #ffffff;"
-                value="${teks.replace(/"/g, "&quot;")}"
-                oninput="senaraiKesalahanNpB[${idx}] = this.value;"
-              />
-              <button type="button" class="btn-sm-del" style="padding: 4px 7px; font-size: 11px;" onclick="hapusItemKesalahanNp('B', ${idx})" title="Hapus">🗑️</button>
+            <div style="display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
+              <span style="font-weight: 700; font-size: 12px; color: #7c3aed; min-width: 22px; padding-top: 6px;">${idx + 1})</span>
+              <textarea
+                rows="1"
+                spellcheck="false"
+                class="form-control textarea-np-item"
+                style="flex: 1; padding: 6px 9px; font-size: 12.5px; line-height: 1.4; background: #ffffff; resize: none; overflow: hidden; min-height: 36px;"
+                oninput="senaraiKesalahanNpB[${idx}] = this.value; autoResizeTextareaNp(this);"
+                placeholder="Nyatakan butiran kesalahan Bahagian B..."
+              >${teks}</textarea>
+              <button type="button" class="btn-sm-del" style="padding: 6px 8px; font-size: 11px; flex-shrink: 0;" onclick="hapusItemKesalahanNp('B', ${idx})" title="Hapus">🗑️</button>
             </div>
           `
           )
           .join("");
       }
+
+      boxA.querySelectorAll(".textarea-np-item").forEach((ta) => autoResizeTextareaNp(ta));
+      boxB.querySelectorAll(".textarea-np-item").forEach((ta) => autoResizeTextareaNp(ta));
 
       renderCheckboxTunggakanNotisPematuhan();
     }
