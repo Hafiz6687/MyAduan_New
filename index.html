@@ -9086,19 +9086,26 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
             ${ayatBilPekerjaHTML}
 
-            <!-- PERENGGAN 5 HINGGA 8 -->
-            <div style="margin-bottom: 15px; text-align: justify;">
-              <span style="display: inline-block; width: 34px;">5.</span>Sila bawa bersama cop syarikat (beralamat).
-            </div>
-            <div style="margin-bottom: 15px; text-align: justify;">
-              <span style="display: inline-block; width: 34px;">6.</span>Sila lengkapkan maklumat di Lampiran A yang disertakan bersama ini dan serahkan pada masa pemeriksaan.
-            </div>
-            <div style="margin-bottom: 15px; text-align: justify;">
-              <span style="display: inline-block; width: 34px;">7.</span>Sekiranya wakil yang hadir, sila kemukakan surat wakil kuasa dan salinan KWSP yang menunjukkan wakil adalah pekerja di syarikat tuan.
-            </div>
-            <div style="margin-bottom: 15px; text-align: justify;">
-              <span style="display: inline-block; width: 34px;">8.</span>Tuan adalah diingatkan, <strong>SAMAN</strong> akan dikeluarkan sekiranya pihak tuan gagal hadir pada tarikh dan masa yang ditetapkan di atas.
-            </div>
+            <!-- PERENGGAN 5 HINGGA SETERUSNYA (PENOMBORAN DINAMIK IKUT PILIHAN LAMPIRAN A) -->
+            ${(() => {
+              const adaLampiranA = dokumenList.some((dok) => /lampiran\s*a/i.test(dok));
+              const senaraiPerenggan = [
+                "Sila bawa bersama cop syarikat (beralamat).",
+                ...(adaLampiranA
+                  ? ["Sila lengkapkan maklumat di Lampiran A yang disertakan bersama ini dan serahkan pada masa pemeriksaan."]
+                  : []),
+                "Sekiranya wakil yang hadir, sila kemukakan surat wakil kuasa dan salinan KWSP yang menunjukkan wakil adalah pekerja di syarikat tuan.",
+                "Tuan adalah diingatkan, <strong>SAMAN</strong> akan dikeluarkan sekiranya pihak tuan gagal hadir pada tarikh dan masa yang ditetapkan di atas."
+              ];
+              return senaraiPerenggan
+                .map(
+                  (teks, idx) => `
+                  <div style="margin-bottom: 15px; text-align: justify;">
+                    <span style="display: inline-block; width: 34px;">${5 + idx}.</span>${teks}
+                  </div>`
+                )
+                .join("");
+            })()}
 
             <!-- PENUTUP & TANDATANGAN (ELAK TERPOTONG MUKA SURAT) -->
             <div style="page-break-inside: avoid; break-inside: avoid;">
