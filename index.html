@@ -8189,7 +8189,7 @@ Portal rasmi : jtksm.mohr.gov.my
             /akta\s+kerja\s+1955|peraturan-peraturan\s+kerja/i.test(seksyenTeks) &&
             !/akta\s+446|akta\s+732|akta\s+753|akta\s+246|akta\s+350|akta\s+872/i.test(seksyenTeks);
           const ringkasPerihal = perihalTeks.replace(/\.+$/, "").trim();
-          const teksGabung = `${ringkasPerihal} (${seksyenTeks})`;
+          const teksGabung = `${seksyenTeks} – ${ringkasPerihal}`;
           const sasaran = isAktaKerja ? senaraiKesalahanNpA : senaraiKesalahanNpB;
           if (!sasaran.includes(teksGabung)) {
             sasaran.push(teksGabung);
@@ -9223,7 +9223,7 @@ Portal rasmi : jtksm.mohr.gov.my
               const isAktaKerja =
                 /akta\s+kerja\s+1955|peraturan-peraturan\s+kerja/i.test(k.seksyen) &&
                 !/akta\s+446|akta\s+732|akta\s+753|akta\s+246|akta\s+350|akta\s+872/i.test(k.seksyen);
-              const teksGabung = `${k.perihal.replace(/\.+$/, "").trim()} (${k.seksyen})`;
+              const teksGabung = `${k.seksyen} – ${k.perihal.replace(/\.+$/, "").trim()}`;
               if (isAktaKerja) senaraiKesalahanNpA.push(teksGabung);
               else senaraiKesalahanNpB.push(teksGabung);
             });
