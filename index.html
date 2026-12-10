@@ -1157,6 +1157,10 @@ Portal rasmi : jtksm.mohr.gov.my
       <div>
         <h1 id="preview-title">PENDAFTARAN ADUAN</h1>
         <p id="preview-detail">Remark: ADUAN LANSUNG</p>
+        <div id="headerKawalanLaporanKiri" style="display: none; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px;">
+          <button type="button" class="btn-cancel" onclick="kembaliKePengurusanAduan()">← Kembali ke Pengurusan Aduan</button>
+          <span id="headerBadgeStatusKes" class="badge-status status-baru">BARU DITERIMA</span>
+        </div>
       </div>
       <div id="headerRujukanKesKanan" style="display: none; text-align: right; font-size: 13px; line-height: 1.75; min-width: 260px;">
         <div>
@@ -2926,6 +2930,10 @@ Portal rasmi : jtksm.mohr.gov.my
         indexEditRekod = -1;
         indexLaporanSemasa = -1;
         drafAduanSemasa = null;
+
+        previewDetail.style.display = "block";
+        const boxKawalanKiri = document.getElementById("headerKawalanLaporanKiri");
+        if (boxKawalanKiri) boxKawalanKiri.style.display = "none";
 
         const boxRujukanKanan = document.getElementById("headerRujukanKesKanan");
         if (boxRujukanKanan) boxRujukanKanan.style.display = "none";
@@ -4726,6 +4734,16 @@ Portal rasmi : jtksm.mohr.gov.my
           ? barisAutoKesimpulanHTML + barisManualKesimpulanHTML
           : '<tr><td colspan="3" class="empty-row">Tiada kesimpulan direkodkan. Pilih status pada "💬 Ulasan" atau klik "+ Kesimpulan" untuk menambah.</td></tr>';
 
+      // Sorokkan teks "Action: pengurusan-aduan" dan paparkan Butang Kembali + Status Kes di bawah PENGURUSAN ADUAN
+      previewDetail.style.display = "none";
+      const boxKawalanKiri = document.getElementById("headerKawalanLaporanKiri");
+      const badgeStatusHeader = document.getElementById("headerBadgeStatusKes");
+      if (boxKawalanKiri && badgeStatusHeader) {
+        boxKawalanKiri.style.display = "flex";
+        badgeStatusHeader.className = `badge-status ${kelasStatus}`;
+        badgeStatusHeader.textContent = statusSemasa.toUpperCase();
+      }
+
       // Paparkan No. Kes, No. Fail PMK & No. Fail Majikan di Header Utama (align kanan)
       const boxRujukanKanan = document.getElementById("headerRujukanKesKanan");
       if (boxRujukanKanan) {
@@ -4747,11 +4765,9 @@ Portal rasmi : jtksm.mohr.gov.my
                 <div class="laporan-section-title">
                   <span class="drag-handle-badge" title="Heret untuk susun kedudukan bahagian">⋮⋮</span>
                   <span>Maklumat Kes</span>
-                  <span class="badge-status ${kelasStatus}">${statusSemasa.toUpperCase()}</span>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center;">
                   <button type="button" class="btn-cancel" style="font-size: 12px; padding: 6px 10px;" onclick="setSemulaSusunanBahagianLaporan()" title="Kembalikan susunan asal">↺ Susunan Asal</button>
-                  <button type="button" class="btn-cancel" onclick="kembaliKePengurusanAduan()">← Kembali ke Pengurusan Aduan</button>
                 </div>
               </div>
               <div class="laporan-section-body">
@@ -5626,7 +5642,6 @@ Portal rasmi : jtksm.mohr.gov.my
         rekod.namaPengadu = val || "(TIADA NAMA)";
         if (isTelekerja) d.tkNamaPengadu = val;
         else d.namaPengadu = val;
-        previewDetail.textContent = `No. Rujukan: ${rekod.noRujukan} | Pengadu: ${rekod.namaPengadu}`;
       } else if (field === "noIdPengadu") {
         if (isTelekerja) d.tkNoKpPengadu = val === "-" ? "" : val;
         else d.noPendPengadu = val === "-" ? "" : val;
@@ -10047,6 +10062,10 @@ Portal rasmi : jtksm.mohr.gov.my
       indexLaporanSemasa = -1;
       previewTitle.textContent = "PENGURUSAN ADUAN";
       previewDetail.textContent = "Action: pengurusan-aduan";
+      previewDetail.style.display = "block";
+
+      const boxKawalanKiri = document.getElementById("headerKawalanLaporanKiri");
+      if (boxKawalanKiri) boxKawalanKiri.style.display = "none";
 
       const boxRujukanKanan = document.getElementById("headerRujukanKesKanan");
       if (boxRujukanKanan) boxRujukanKanan.style.display = "none";
