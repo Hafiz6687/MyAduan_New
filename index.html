@@ -8976,7 +8976,7 @@ Portal rasmi : jtksm.mohr.gov.my
         : `<div style="margin-bottom: 6px;"></div>`;
 
       return `
-        <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.25; color: #000000;">
+        <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.25; color: #000000;">
           <!-- BAHAGIAN HEADER RASMI KERAJAAN (MARGIN 1.25CM ATAS & 1.25CM KIRI/KANAN) -->
           <div class="pmk-header-wrap" style="padding: 1.25cm 1.25cm 0 1.25cm;">
             <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 14px;">
@@ -8990,13 +8990,13 @@ Portal rasmi : jtksm.mohr.gov.my
                   />
                 </td>
                 <td style="vertical-align: top; padding: 0 6px 6px 0; line-height: 1.25;">
-                  <div style="font-size: 11pt; font-weight: bold; color: #000000;">${namaPtkRaw}</div>
-                  <div style="font-size: 9pt; font-weight: bold; font-style: italic; color: #000000;">${namaPtkEng}</div>
-                  <div style="font-size: 9pt; font-weight: bold; color: #000000;">${namaKsmBm}</div>
-                  <div style="font-size: 9pt; font-weight: bold; font-style: italic; color: #000000;">${namaKsmEng}</div>
-                  <div style="font-size: 9.5pt; font-weight: bold; color: #000000; margin-top: 2px;">${jalanPtkRaw}</div>
-                  <div style="font-size: 9.5pt; font-weight: bold; color: #000000;">${poskodBandarPtkRaw}</div>
-                  <div style="font-size: 9.5pt; font-weight: bold; color: #000000;">${negeriPtkRaw}</div>
+                  <div style="font-size: 13.5pt; font-weight: bold; color: #000000;">${namaPtkRaw}</div>
+                  <div style="font-size: 12pt; font-weight: bold; font-style: italic; color: #000000;">${namaPtkEng}</div>
+                  <div style="font-size: 12pt; font-weight: bold; color: #000000;">${namaKsmBm}</div>
+                  <div style="font-size: 12pt; font-weight: bold; font-style: italic; color: #000000;">${namaKsmEng}</div>
+                  <div style="font-size: 12pt; font-weight: bold; color: #000000; margin-top: 2px;">${jalanPtkRaw}</div>
+                  <div style="font-size: 12pt; font-weight: bold; color: #000000;">${poskodBandarPtkRaw}</div>
+                  <div style="font-size: 12pt; font-weight: bold; color: #000000;">${negeriPtkRaw}</div>
                 </td>
                 <td style="width: 245px; vertical-align: bottom; padding: 0 0 6px 4px; font-size: 8.5pt; line-height: 1.35;">
                   <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
@@ -9026,45 +9026,45 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
           </div>
 
-          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 10PT, LINE-HEIGHT 1.25) -->
-          <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 10pt; line-height: 1.25;">
+          <!-- BAHAGIAN ISI KANDUNGAN UTAMA (MARGIN 2.5CM KIRI/KANAN, 2CM BAWAH, FON ARIAL 12PT, LINE-HEIGHT 1.25) -->
+          <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 12pt; line-height: 1.25;">
             
             <!-- RUJUKAN & TARIKH RAPAT MARGIN KANAN ISI KANDUNGAN -->
-            <div style="text-align: right; margin-bottom: 14px; font-size: 10pt; line-height: 1.35;">
+            <div style="text-align: right; margin-bottom: 14px; font-size: 12pt; line-height: 1.35;">
               <div>Ruj. Kami: ${dataPmk.noRujukan}</div>
               <div>Tarikh: ${formatTarikhPenuhMY(dataPmk.tarikhSurat)}</div>
             </div>
 
             <!-- ALAMAT PENERIMA (MAJIKAN) -->
-            <div style="margin-bottom: 14px; font-weight: bold; line-height: 1.25;">
+            <div style="margin-bottom: 14px; font-weight: bold; font-size: 12pt; line-height: 1.25;">
               ${namaMajikan}<br />
               ${alamatMajikanHTML}
             </div>
 
-            <div style="margin-bottom: 12px;">Tuan,</div>
+            <div style="margin-bottom: 12px; font-size: 12pt;">Tuan,</div>
 
             <!-- TAJUK SURAT -->
-            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; line-height: 1.25;">
+            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; font-size: 12pt; line-height: 1.25;">
               PEMBERITAHUAN PEMERIKSAAN KE ATAS ADUAN TERHADAP ${namaMajikan}
             </div>
 
-            <div style="margin-bottom: 12px; text-align: justify;">
+            <div style="margin-bottom: 12px; text-align: justify; font-size: 12pt;">
               Dengan segala hormatnya saya merujuk kepada perkara di atas.
             </div>
 
             <!-- PERENGGAN 2 -->
-            <div style="margin-bottom: 6px; text-align: justify;">
+            <div style="margin-bottom: 6px; text-align: justify; font-size: 12pt;">
               <span style="display: inline-block; width: 34px;">2.</span>Berhubung dengan perkara tersebut, Jabatan Tenaga Kerja Semenanjung Malaysia telah menerima suatu aduan berkaitan tempat pekerjaan tuan berhubung perkara-perkara berikut:
             </div>
-            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 12px; font-size: 12pt;">
               ${perkaraRowsHTML}
             </table>
 
             <!-- PERENGGAN 3 -->
-            <div style="margin-bottom: 6px; text-align: justify;">
+            <div style="margin-bottom: 6px; text-align: justify; font-size: 12pt;">
               <span style="display: inline-block; width: 34px;">3.</span>Oleh itu, sila hadir di <strong>${namaPtkTitle} (Kementerian Sumber Manusia), ${jalanPtkTitle}, ${poskodBandarPtkTitle}, ${negeriPtkTitle}</strong> bagi membantu siasatan pada ketetapan berikut :-
             </div>
-            <table style="margin-left: 68px; width: calc(100% - 68px); border-collapse: collapse; margin-bottom: 12px; font-size: 10pt;">
+            <table style="margin-left: 68px; width: calc(100% - 68px); border-collapse: collapse; margin-bottom: 12px; font-size: 12pt;">
               <tr>
                 <td style="width: 90px; font-weight: bold; padding: 3px 0;">Tarikh</td>
                 <td style="width: 18px; font-weight: bold; padding: 3px 0;">:</td>
@@ -9078,10 +9078,10 @@ Portal rasmi : jtksm.mohr.gov.my
             </table>
 
             <!-- PERENGGAN 4 -->
-            <div style="margin-bottom: 6px; text-align: justify;">
+            <div style="margin-bottom: 6px; text-align: justify; font-size: 12pt;">
               <span style="display: inline-block; width: 34px;">4.</span>Sila kemukakan perkara-perkara berikut untuk tujuan penyiasatan :-
             </div>
-            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 10pt;">
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 6px; font-size: 12pt;">
               ${dokumenRowsHTML}
             </table>
             ${ayatBilPekerjaHTML}
@@ -9100,7 +9100,7 @@ Portal rasmi : jtksm.mohr.gov.my
               return senaraiPerenggan
                 .map(
                   (teks, idx) => `
-                  <div style="margin-bottom: 15px; text-align: justify;">
+                  <div style="margin-bottom: 15px; text-align: justify; font-size: 12pt;">
                     <span style="display: inline-block; width: 34px;">${5 + idx}.</span>${teks}
                   </div>`
                 )
