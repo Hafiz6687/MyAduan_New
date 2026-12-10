@@ -8159,7 +8159,7 @@ Portal rasmi : jtksm.mohr.gov.my
     // =========================================================================
     // FUNGSI PENGURUSAN KAD CADANGAN & KESIMPULAN SIASATAN (PILIHAN BERGANDA)
     // =========================================================================
-    let SENARAI_TEMPLATE_CADANGAN = [
+    const SENARAI_TEMPLATE_CADANGAN_DEFAULT = [
       "Memaklumkan hasil siasatan kepada pengadu.",
       "Pemantauan lanjut ke atas notis pematuhan.",
       "Mengeluarkan Notis Pematuhan / Arahan Bertulis kepada pihak majikan supaya mematuhi peruntukan undang-undang buruh.",
@@ -8168,6 +8168,20 @@ Portal rasmi : jtksm.mohr.gov.my
       "Menasihati pengadu untuk memfailkan tuntutan di Mahkamah Buruh di bawah Seksyen 69 Akta Kerja 1955.",
       "Pemantauan lanjut ke atas pematuhan majikan dan kes dicadangkan untuk ditutup."
     ];
+
+    let SENARAI_TEMPLATE_CADANGAN = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("myAduan_templateCadangan") || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return [...SENARAI_TEMPLATE_CADANGAN_DEFAULT];
+    })();
+
+    function simpanTemplateCadanganStorage() {
+      try {
+        localStorage.setItem("myAduan_templateCadangan", JSON.stringify(SENARAI_TEMPLATE_CADANGAN));
+      } catch (e) {}
+    }
 
     const SENARAI_TEMPLATE_KESIMPULAN = [
       "Pelanggaran dikesan ke atas aduan yang difailkan dan tindakan penguatkuasaan wajar diambil.",
@@ -8236,10 +8250,44 @@ Portal rasmi : jtksm.mohr.gov.my
         });
       }
 
+      simpanTemplateCadanganStorage();
       inp.value = "";
       document.getElementById("barisInputCadanganTersuai").style.display = "none";
       kemaskiniBadgeCadanganDipilih();
       renderSenaraiPilihanCadangan();
+    }
+
+    function kemaskiniTeksTemplateCadangan(idx, el) {
+      if (SENARAI_TEMPLATE_CADANGAN[idx] === undefined) return;
+      SENARAI_TEMPLATE_CADANGAN[idx] = el.value;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+      simpanTemplateCadanganStorage();
+    }
+
+    function hapusBarisTemplateCadangan(idx) {
+      if (SENARAI_TEMPLATE_CADANGAN[idx] === undefined) return;
+      if (confirm("Padam pilihan cadangan ini daripada senarai?")) {
+        const setDipilihLama = new Set();
+        indeksCadanganDipilih.forEach((i) => {
+          if (i !== idx && SENARAI_TEMPLATE_CADANGAN[i] !== undefined) {
+            setDipilihLama.add(SENARAI_TEMPLATE_CADANGAN[i]);
+          }
+        });
+
+        SENARAI_TEMPLATE_CADANGAN.splice(idx, 1);
+        simpanTemplateCadanganStorage();
+
+        indeksCadanganDipilih.clear();
+        SENARAI_TEMPLATE_CADANGAN.forEach((teks, idxBaru) => {
+          if (setDipilihLama.has(teks)) {
+            indeksCadanganDipilih.add(idxBaru);
+          }
+        });
+
+        kemaskiniBadgeCadanganDipilih();
+        renderSenaraiPilihanCadangan();
+      }
     }
 
     function aktifkanDragDropCadanganModal(box) {
@@ -8303,23 +8351,25 @@ Portal rasmi : jtksm.mohr.gov.my
         const targetIdx = parseInt(targetRow.dataset.idx, 10);
         if (isNaN(targetIdx) || targetIdx === idxSedangDiheret) return;
 
-        const teksDipilihSet = new Set(
-          Array.from(indeksCadanganDipilih).map((i) => SENARAI_TEMPLATE_CADANGAN[i])
-        );
-
+        const indeksDipilihBaru = new Set();
         const rect = targetRow.getBoundingClientRect();
         const selepas = e.clientY >= rect.top + rect.height / 2;
-        const [itemDipindah] = SENARAI_TEMPLATE_CADANGAN.splice(idxSedangDiheret, 1);
+
+        const petaAsal = SENARAI_TEMPLATE_CADANGAN.map((teks, i) => ({
+          teks,
+          dipilih: indeksCadanganDipilih.has(i)
+        }));
+        const [itemDipindah] = petaAsal.splice(idxSedangDiheret, 1);
         let indeksMasuk = targetIdx > idxSedangDiheret ? targetIdx - 1 : targetIdx;
         if (selepas) indeksMasuk += 1;
-        SENARAI_TEMPLATE_CADANGAN.splice(indeksMasuk, 0, itemDipindah);
+        petaAsal.splice(indeksMasuk, 0, itemDipindah);
 
-        indeksCadanganDipilih.clear();
-        SENARAI_TEMPLATE_CADANGAN.forEach((teks, idxBaru) => {
-          if (teksDipilihSet.has(teks)) {
-            indeksCadanganDipilih.add(idxBaru);
-          }
+        SENARAI_TEMPLATE_CADANGAN = petaAsal.map((x) => x.teks);
+        petaAsal.forEach((x, idxBaru) => {
+          if (x.dipilih) indeksDipilihBaru.add(idxBaru);
         });
+        indeksCadanganDipilih = indeksDipilihBaru;
+        simpanTemplateCadanganStorage();
 
         idxSedangDiheret = null;
         renderSenaraiPilihanCadangan();
@@ -8343,7 +8393,7 @@ Portal rasmi : jtksm.mohr.gov.my
 
     function togolPilihCadangan(idx) {
       const teks = SENARAI_TEMPLATE_CADANGAN[idx];
-      if (!teks) return;
+      if (teks === undefined) return;
 
       const setSediaAda = dapatkanSetTeksSediaAda("cadangan");
       if (setSediaAda.has(teks.trim().toLowerCase())) return;
@@ -8366,50 +8416,18 @@ Portal rasmi : jtksm.mohr.gov.my
       box.innerHTML = SENARAI_TEMPLATE_CADANGAN.map((teks, idx) => {
         const sudahWujud = setSediaAda.has(teks.trim().toLowerCase());
         const isChecked = sudahWujud || indeksCadanganDipilih.has(idx);
+        const bgRow = sudahWujud ? "#f1f5f9" : isChecked ? "#eff6ff" : "#ffffff";
+        const borderRow = isChecked && !sudahWujud ? "#93c5fd" : "#e2e8f0";
 
-        if (sudahWujud) {
-          return `
-            <div
-              class="cadangan-draggable-row"
-              data-idx="${idx}"
-              style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; border-radius: 6px; background-color: #f1f5f9; opacity: 0.72;"
-              title="Cadangan ini telah direkodkan dalam laporan kes"
-            >
-              <span
-                class="drag-handle-badge"
-                style="margin-right: 0; margin-top: 1px; flex-shrink: 0;"
-                onmousedown="this.parentElement.setAttribute('draggable', 'true')"
-                onmouseup="this.parentElement.removeAttribute('draggable')"
-                title="Heret atas/bawah untuk susun"
-              >⋮⋮</span>
-              <input
-                type="checkbox"
-                checked
-                disabled
-                style="margin-top: 3px; width: 15px; height: 15px; cursor: not-allowed; accent-color: #64748b;"
-              />
-              <div style="flex: 1; font-size: 12.5px; color: #64748b; line-height: 1.4;">
-                <span>${teks}</span>
-                <span style="display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 700; background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 999px;">✔ Sudah Direkodkan</span>
-              </div>
-            </div>
-          `;
-        }
-
-        const bgStyle = isChecked ? "background-color: #dbeafe;" : "background-color: transparent;";
         return `
           <div
             class="cadangan-draggable-row"
             data-idx="${idx}"
-            onclick="togolPilihCadangan(${idx})"
-            style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; cursor: pointer; border-radius: 6px; transition: background-color 0.15s; ${bgStyle}"
-            onmouseover="if(!${isChecked}) this.style.backgroundColor='#eff6ff';"
-            onmouseout="this.style.backgroundColor='${isChecked ? "#dbeafe" : "transparent"}';"
+            style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 6px; border: 1px solid ${borderRow}; border-radius: 8px; background-color: ${bgRow};"
           >
             <span
               class="drag-handle-badge"
-              style="margin-right: 0; margin-top: 1px; flex-shrink: 0;"
-              onclick="event.stopPropagation();"
+              style="margin-right: 0; flex-shrink: 0;"
               onmousedown="this.parentElement.setAttribute('draggable', 'true')"
               onmouseup="this.parentElement.removeAttribute('draggable')"
               title="Heret atas/bawah untuk susun keutamaan"
@@ -8417,13 +8435,36 @@ Portal rasmi : jtksm.mohr.gov.my
             <input
               type="checkbox"
               ${isChecked ? "checked" : ""}
-              onclick="event.stopPropagation(); togolPilihCadangan(${idx});"
-              style="margin-top: 3px; width: 15px; height: 15px; cursor: pointer; accent-color: #2563eb;"
+              ${sudahWujud ? "disabled" : ""}
+              onchange="togolPilihCadangan(${idx})"
+              style="width: 15px; height: 15px; cursor: ${sudahWujud ? "not-allowed" : "pointer"}; accent-color: #2563eb; flex-shrink: 0;"
+              title="${sudahWujud ? "Sudah direkodkan dalam laporan kes" : "Tandakan untuk pilih cadangan ini"}"
             />
-            <div style="flex: 1; font-size: 12.5px; color: #1e293b; line-height: 1.4;">${teks}</div>
+            <textarea
+              rows="1"
+              spellcheck="false"
+              ${sudahWujud ? "disabled" : ""}
+              class="form-control"
+              style="flex: 1; padding: 6px 10px; font-size: 12.5px; line-height: 1.4; resize: none; overflow: hidden; min-height: 34px; background-color: ${sudahWujud ? "#e2e8f0" : "#ffffff"};"
+              oninput="kemaskiniTeksTemplateCadangan(${idx}, this)"
+              placeholder="Taip butiran cadangan..."
+              title="${sudahWujud ? "Sudah direkodkan dalam laporan kes" : "Klik untuk edit teks cadangan secara manual"}"
+            >${teks}</textarea>
+            <button
+              type="button"
+              class="btn-sm-del"
+              style="padding: 6px 9px; flex-shrink: 0;"
+              onclick="hapusBarisTemplateCadangan(${idx})"
+              title="Hapus pilihan cadangan ini"
+            >🗑️</button>
           </div>
         `;
       }).join("");
+
+      box.querySelectorAll("textarea").forEach((ta) => {
+        ta.style.height = "auto";
+        ta.style.height = ta.scrollHeight + "px";
+      });
     }
 
     function simpanCadanganKes() {
@@ -8441,10 +8482,10 @@ Portal rasmi : jtksm.mohr.gov.my
       Array.from(indeksCadanganDipilih)
         .sort((a, b) => a - b)
         .forEach((idx) => {
-          const teks = SENARAI_TEMPLATE_CADANGAN[idx];
-          if (teks && !setSediaAda.has(teks.trim().toLowerCase())) {
+          const teks = (SENARAI_TEMPLATE_CADANGAN[idx] || "").trim();
+          if (teks && !setSediaAda.has(teks.toLowerCase())) {
             rekod.senaraiCadangan.push(teks);
-            setSediaAda.add(teks.trim().toLowerCase());
+            setSediaAda.add(teks.toLowerCase());
           }
         });
 
