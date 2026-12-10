@@ -8716,7 +8716,12 @@ Portal rasmi : jtksm.mohr.gov.my
           if (d.modBorang === "TELEKERJA") {
             tambahBarisPmkPerkara(d.tkButiranAduan || "Aduan melalui Telekerja");
           } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
-            d.senaraiAduan.forEach((item) => tambahBarisPmkPerkara(item.jenis));
+            d.senaraiAduan.forEach((item) => {
+              const teksGabung = item.keterangan && item.keterangan.trim()
+                ? `${item.jenis} - ${item.keterangan.trim().replace(/\.+$/, "")}`
+                : item.jenis;
+              tambahBarisPmkPerkara(teksGabung);
+            });
           } else {
             tambahBarisPmkPerkara("");
           }
@@ -8791,7 +8796,12 @@ Portal rasmi : jtksm.mohr.gov.my
           if (d.modBorang === "TELEKERJA") {
             tambahBarisSamanFPerkara2(d.tkButiranAduan || "Aduan melalui Telekerja");
           } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
-            d.senaraiAduan.forEach((item) => tambahBarisSamanFPerkara2(item.jenis));
+            d.senaraiAduan.forEach((item) => {
+              const teksGabung = item.keterangan && item.keterangan.trim()
+                ? `${item.jenis} - ${item.keterangan.trim().replace(/\.+$/, "")}`
+                : item.jenis;
+              tambahBarisSamanFPerkara2(teksGabung);
+            });
           } else {
             tambahBarisSamanFPerkara2("");
           }
