@@ -1153,9 +1153,52 @@ Portal rasmi : jtksm.mohr.gov.my
   </aside>
 
   <main class="main-content">
-    <div class="status-card" id="preview-box">
-      <h1 id="preview-title">PENDAFTARAN ADUAN</h1>
-      <p id="preview-detail">Remark: ADUAN LANSUNG</p>
+    <div class="status-card" id="preview-box" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <h1 id="preview-title">PENDAFTARAN ADUAN</h1>
+        <p id="preview-detail">Remark: ADUAN LANSUNG</p>
+      </div>
+      <div id="headerRujukanKesKanan" style="display: none; text-align: right; font-size: 13px; line-height: 1.75; min-width: 260px;">
+        <div>
+          <span style="color: #64748b; font-weight: 600;">No. Kes:</span>
+          <span
+            id="headerEditNoKes"
+            contenteditable="true"
+            spellcheck="false"
+            style="display: inline-block; min-width: 110px; font-weight: 700; color: #2563eb; outline: none; padding: 1px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineHeaderRujukan('noRujukan', this);"
+            oninput="simpanInlineHeaderRujukan('noRujukan', this);"
+            title="Klik untuk edit No. Kes"
+          >-</span>
+        </div>
+        <div>
+          <span style="color: #64748b; font-weight: 600;">No. Fail PMK:</span>
+          <span
+            id="headerEditNoFailPmk"
+            contenteditable="true"
+            spellcheck="false"
+            style="display: inline-block; min-width: 110px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineHeaderRujukan('noFailPmk', this);"
+            oninput="simpanInlineHeaderRujukan('noFailPmk', this);"
+            title="Klik untuk masukkan No. Fail PMK"
+          >-</span>
+        </div>
+        <div>
+          <span style="color: #64748b; font-weight: 600;">No. Fail Majikan:</span>
+          <span
+            id="headerEditNoFailMajikan"
+            contenteditable="true"
+            spellcheck="false"
+            style="display: inline-block; min-width: 110px; font-weight: 700; color: #1e293b; outline: none; padding: 1px 6px; border-radius: 5px; transition: background-color 0.2s, box-shadow 0.2s; cursor: text;"
+            onfocus="this.style.backgroundColor='#eff6ff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+            onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; simpanInlineHeaderRujukan('noFailMajikan', this);"
+            oninput="simpanInlineHeaderRujukan('noFailMajikan', this);"
+            title="Klik untuk masukkan No. Fail Majikan"
+          >-</span>
+        </div>
+      </div>
     </div>
 
     <!-- BORANG PENDAFTARAN ADUAN (ADUAN LANSUNG) -->
@@ -2883,6 +2926,9 @@ Portal rasmi : jtksm.mohr.gov.my
         indexEditRekod = -1;
         indexLaporanSemasa = -1;
         drafAduanSemasa = null;
+
+        const boxRujukanKanan = document.getElementById("headerRujukanKesKanan");
+        if (boxRujukanKanan) boxRujukanKanan.style.display = "none";
 
         const formAduanTelekerja = document.getElementById("form-aduan-telekerja");
         const viewPengurusanAduan = document.getElementById("view-pengurusan-aduan");
@@ -4680,6 +4726,15 @@ Portal rasmi : jtksm.mohr.gov.my
           ? barisAutoKesimpulanHTML + barisManualKesimpulanHTML
           : '<tr><td colspan="3" class="empty-row">Tiada kesimpulan direkodkan. Pilih status pada "💬 Ulasan" atau klik "+ Kesimpulan" untuk menambah.</td></tr>';
 
+      // Paparkan No. Kes, No. Fail PMK & No. Fail Majikan di Header Utama (align kanan)
+      const boxRujukanKanan = document.getElementById("headerRujukanKesKanan");
+      if (boxRujukanKanan) {
+        boxRujukanKanan.style.display = "block";
+        document.getElementById("headerEditNoKes").textContent = rekod.noRujukan || "-";
+        document.getElementById("headerEditNoFailPmk").textContent = rekod.noFailPmk || "-";
+        document.getElementById("headerEditNoFailMajikan").textContent = rekod.noFailMajikan || "-";
+      }
+
       document.getElementById("view-pengurusan-aduan").style.display = "none";
       const viewLaporan = document.getElementById("view-laporan-aduan");
       viewLaporan.style.display = "block";
@@ -4691,7 +4746,7 @@ Portal rasmi : jtksm.mohr.gov.my
               <div class="laporan-section-header">
                 <div class="laporan-section-title">
                   <span class="drag-handle-badge" title="Heret untuk susun kedudukan bahagian">⋮⋮</span>
-                  <span>Maklumat Kes (${rekod.noRujukan})</span>
+                  <span>Maklumat Kes</span>
                   <span class="badge-status ${kelasStatus}">${statusSemasa.toUpperCase()}</span>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center;">
@@ -5530,6 +5585,24 @@ Portal rasmi : jtksm.mohr.gov.my
       if (indexLaporanSemasa >= 0) {
         bukaPaparanLaporan(indexLaporanSemasa);
       }
+    }
+
+    function simpanInlineHeaderRujukan(field, el) {
+      const rekod = senaraiAduanDidaftarkan[indexLaporanSemasa];
+      if (!rekod) return;
+      const val = el.textContent.trim();
+
+      if (field === "noRujukan") {
+        rekod.noRujukan = val || "-";
+      } else if (field === "noFailPmk") {
+        rekod.noFailPmk = val === "-" ? "" : val;
+      } else if (field === "noFailMajikan") {
+        rekod.noFailMajikan = val === "-" ? "" : val;
+      }
+
+      localStorage.setItem("myAduan_senarai", JSON.stringify(senaraiAduanDidaftarkan));
+      renderPengurusanAduan();
+      renderSenaraiAduan();
     }
 
     function simpanInlineMetaKes(field, el) {
@@ -9974,6 +10047,9 @@ Portal rasmi : jtksm.mohr.gov.my
       indexLaporanSemasa = -1;
       previewTitle.textContent = "PENGURUSAN ADUAN";
       previewDetail.textContent = "Action: pengurusan-aduan";
+
+      const boxRujukanKanan = document.getElementById("headerRujukanKesKanan");
+      if (boxRujukanKanan) boxRujukanKanan.style.display = "none";
 
       document.getElementById("view-laporan-aduan").style.display = "none";
       document.getElementById("view-pengurusan-aduan").style.display = "block";
