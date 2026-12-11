@@ -2721,6 +2721,82 @@ Portal rasmi : jtksm.mohr.gov.my
         </div>
       </div>
 
+      <!-- BORANG KHUSUS MAKLUMAN HASIL SIASATAN -->
+      <div id="borangMaklumanHasilWrap" style="display: none;">
+        <!-- 1. RUJUKAN & TARIKH SURAT -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <label style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">No. Rujukan Surat (Ruj. Kami) <span class="req">*</span></label>
+            <input type="text" id="mhsNoRujukan" class="form-control" placeholder="Contoh: ADN/10103/2026/0085" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px;">Tarikh Surat <span class="req">*</span></label>
+            <input type="date" id="mhsTarikhSurat" class="form-control" />
+          </div>
+        </div>
+
+        <!-- 2. PENERIMA SURAT (PENGADU) -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;">👤 Penerima Surat (Pengadu):</div>
+          <div style="margin-bottom: 8px;">
+            <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Nama Pengadu <span class="req">*</span></label>
+            <input type="text" id="mhsNamaPengadu" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Alamat Pengadu <span class="req">*</span></label>
+            <textarea id="mhsAlamatPengadu" rows="3" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;"></textarea>
+          </div>
+        </div>
+
+        <!-- 3. SENARAI ADUAN & STATUS HASIL SIASATAN (PERENGGAN 2) -->
+        <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: #ffffff;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label style="font-size: 12.5px; font-weight: 700; color: #1e293b; margin: 0;">📋 Perenggan 2 — Senarai Aduan &amp; Status Dapatan Siasatan:</label>
+            <button type="button" class="btn-primary" style="padding: 3px 9px; font-size: 11.5px;" onclick="tambahBarisMhsAduan()">+ Aduan</button>
+          </div>
+          <div id="senaraiInputMhsAduan" style="display: flex; flex-direction: column; gap: 6px; max-height: 175px; overflow-y: auto;"></div>
+        </div>
+
+        <!-- 4. PERENGGAN 3 (PILIHAN TUNTUTAN KEWANGAN) -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; margin-bottom: 12px;">
+          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 600; color: #1e293b; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="mhsSertakanPerengganKewangan" checked style="margin-top: 2px; width: 15px; height: 15px; accent-color: #2563eb;" />
+            <span>Sertakan Perenggan Nasihat Tuntutan Kewangan: <em>"Sekiranya pekerja terlibat mempunyai sebarang tuntutan berunsur kewangan, sila hadir ke pejabat ini bagi memfailkan tuntutan kes buruh."</em></span>
+          </label>
+        </div>
+
+        <!-- 5. PERENGGAN AKHIR (TEMPOH PENJELASAN LANJUT & PEGAWAI PENYIASAT) -->
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #1e40af; margin-bottom: 8px;">📅 Tempoh Penjelasan Lanjut &amp; Pegawai Penyiasat:</div>
+          <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px;">
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Gelaran</label>
+              <select id="mhsGelaranPegawai" class="form-control">
+                <option value="Encik" selected>Encik</option>
+                <option value="Puan">Puan</option>
+                <option value="Cik">Cik</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tarikh Akhir Maklum Balas <span class="req">*</span></label>
+              <input type="date" id="mhsTarikhAkhir" class="form-control" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Masa Akhir <span class="req">*</span></label>
+              <input type="time" id="mhsMasaAkhir" class="form-control" value="12:00" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. PILIHAN TANDATANGAN DIGITAL -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #1e293b; cursor: pointer; margin: 0;">
+            <input type="checkbox" id="mhsGunaTandatangan" style="width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer;" />
+            <span>✍️ Sertakan Tandatangan Digital Pegawai</span>
+          </label>
+        </div>
+      </div>
+
       <!-- BORANG STANDARD UNTUK TINDAKAN LAIN -->
       <div id="borangTindakanStandardWrap">
         <div style="margin-bottom: 12px;">
@@ -9013,11 +9089,13 @@ Portal rasmi : jtksm.mohr.gov.my
       const wrapPmk = document.getElementById("borangPmkAduanWrap");
       const wrapSamanF = document.getElementById("borangSamanFWrap");
       const wrapNotisPematuhan = document.getElementById("borangNotisPematuhanWrap");
+      const wrapMaklumanHasil = document.getElementById("borangMaklumanHasilWrap");
       const wrapStd = document.getElementById("borangTindakanStandardWrap");
 
       if (wrapPmk) wrapPmk.style.display = "none";
       if (wrapSamanF) wrapSamanF.style.display = "none";
       if (wrapNotisPematuhan) wrapNotisPematuhan.style.display = "none";
+      if (wrapMaklumanHasil) wrapMaklumanHasil.style.display = "none";
       if (wrapStd) wrapStd.style.display = "none";
 
       if (jenisTindakan === "PMK Aduan") {
@@ -9239,6 +9317,91 @@ Portal rasmi : jtksm.mohr.gov.my
         document.getElementById("npCatatanPegawai").value =
           dataNpLama?.catatanPegawai || "hafizabubakar@mohr.gov.my";
         document.getElementById("npGunaTandatangan").checked = !!dataNpLama?.gunaTandatangan;
+      } else if (jenisTindakan === "Makluman Hasil Siasatan") {
+        document.getElementById("tajukModalTindakanPengurusan").textContent =
+          idxLogEdit >= 0
+            ? "✏️ Kemaskini Makluman Hasil Siasatan"
+            : "📨 Tindakan: Makluman Hasil Siasatan";
+        wrapMaklumanHasil.style.display = "block";
+
+        const logSediaAda =
+          idxLogEdit >= 0 && Array.isArray(rekod?.sejarahTindakan)
+            ? rekod.sejarahTindakan[idxLogEdit]
+            : null;
+        const dataMhsLama = logSediaAda?.dataMaklumanHasil || null;
+
+        const d = rekod?.dataMentah || {};
+        const isTelekerja = d.modBorang === "TELEKERJA";
+        const nomborAkhir = (rekod?.noRujukan || "0001").split("/").pop();
+        const tarikhAkhirDefault = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+        const akhirIso = `${tarikhAkhirDefault.getFullYear()}-${String(tarikhAkhirDefault.getMonth() + 1).padStart(2, "0")}-${String(tarikhAkhirDefault.getDate()).padStart(2, "0")}`;
+
+        document.getElementById("mhsNoRujukan").value =
+          dataMhsLama?.noRujukan || `ADN/10103/${now.getFullYear()}/${nomborAkhir}`;
+        document.getElementById("mhsTarikhSurat").value = dataMhsLama?.tarikhSurat || todayIso;
+
+        // Nama & Alamat Pengadu
+        document.getElementById("mhsNamaPengadu").value =
+          dataMhsLama?.namaPengadu || (rekod?.namaPengadu || "").toUpperCase();
+
+        let alamatPengaduDefault = "";
+        if (rekod?.customAlamatPengaduHTML !== undefined) {
+          const tmpDiv = document.createElement("div");
+          tmpDiv.innerHTML = rekod.customAlamatPengaduHTML.replace(/<br\s*\/?>/gi, "\n");
+          alamatPengaduDefault = (tmpDiv.textContent || "").trim().toUpperCase();
+        } else if (isTelekerja) {
+          alamatPengaduDefault = [
+            d.tkAlamatPengadu1,
+            d.tkAlamatPengadu2,
+            d.tkAlamatPengadu3,
+            [d.tkPoskodPengadu, d.tkBandarPengadu].filter(Boolean).join(" "),
+            d.tkNegeriPengadu
+          ]
+            .filter(Boolean)
+            .join("\n")
+            .toUpperCase();
+        } else {
+          alamatPengaduDefault = [
+            d.alamatPengadu1,
+            d.alamatPengadu2,
+            d.alamatPengadu3,
+            [d.poskodPengadu, d.bandarPengadu].filter(Boolean).join(" "),
+            d.negeriPengadu
+          ]
+            .filter(Boolean)
+            .join("\n")
+            .toUpperCase();
+        }
+        document.getElementById("mhsAlamatPengadu").value =
+          dataMhsLama?.alamatPengadu || alamatPengaduDefault;
+
+        // Senarai Aduan & Status
+        const boxMhsAduan = document.getElementById("senaraiInputMhsAduan");
+        boxMhsAduan.innerHTML = "";
+        if (dataMhsLama && Array.isArray(dataMhsLama.senaraiItem) && dataMhsLama.senaraiItem.length > 0) {
+          dataMhsLama.senaraiItem.forEach((it) => tambahBarisMhsAduan(it.perkara, it.status));
+        } else if (isTelekerja) {
+          tambahBarisMhsAduan(
+            d.tkButiranAduan || "Aduan melalui Telekerja",
+            d.tkStatusUlasanTuntutan || "Tiada pelanggaran dikesan."
+          );
+        } else if (Array.isArray(d.senaraiAduan) && d.senaraiAduan.length > 0) {
+          d.senaraiAduan.forEach((item) => {
+            const teksPerkara = item.keterangan && item.keterangan.trim()
+              ? `${item.jenis} - ${item.keterangan.trim().replace(/\.+$/, "")}`
+              : item.jenis;
+            tambahBarisMhsAduan(teksPerkara, item.statusAduan || "Tiada pelanggaran dikesan.");
+          });
+        } else {
+          tambahBarisMhsAduan("", "Tiada pelanggaran dikesan.");
+        }
+
+        document.getElementById("mhsSertakanPerengganKewangan").checked =
+          dataMhsLama ? !!dataMhsLama.sertakanKewangan : true;
+        document.getElementById("mhsGelaranPegawai").value = dataMhsLama?.gelaranPegawai || "Encik";
+        document.getElementById("mhsTarikhAkhir").value = dataMhsLama?.tarikhAkhir || akhirIso;
+        document.getElementById("mhsMasaAkhir").value = dataMhsLama?.masaAkhir || "12:00";
+        document.getElementById("mhsGunaTandatangan").checked = !!dataMhsLama?.gunaTandatangan;
       } else {
         document.getElementById("tajukModalTindakanPengurusan").textContent = `Tindakan: ${jenisTindakan}`;
         wrapStd.style.display = "block";
@@ -10704,13 +10867,256 @@ Portal rasmi : jtksm.mohr.gov.my
       `;
     }
 
+    function tambahBarisMhsAduan(perkara = "", status = "Tiada pelanggaran dikesan.") {
+      const container = document.getElementById("senaraiInputMhsAduan");
+      if (!container) return;
+
+      const row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.gap = "6px";
+      row.style.alignItems = "center";
+      row.style.padding = "4px 6px";
+      row.style.background = "#f8fafc";
+      row.style.border = "1px solid #cbd5e1";
+      row.style.borderRadius = "6px";
+
+      row.innerHTML = `
+        <input
+          type="text"
+          class="form-control input-mhs-perkara"
+          style="flex: 1; padding: 5px 8px; font-size: 12px; background: #ffffff;"
+          placeholder="Perkara aduan..."
+          value="${perkara.replace(/"/g, "&quot;")}"
+        />
+        <select class="form-control select-mhs-status" style="width: 195px; padding: 5px 8px; font-size: 12px; background: #ffffff;">
+          <option value="Tiada pelanggaran dikesan." ${status === "Tiada pelanggaran dikesan." ? "selected" : ""}>Tiada pelanggaran dikesan.</option>
+          <option value="Perlanggaran dikesan." ${status === "Perlanggaran dikesan." ? "selected" : ""}>Perlanggaran dikesan.</option>
+          <option value="Dalam tindakan penguatkuasaan." ${status === "Dalam tindakan penguatkuasaan." ? "selected" : ""}>Dalam tindakan penguatkuasaan.</option>
+        </select>
+        <button type="button" class="btn-sm-del" style="padding: 5px 8px; font-size: 11px;" onclick="this.parentElement.remove()" title="Hapus">🗑️</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function formatMasaTengahariMY(masa24) {
+      if (!masa24 || !masa24.includes(":")) return masa24 || "12:00 tengahari";
+      const [hhStr, mmStr] = masa24.split(":");
+      let hh = parseInt(hhStr, 10);
+      const mm = parseInt(mmStr, 10);
+      if (hh === 12 && mm === 0) return "12:00 tengahari";
+      const tempoh = hh >= 12 && hh < 19 ? "petang" : hh >= 19 ? "malam" : "pagi";
+      hh = hh % 12 || 12;
+      return `${hh}:${mmStr} ${tempoh}`;
+    }
+
+    function binaHtmlMaklumanHasilSiasatan(rekod, dataMhs) {
+      const namaMajikan = (rekod.namaMajikan || "-").toUpperCase();
+      const namaPengadu = (dataMhs.namaPengadu || rekod.namaPengadu || "-").toUpperCase();
+      const alamatPengaduHTML = (dataMhs.alamatPengadu || "")
+        .split(/\r?\n/)
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean)
+        .join("<br />");
+
+      // Ekstrak Maklumat Pejabat Tenaga Kerja daripada Sidebar
+      const elInfoPejabat = document.getElementById("infoPejabatSidebar");
+      const barisPejabat = elInfoPejabat
+        ? elInfoPejabat.innerText.split("\n").map((s) => s.trim()).filter(Boolean)
+        : [];
+      const namaPtkRaw = (barisPejabat[0] || "PEJABAT TENAGA KERJA KLUANG").toUpperCase();
+      const namaPtkEng = barisPejabat[1] || "(KLUANG LABOUR OFFICE)";
+      const namaKsmBm = barisPejabat[2] || "(KEMENTERIAN SUMBER MANUSIA)";
+      const namaKsmEng = barisPejabat[3] || "(MINISTRY OF HUMAN RESOURCES)";
+      const jalanPtkRaw = (barisPejabat[4] || "JALAN PEJABAT KERAJAAN").toUpperCase();
+      const poskodBandarPtkRaw = (barisPejabat[5] || "86000 KLUANG").toUpperCase();
+      const negeriPtkRaw = (barisPejabat[6] || "JOHOR DARUL TAKZIM").toUpperCase();
+
+      const barisTelefon = barisPejabat.find((b) => /^Telefon\s*:/i.test(b)) || "Telefon : 07-772 1646/2646";
+      const barisTelekerja = barisPejabat.find((b) => /^Telekerja\s*:/i.test(b)) || "Telekerja : 07-7737111";
+      const barisEmel = barisPejabat.find((b) => /^E-mel\s*:/i.test(b)) || "E-mel : jtkdkluang@mohr.gov.my";
+      const barisPortal = barisPejabat.find((b) => /^Portal rasmi\s*:/i.test(b)) || "Portal rasmi : jtksm.mohr.gov.my";
+
+      const valTelefon = barisTelefon.split(":")[1]?.trim() || "07-772 1646/2646";
+      const valTelekerja = barisTelekerja.split(":")[1]?.trim() || "07-7737111";
+      const valEmel = barisEmel.split(":")[1]?.trim() || "jtkdkluang@mohr.gov.my";
+      const valPortal = barisPortal.split(":")[1]?.trim() || "jtksm.mohr.gov.my";
+
+      const namaPtkTitle = toTitleCaseNama(namaPtkRaw);
+      const namaPegawaiUpper = (
+        document.getElementById("namaPegawaiSidebar")?.textContent.trim() ||
+        "MOHAMAD HAFIZ BIN ABU BAKAR"
+      ).toUpperCase();
+      const namaPegawaiTitle = toTitleCaseNama(namaPegawaiUpper);
+      const gelaranPegawai = dataMhs.gelaranPegawai || "Encik";
+
+      // Senarai item aduan & status untuk Perenggan 2
+      const senaraiItem = Array.isArray(dataMhs.senaraiItem) ? dataMhs.senaraiItem : [];
+      const itemRowsHTML = senaraiItem
+        .map((it, idx) => {
+          const bersihPerkara = (it.perkara || "-").trim().replace(/[;.]+$/, "");
+          const bersihStatus = (it.status || "Tiada pelanggaran dikesan.").trim().replace(/[;.]+$/, "");
+          const tandaAkhir =
+            idx === senaraiItem.length - 1
+              ? "."
+              : idx === senaraiItem.length - 2
+              ? "; dan"
+              : ";";
+          return `
+            <tr>
+              <td style="width: 34px; vertical-align: top; padding: 3px 0;">2.${idx + 1}</td>
+              <td style="vertical-align: top; padding: 3px 0; text-align: justify;">${bersihPerkara} – <strong>${bersihStatus}</strong>${tandaAkhir}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const nomborPerengganAkhir = dataMhs.sertakanKewangan ? 4 : 3;
+      const perengganKewanganHTML = dataMhs.sertakanKewangan
+        ? `
+          <div style="margin-bottom: 15px; text-align: justify; font-size: 12pt;">
+            <span style="display: inline-block; width: 34px;">3.</span>Sekiranya pekerja terlibat mempunyai sebarang tuntutan berunsur kewangan, sila hadir ke pejabat ini bagi memfailkan tuntutan kes buruh.
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="kertas-borang-aduan pmk-aduan-print" style="padding: 0; font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.25; color: #000000;">
+          <!-- HEADER RASMI KERAJAAN -->
+          <div class="pmk-header-wrap" style="padding: 1.25cm 1.25cm 0 1.25cm;">
+            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #000000; padding-bottom: 6px; margin-bottom: 14px;">
+              <tr>
+                <td style="width: 140px; vertical-align: top; text-align: left; padding: 0 10px 6px 0;">
+                  <img
+                    src="jata-negara1.jpg"
+                    onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';"
+                    alt="Jata Negara"
+                    style="width: 125px; height: auto; display: block;"
+                  />
+                </td>
+                <td style="vertical-align: top; padding: 0 6px 6px 0; line-height: 1.25;">
+                  <div style="font-size: 12.5pt; font-weight: bold; color: #000000;">${namaPtkRaw}</div>
+                  <div style="font-size: 10pt; font-weight: bold; font-style: italic; color: #000000;">${namaPtkEng}</div>
+                  <div style="font-size: 10pt; font-weight: bold; color: #000000;">${namaKsmBm}</div>
+                  <div style="font-size: 10pt; font-weight: bold; font-style: italic; color: #000000;">${namaKsmEng}</div>
+                  <div style="font-size: 10pt; font-weight: bold; color: #000000; margin-top: 2px;">${jalanPtkRaw}</div>
+                  <div style="font-size: 10pt; font-weight: bold; color: #000000;">${poskodBandarPtkRaw}</div>
+                  <div style="font-size: 10pt; font-weight: bold; color: #000000;">${negeriPtkRaw}</div>
+                </td>
+                <td style="width: 245px; vertical-align: bottom; padding: 0 0 6px 4px; font-size: 8.5pt; line-height: 1.35;">
+                  <table style="width: 100%; border-collapse: collapse; font-size: 8.5pt;">
+                    <tr>
+                      <td style="width: 78px; text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telefon</td>
+                      <td style="width: 10px; text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valTelefon}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Telekerja</td>
+                      <td style="text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valTelekerja}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">E-mel</td>
+                      <td style="text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valEmel}</td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: right; padding: 1px 4px 1px 0; white-space: nowrap;">Portal rasmi</td>
+                      <td style="text-align: center; padding: 1px 0;">:</td>
+                      <td style="padding: 1px 0; white-space: nowrap;">${valPortal}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- ISI KANDUNGAN UTAMA -->
+          <div class="pmk-content-wrap" style="padding: 0 2.5cm 2cm 2.5cm; font-size: 12pt; line-height: 1.25;">
+            <!-- RUJUKAN & TARIKH -->
+            <div style="text-align: right; margin-bottom: 14px; font-size: 12pt; line-height: 1.35;">
+              <div>Ruj. Kami : ${dataMhs.noRujukan}</div>
+              <div>Tarikh : ${formatTarikhPenuhMY(dataMhs.tarikhSurat)}</div>
+            </div>
+
+            <!-- ALAMAT PENERIMA (PENGADU) -->
+            <div style="margin-bottom: 14px; font-weight: bold; font-size: 12pt; line-height: 1.25;">
+              ${namaPengadu}<br />
+              ${alamatPengaduHTML}
+            </div>
+
+            <div style="margin-bottom: 12px; font-size: 12pt;">Tuan/Puan,</div>
+
+            <!-- TAJUK SURAT -->
+            <div style="font-weight: bold; text-transform: uppercase; margin-bottom: 12px; text-align: justify; font-size: 12pt; line-height: 1.25;">
+              MAKLUMAN HASIL SIASATAN TERHADAP ${namaMajikan}
+            </div>
+
+            <div style="margin-bottom: 12px; text-align: justify; font-size: 12pt;">
+              Dengan hormatnya saya merujuk kepada perkara tersebut di atas.
+            </div>
+
+            <!-- PERENGGAN 2 -->
+            <div style="margin-bottom: 6px; text-align: justify; font-size: 12pt;">
+              <span style="display: inline-block; width: 34px;">2.</span>Hasil siasatan yang dijalankan mendapati perkara-perkara berikut:
+            </div>
+            <table style="margin-left: 34px; width: calc(100% - 34px); border-collapse: collapse; margin-bottom: 15px; font-size: 12pt;">
+              ${itemRowsHTML}
+            </table>
+
+            <!-- PERENGGAN 3 (JIKA DIPILIH) -->
+            ${perengganKewanganHTML}
+
+            <!-- PERENGGAN AKHIR (URUTAN AUTOMATIK 3 ATAU 4) -->
+            <div style="margin-bottom: 18px; text-align: justify; font-size: 12pt;">
+              <span style="display: inline-block; width: 34px;">${nomborPerengganAkhir}.</span>Sebarang kemusykilan berhubung aduan ini, tuan/puan bolehlah berhubung dengan pegawai penyiasat ${gelaranPegawai} ${namaPegawaiTitle} sebelum atau pada <strong>${formatTarikhPenuhMY(dataMhs.tarikhAkhir)}</strong> jam <strong>${formatMasaTengahariMY(dataMhs.masaAkhir)}</strong> untuk penjelasan lanjut atau kes ini dianggap selesai.
+            </div>
+
+            <!-- PENUTUP & TANDATANGAN -->
+            <div style="page-break-inside: avoid; break-inside: avoid;">
+              <div style="margin-bottom: 14px;">Sekian, terima kasih.</div>
+
+              <div style="font-weight: bold; margin-bottom: 14px; line-height: 1.25;">
+                “MALAYSIA MADANI”<br />
+                “BERKHIDMAT UNTUK NEGARA”<br />
+                “<em>Pekerja MADANI Kesuma Bangsa</em>”
+              </div>
+
+              <div style="position: relative;">
+                <div style="margin-bottom: 42px; position: relative; z-index: 1;">Saya yang menjalankan amanah,</div>
+
+                ${
+                  dataMhs.gunaTandatangan
+                    ? `<img
+                        src="TT.png"
+                        onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';"
+                        alt="Tandatangan Pegawai"
+                        style="position: absolute; top: -6px; left: 4px; width: 180px; height: auto; pointer-events: none; z-index: 2; mix-blend-mode: multiply;"
+                      />`
+                    : ""
+                }
+
+                <div style="line-height: 1.25; position: relative; z-index: 1;">
+                  <strong>${namaPegawaiUpper}</strong><br />
+                  b.p Ketua Pejabat<br />
+                  ${namaPtkTitle}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function janaDokumenDariSejarah(idxRekod, idxLog) {
       const rekod = senaraiAduanDidaftarkan[idxRekod];
       if (!rekod) return;
       const log = Array.isArray(rekod.sejarahTindakan) ? rekod.sejarahTindakan[idxLog] : null;
       if (!log) return;
 
-      if (log.dataNotisPematuhan) {
+      if (log.dataMaklumanHasil) {
+        const htmlFresh = binaHtmlMaklumanHasilSiasatan(rekod, log.dataMaklumanHasil);
+        bukaPreviewDokumenTindakan(htmlFresh, "📄 Preview Makluman Hasil Siasatan", idxLog);
+      } else if (log.dataNotisPematuhan) {
         const htmlFresh = binaHtmlNotisPematuhan(rekod, log.dataNotisPematuhan);
         bukaPreviewDokumenTindakan(htmlFresh, "📄 Preview Notis Pematuhan", idxLog);
       } else if (log.dataSamanF) {
@@ -11033,6 +11439,85 @@ Portal rasmi : jtksm.mohr.gov.my
         document.getElementById("modalTindakanPengurusan").style.display = "none";
         bukaPaparanLaporan(indexLaporanSemasa);
         bukaPreviewDokumenTindakan(htmlNotisPematuhan, "📄 Preview Notis Pematuhan", idxLogTerkini);
+        return;
+      }
+
+      if (jenis === "Makluman Hasil Siasatan") {
+        const noRujukan = document.getElementById("mhsNoRujukan").value.trim();
+        const tarikhSurat = document.getElementById("mhsTarikhSurat").value;
+        const namaPengadu = document.getElementById("mhsNamaPengadu").value.trim();
+        const alamatPengadu = document.getElementById("mhsAlamatPengadu").value.trim();
+        const sertakanKewangan = !!document.getElementById("mhsSertakanPerengganKewangan")?.checked;
+        const gelaranPegawai = document.getElementById("mhsGelaranPegawai").value;
+        const tarikhAkhir = document.getElementById("mhsTarikhAkhir").value;
+        const masaAkhir = document.getElementById("mhsMasaAkhir").value;
+        const gunaTandatangan = !!document.getElementById("mhsGunaTandatangan")?.checked;
+
+        const senaraiItem = [];
+        document.querySelectorAll("#senaraiInputMhsAduan > div").forEach((row) => {
+          const perkaraVal = row.querySelector(".input-mhs-perkara")?.value.trim() || "";
+          const statusVal = row.querySelector(".select-mhs-status")?.value || "Tiada pelanggaran dikesan.";
+          if (perkaraVal) {
+            senaraiItem.push({ perkara: perkaraVal, status: statusVal });
+          }
+        });
+
+        if (!noRujukan || !tarikhSurat || !namaPengadu || !tarikhAkhir || !masaAkhir) {
+          alert("Sila lengkapkan No. Rujukan Surat, Tarikh Surat, Nama Pengadu, serta Tarikh & Masa Akhir.");
+          return;
+        }
+        if (senaraiItem.length === 0) {
+          alert("Sila masukkan sekurang-kurangnya satu (1) perkara aduan dan status dapatan siasatan.");
+          return;
+        }
+
+        const dataMaklumanHasil = {
+          noRujukan,
+          tarikhSurat,
+          namaPengadu,
+          alamatPengadu,
+          senaraiItem,
+          sertakanKewangan,
+          gelaranPegawai,
+          tarikhAkhir,
+          masaAkhir,
+          gunaTandatangan
+        };
+
+        const htmlMaklumanHasil = binaHtmlMaklumanHasilSiasatan(rekod, dataMaklumanHasil);
+        const ringkasanCatatan = `Ruj: ${noRujukan} | Makluman kepada ${namaPengadu.toUpperCase()} (Maklum balas sebelum ${formatTarikhMY(tarikhAkhir)}).`;
+
+        if (!Array.isArray(rekod.sejarahTindakan)) rekod.sejarahTindakan = [];
+
+        let idxLogTerkini = 0;
+        if (indexLogSejarahSemasa >= 0 && rekod.sejarahTindakan[indexLogSejarahSemasa]) {
+          rekod.sejarahTindakan[indexLogSejarahSemasa] = {
+            tarikh: tarikhSurat,
+            status: "Makluman Hasil Siasatan",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            dataMaklumanHasil
+          };
+          idxLogTerkini = indexLogSejarahSemasa;
+        } else {
+          rekod.sejarahTindakan.unshift({
+            tarikh: tarikhSurat,
+            status: "Makluman Hasil Siasatan",
+            catatan: ringkasanCatatan,
+            pegawai: namaPegawai,
+            dataMaklumanHasil
+          });
+          idxLogTerkini = 0;
+        }
+
+        indexLogSejarahSemasa = -1;
+        rekod.tarikhTindakan = tarikhSurat;
+        rekod.catatanKes = `Makluman Hasil Siasatan: ${ringkasanCatatan}`;
+
+        simpanSenaraiAduanSelamat();
+        document.getElementById("modalTindakanPengurusan").style.display = "none";
+        bukaPaparanLaporan(indexLaporanSemasa);
+        bukaPreviewDokumenTindakan(htmlMaklumanHasil, "📄 Preview Makluman Hasil Siasatan", idxLogTerkini);
         return;
       }
 
