@@ -386,11 +386,24 @@
       background-color: #dc2626;
     }
 
+    .table-responsive-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .aduan-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 13.5px;
       margin-top: 12px;
+    }
+
+    .tindakan-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
     }
 
     .aduan-table th,
@@ -2144,23 +2157,25 @@ Portal rasmi : jtksm.mohr.gov.my
             </select>
           </div>
 
-          <table class="aduan-table">
-            <thead>
-              <tr>
-                <th style="width: 14%;">No. Rujukan</th>
-                <th style="width: 20%;">Pengadu & Majikan</th>
-                <th style="width: 16%;">Status Siasatan</th>
-                <th style="width: 12%;">Tarikh Tindakan</th>
-                <th style="width: 20%;">Catatan Kes Terkini</th>
-                <th style="width: 18%; text-align: center;">Tindakan</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyPengurusanAduan">
-              <tr>
-                <td colspan="6" class="empty-row">Tiada rekod aduan untuk diuruskan setakat ini.</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-responsive-wrap">
+            <table class="aduan-table">
+              <thead>
+                <tr>
+                  <th style="width: 14%;">No. Rujukan</th>
+                  <th style="width: 20%;">Pengadu & Majikan</th>
+                  <th style="width: 15%;">Status Siasatan</th>
+                  <th style="width: 11%;">Tarikh Tindakan</th>
+                  <th style="width: 22%;">Catatan Kes Terkini</th>
+                  <th style="width: 18%; text-align: center;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyPengurusanAduan">
+                <tr>
+                  <td colspan="6" class="empty-row">Tiada rekod aduan untuk diuruskan setakat ini.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -2742,9 +2757,53 @@ Portal rasmi : jtksm.mohr.gov.my
             <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Nama Pengadu <span class="req">*</span></label>
             <input type="text" id="mhsNamaPengadu" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" />
           </div>
-          <div>
-            <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Alamat Pengadu <span class="req">*</span></label>
-            <textarea id="mhsAlamatPengadu" rows="3" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;"></textarea>
+          <div style="margin-bottom: 8px;">
+            <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 4px;">Alamat Pengadu <span class="req">*</span></label>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <input type="text" id="mhsAlamat1" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Alamat Baris 1" />
+              <input type="text" id="mhsAlamat2" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Alamat Baris 2" />
+              <input type="text" id="mhsAlamat3" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Alamat Baris 3 (jika ada)" />
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px;">
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Poskod</label>
+              <input
+                type="text"
+                id="mhsPoskod"
+                class="form-control"
+                style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;"
+                maxlength="5"
+                placeholder="86000"
+                oninput="this.value = this.value.replace(/[^0-9]/g, ''); autoPoskod(this.value, 'mhsNegeri', 'mhsBandar');"
+              />
+            </div>
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Bandar</label>
+              <input type="text" id="mhsBandar" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;" placeholder="Bandar" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 3px;">Negeri</label>
+              <select id="mhsNegeri" class="form-control" style="padding: 6px 10px; font-size: 12.5px; background: #ffffff;">
+                <option value="">-Sila Pilih-</option>
+                <option value="Johor">Johor</option>
+                <option value="Kedah">Kedah</option>
+                <option value="Kelantan">Kelantan</option>
+                <option value="Melaka">Melaka</option>
+                <option value="Negeri Sembilan">Negeri Sembilan</option>
+                <option value="Pahang">Pahang</option>
+                <option value="Perak">Perak</option>
+                <option value="Perlis">Perlis</option>
+                <option value="Pulau Pinang">Pulau Pinang</option>
+                <option value="Sabah">Sabah</option>
+                <option value="Sarawak">Sarawak</option>
+                <option value="Selangor">Selangor</option>
+                <option value="Terengganu">Terengganu</option>
+                <option value="W.P. Kuala Lumpur">W.P. Kuala Lumpur</option>
+                <option value="W.P. Labuan">W.P. Labuan</option>
+                <option value="W.P. Putrajaya">W.P. Putrajaya</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -4438,10 +4497,12 @@ Portal rasmi : jtksm.mohr.gov.my
               </td>
               <td style="font-weight: 600; color: #334155;">${tarikhTindakanPaparan}</td>
               <td style="font-size: 12.5px; color: #334155; line-height: 1.4;">${catatanPaparan}</td>
-              <td style="text-align: center; white-space: nowrap;">
-                <button type="button" class="btn-sm-warning" onclick="bukaModalSiasatan(${indexAsal})" title="Kemaskini Siasatan" style="margin-right: 4px;">📝 Tindakan</button>
-                <button type="button" class="btn-sm-report" onclick="bukaPaparanLaporan(${indexAsal})" title="Laporan Kes" style="margin-right: 4px;">📊 Laporan</button>
-                <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${indexAsal})" title="Papar Borang">📄</button>
+              <td style="text-align: center;">
+                <div class="tindakan-btn-group">
+                  <button type="button" class="btn-sm-warning" onclick="bukaModalSiasatan(${indexAsal})" title="Kemaskini Siasatan">📝 Tindakan</button>
+                  <button type="button" class="btn-sm-report" onclick="bukaPaparanLaporan(${indexAsal})" title="Laporan Kes">📊 Laporan</button>
+                  <button type="button" class="btn-sm-edit" onclick="paparRekodAduan(${indexAsal})" title="Papar Borang">📄</button>
+                </div>
               </td>
             </tr>
           `;
@@ -9344,36 +9405,28 @@ Portal rasmi : jtksm.mohr.gov.my
         document.getElementById("mhsNamaPengadu").value =
           dataMhsLama?.namaPengadu || (rekod?.namaPengadu || "").toUpperCase();
 
-        let alamatPengaduDefault = "";
-        if (rekod?.customAlamatPengaduHTML !== undefined) {
-          const tmpDiv = document.createElement("div");
-          tmpDiv.innerHTML = rekod.customAlamatPengaduHTML.replace(/<br\s*\/?>/gi, "\n");
-          alamatPengaduDefault = (tmpDiv.textContent || "").trim().toUpperCase();
-        } else if (isTelekerja) {
-          alamatPengaduDefault = [
-            d.tkAlamatPengadu1,
-            d.tkAlamatPengadu2,
-            d.tkAlamatPengadu3,
-            [d.tkPoskodPengadu, d.tkBandarPengadu].filter(Boolean).join(" "),
-            d.tkNegeriPengadu
-          ]
-            .filter(Boolean)
-            .join("\n")
-            .toUpperCase();
+        const al1Default = isTelekerja ? (d.tkAlamatPengadu1 || "") : (d.alamatPengadu1 || "");
+        const al2Default = isTelekerja ? (d.tkAlamatPengadu2 || "") : (d.alamatPengadu2 || "");
+        const al3Default = isTelekerja ? (d.tkAlamatPengadu3 || "") : (d.alamatPengadu3 || "");
+        const posDefault = isTelekerja ? (d.tkPoskodPengadu || "") : (d.poskodPengadu || "");
+        const bdrDefault = isTelekerja ? (d.tkBandarPengadu || "") : (d.bandarPengadu || "");
+        const negDefault = isTelekerja ? (d.tkNegeriPengadu || "") : (d.negeriPengadu || "");
+
+        if (dataMhsLama && dataMhsLama.alamat1 !== undefined) {
+          document.getElementById("mhsAlamat1").value = dataMhsLama.alamat1 || "";
+          document.getElementById("mhsAlamat2").value = dataMhsLama.alamat2 || "";
+          document.getElementById("mhsAlamat3").value = dataMhsLama.alamat3 || "";
+          document.getElementById("mhsPoskod").value = dataMhsLama.poskod || "";
+          document.getElementById("mhsBandar").value = dataMhsLama.bandar || "";
+          document.getElementById("mhsNegeri").value = dataMhsLama.negeri || "";
         } else {
-          alamatPengaduDefault = [
-            d.alamatPengadu1,
-            d.alamatPengadu2,
-            d.alamatPengadu3,
-            [d.poskodPengadu, d.bandarPengadu].filter(Boolean).join(" "),
-            d.negeriPengadu
-          ]
-            .filter(Boolean)
-            .join("\n")
-            .toUpperCase();
+          document.getElementById("mhsAlamat1").value = al1Default.toUpperCase();
+          document.getElementById("mhsAlamat2").value = al2Default.toUpperCase();
+          document.getElementById("mhsAlamat3").value = al3Default.toUpperCase();
+          document.getElementById("mhsPoskod").value = posDefault;
+          document.getElementById("mhsBandar").value = bdrDefault.toUpperCase();
+          document.getElementById("mhsNegeri").value = negDefault;
         }
-        document.getElementById("mhsAlamatPengadu").value =
-          dataMhsLama?.alamatPengadu || alamatPengaduDefault;
 
         // Senarai Aduan & Status
         const boxMhsAduan = document.getElementById("senaraiInputMhsAduan");
@@ -10912,11 +10965,22 @@ Portal rasmi : jtksm.mohr.gov.my
     function binaHtmlMaklumanHasilSiasatan(rekod, dataMhs) {
       const namaMajikan = (rekod.namaMajikan || "-").toUpperCase();
       const namaPengadu = (dataMhs.namaPengadu || rekod.namaPengadu || "-").toUpperCase();
-      const alamatPengaduHTML = (dataMhs.alamatPengadu || "")
-        .split(/\r?\n/)
-        .map((s) => s.trim().toUpperCase())
-        .filter(Boolean)
-        .join("<br />");
+      const alamatPengaduLines =
+        dataMhs.alamat1 !== undefined
+          ? [
+              dataMhs.alamat1,
+              dataMhs.alamat2,
+              dataMhs.alamat3,
+              [dataMhs.poskod, dataMhs.bandar].filter(Boolean).join(" "),
+              dataMhs.negeri
+            ]
+              .map((s) => (s || "").trim().toUpperCase())
+              .filter(Boolean)
+          : (dataMhs.alamatPengadu || "")
+              .split(/\r?\n/)
+              .map((s) => s.trim().toUpperCase())
+              .filter(Boolean);
+      const alamatPengaduHTML = alamatPengaduLines.join("<br />");
 
       // Ekstrak Maklumat Pejabat Tenaga Kerja daripada Sidebar
       const elInfoPejabat = document.getElementById("infoPejabatSidebar");
@@ -11446,7 +11510,15 @@ Portal rasmi : jtksm.mohr.gov.my
         const noRujukan = document.getElementById("mhsNoRujukan").value.trim();
         const tarikhSurat = document.getElementById("mhsTarikhSurat").value;
         const namaPengadu = document.getElementById("mhsNamaPengadu").value.trim();
-        const alamatPengadu = document.getElementById("mhsAlamatPengadu").value.trim();
+        const alamat1 = document.getElementById("mhsAlamat1").value.trim();
+        const alamat2 = document.getElementById("mhsAlamat2").value.trim();
+        const alamat3 = document.getElementById("mhsAlamat3").value.trim();
+        const poskod = document.getElementById("mhsPoskod").value.trim();
+        const bandar = document.getElementById("mhsBandar").value.trim();
+        const negeri = document.getElementById("mhsNegeri").value;
+        const alamatPengadu = [alamat1, alamat2, alamat3, [poskod, bandar].filter(Boolean).join(" "), negeri]
+          .filter(Boolean)
+          .join("\n");
         const sertakanKewangan = !!document.getElementById("mhsSertakanPerengganKewangan")?.checked;
         const gelaranPegawai = document.getElementById("mhsGelaranPegawai").value;
         const tarikhAkhir = document.getElementById("mhsTarikhAkhir").value;
@@ -11475,6 +11547,12 @@ Portal rasmi : jtksm.mohr.gov.my
           noRujukan,
           tarikhSurat,
           namaPengadu,
+          alamat1,
+          alamat2,
+          alamat3,
+          poskod,
+          bandar,
+          negeri,
           alamatPengadu,
           senaraiItem,
           sertakanKewangan,
